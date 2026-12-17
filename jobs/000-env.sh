@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Check the box, and set up Python + PyTorch (CUDA) + Ultralytics in $WORK/venv.
 set -euo pipefail
+export UV_NO_CACHE=1                       # the disk is small: never store packages twice
 echo "== machine"; uname -a; nproc; free -g | sed -n 2p; df -h "$HOME" | tail -1
 echo "== gpu"; nvidia-smi || { echo "nvidia-smi failed: no GPU driver?"; exit 1; }
 echo "== python"; python3 --version
@@ -14,6 +15,7 @@ export PATH="$WORK/bin:$PATH"
 [ -d "$WORK/venv" ] || uv venv -q --python 3.11 "$WORK/venv"
 VIRTUAL_ENV="$WORK/venv" uv pip install -q --index-url https://download.pytorch.org/whl/cu124 torch==2.5.1 torchvision==0.20.1
 VIRTUAL_ENV="$WORK/venv" uv pip install -q "ultralytics==8.3.40" "onnx>=1.16" "onnxruntime>=1.18" "huggingface_hub>=0.26"
+echo "== disk after install"; df -h "$HOME" | tail -1; du -sh "$WORK/venv"
 "$WORK/venv/bin/python" - <<'PY' | tee "$OUT/env.txt"
 import torch, time, ultralytics
 print("torch", torch.__version__, "cuda", torch.version.cuda, "available", torch.cuda.is_available())

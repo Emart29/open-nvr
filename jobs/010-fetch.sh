@@ -1,39 +1,73 @@
 #!/usr/bin/env bash
 # Fetch the approved datasets into $WORK/data and report what arrived.
-#   SeaDronesSee ODv2 (CC0 1.0): official server, else the Hugging Face copy
-#   dronefreak/SeaDronesSee (CC0, YOLO format, train 8,930 / val 1,547).
-#   UAV-OBB v4 (CC BY 4.0): Mendeley Data 6snrjwcpkh.
+# The box has ~14 GB free, so images are shrunk on arrival and nothing is
+# kept twice.
+#   SeaDronesSee ODv2 (CC0 1.0), the Hugging Face copy dronefreak/SeaDronesSee
+#   (YOLO format; train 8,930 / val 1,547): each image is downloaded, shrunk
+#   to at most 1280 px on its long side, and the original deleted. YOLO
+#   labels are normalised, so they stay valid.
+#   UAV-OBB v4 (CC BY 4.0): Mendeley Data 6snrjwcpkh; the zip is deleted
+#   once unpacked.
 set -uo pipefail
 export PATH="$WORK/bin:$PATH"; PY="$WORK/venv/bin/python"
+need_gb() { local free; free=$(df -BG --output=avail "$WORK" | tail -1 | tr -dc 0-9)
+            if [ "$free" -lt "$1" ]; then echo "STOP: only ${free} GB free, need $1 GB for $2"; exit 2; fi; }
 mkdir -p "$WORK/data"; cd "$WORK/data"
+echo "== disk at start"; df -h "$WORK" | tail -1
 
 echo "== SeaDronesSee"
-if [ ! -d sds/data/images ]; then
-  if curl -sf --max-time 20 -o /dev/null https://seadronessee.cs.uni-tuebingen.de/dataset; then
-    echo "official site reachable (downloads there need a form; using the CC0 Hugging Face copy anyway)"
-  else
-    echo "official site not reachable; using the CC0 Hugging Face copy"
-  fi
-  "$PY" - <<'PY'
-from huggingface_hub import snapshot_download
-snapshot_download("dronefreak/SeaDronesSee", repo_type="dataset", local_dir="sds",
-                  allow_patterns=["data/**", "README.md"], max_workers=16)
+need_gb 4 "SeaDronesSee (shrunk)"
+HF_HUB_DISABLE_PROGRESS_BARS=1 "$PY" - <<'PY'
+import os, shutil, tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from huggingface_hub import HfApi, hf_hub_download
+from PIL import Image
+
+REPO, MAX = "dronefreak/SeaDronesSee", 1280
+out = Path("sds"); tmp = Path(tempfile.mkdtemp(dir="."))
+files = [f for f in HfApi().list_repo_files(REPO, repo_type="dataset")
+         if f.startswith(("data/images/", "data/labels/")) and "/test/" not in f]
+todo = [f for f in files if not (out / f[len("data/"):]).exists()]
+print(f"{len(files)} files, {len(todo)} to fetch", flush=True)
+
+def one(f):
+    dest = out / f[len("data/"):]
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    p = Path(hf_hub_download(REPO, f, repo_type="dataset", local_dir=tmp))
+    if f.startswith("data/images/"):
+        with Image.open(p) as im:
+            im = im.convert("RGB")
+            if max(im.size) > MAX:
+                im.thumbnail((MAX, MAX), Image.LANCZOS)
+            im.save(dest.with_suffix(".jpg"), quality=90)
+    else:
+        shutil.move(str(p), dest)
+    p.unlink(missing_ok=True)
+
+done = 0
+with ThreadPoolExecutor(16) as pool:
+    for _ in pool.map(one, todo):
+        done += 1
+        if done % 1000 == 0:
+            print(f"  {done}/{len(todo)}", flush=True)
+shutil.rmtree(tmp, ignore_errors=True)
 PY
-fi
 for s in train val; do
-  echo "sds $s images: $(find sds/data/images/$s -type f | wc -l)  labels: $(find sds/data/labels/$s -type f -name '*.txt' | wc -l)"
+  echo "sds $s images: $(find sds/images/$s -type f | wc -l)  labels: $(find sds/labels/$s -type f -name '*.txt' | wc -l)"
 done | tee "$OUT/sds_counts.txt"
+du -sh sds; df -h "$WORK" | tail -1
 
 echo "== UAV-OBB"
 if [ ! -d uavobb ]; then
+  need_gb 2 "UAV-OBB (zip + unpacked)"
   URL=$(curl -s --max-time 30 "https://data.mendeley.com/public-api/datasets/6snrjwcpkh/files?folder_id=root&version=4" \
         | "$PY" -c "import json,sys; print(json.load(sys.stdin)[0]['content_details']['download_url'])")
   curl -sL --max-time 1800 -o uavobb.zip "$URL"
-  if "$PY" -c "import zipfile,sys; zipfile.ZipFile('uavobb.zip')" 2>/dev/null; then
-    mkdir uavobb && (cd uavobb && "$PY" -c "import zipfile; zipfile.ZipFile('../uavobb.zip').extractall('.')")
+  if "$PY" -c "import zipfile; zipfile.ZipFile('uavobb.zip')" 2>/dev/null; then
+    mkdir uavobb && (cd uavobb && "$PY" -c "import zipfile; zipfile.ZipFile('../uavobb.zip').extractall('.')") && rm -f uavobb.zip
   else
     echo "UAV-OBB: Mendeley sent a browser check, not the zip ($(stat -c %s uavobb.zip) bytes)." | tee "$OUT/uavobb_blocked.txt"
-    echo "Fallback: download it in a browser and scp it to \$WORK/data/uavobb.zip on this box, then re-run this job."
     rm -f uavobb.zip
   fi
 fi
@@ -45,9 +79,9 @@ if [ -d uavobb ]; then
     for f in $(find uavobb -type f \( -name '*.txt' -o -name '*.xml' -o -name '*.json' \) | head -3); do
       echo "--- $f"; head -c 800 "$f"; echo
     done
-    echo; echo "an image:"; f=$(find uavobb -type f -iname '*.jpg' -o -type f -iname '*.png' | head -1); echo "$f"
+    f=$(find uavobb -type f \( -iname '*.jpg' -o -iname '*.png' \) | head -1); echo; echo "an image: $f"
     "$PY" -c "from PIL import Image; import sys; print(Image.open(sys.argv[1]).size)" "$f"
   } > "$OUT/uavobb_layout.txt" 2>&1
   cat "$OUT/uavobb_layout.txt"
 fi
-du -sh "$WORK/data"/* 2>/dev/null
+echo "== disk at end"; du -sh "$WORK"/* 2>/dev/null; df -h "$WORK" | tail -1
