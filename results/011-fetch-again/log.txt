@@ -1,0 +1,5 @@
+== disk at start
+/dev/sda1        19G   11G  7.6G  59% /
+== SeaDronesSee
+20954 files, 17936 to fetch
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
