@@ -2,5 +2,9 @@
  "job": "011-fetch-again.sh",
  "started": "2026-12-17T20:24:47+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "done",
+ "exit_code": 0,
+ "finished": "2026-12-17T21:10:45+00:00",
+ "seconds": 2757.9,
+ "not_pushed": []
 }
