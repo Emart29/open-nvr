@@ -1,0 +1,6 @@
+{
+ "job": "000-env.sh",
+ "started": "2026-12-17T20:11:04+00:00",
+ "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
+ "state": "running"
+}
