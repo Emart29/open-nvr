@@ -6,7 +6,12 @@
 set -uo pipefail
 PY="$WORK/venv/bin/python"; cd "$WORK/data"
 if [ ! -d uavobb ]; then
-  if [ ! -s uavobb.zip ]; then
+  OURS=0
+  if [ -s uavobb.zip ]; then
+    # A copy may still be arriving (scp): wait until it stops growing.
+    prev=-1; while [ "$(stat -c %s uavobb.zip)" != "$prev" ]; do prev=$(stat -c %s uavobb.zip); sleep 60; done
+  else
+    OURS=1
     URL=$(curl -s --max-time 30 "https://data.mendeley.com/public-api/datasets/6snrjwcpkh/files?folder_id=root&version=4" \
           | "$PY" -c "import json,sys; print(json.load(sys.stdin)[0]['content_details']['download_url'])")
     curl -sL --max-time 3600 -o uavobb.zip "$URL"
@@ -16,7 +21,7 @@ if [ ! -d uavobb ]; then
       && rm -f uavobb.zip
   else
     echo "Not a zip ($(stat -c %s uavobb.zip 2>/dev/null) bytes): Mendeley's browser check again, or the copy is incomplete." \
-      | tee "$OUT/uavobb_blocked.txt"; rm -f uavobb.zip; exit 1
+      | tee "$OUT/uavobb_blocked.txt"; [ "$OURS" = 1 ] && rm -f uavobb.zip; exit 1
   fi
 fi
 # nested zips (a download-all wraps the dataset)
