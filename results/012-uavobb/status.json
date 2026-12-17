@@ -2,5 +2,9 @@
  "job": "012-uavobb.sh",
  "started": "2026-12-17T21:11:18+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "failed",
+ "exit_code": 1,
+ "finished": "2026-12-17T21:11:26+00:00",
+ "seconds": 7.4,
+ "not_pushed": []
 }
