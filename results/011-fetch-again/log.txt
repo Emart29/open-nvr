@@ -5,3 +5,4 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
   1000/17936
   2000/17936
+  3000/17936
