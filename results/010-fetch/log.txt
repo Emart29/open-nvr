@@ -5,3 +5,38 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
   1000/20958
   2000/20958
+  3000/20958
+Traceback (most recent call last):
+  File "<stdin>", line 37, in <module>
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<stdin>", line 26, in one
+  File "/home/ubuntu/opennvr-work/venv/lib/python3.11/site-packages/PIL/Image.py", line 3730, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file '/home/ubuntu/opennvr-work/data/tmpt1puwp57/data/images/train/shard_000/metadata.jsonl'
+find: ‘sds/labels/train’: No such file or directory
+sds train images: 3018  labels: 0
+find: ‘sds/images/val’: No such file or directory
+find: ‘sds/labels/val’: No such file or directory
+sds val images: 0  labels: 0
+586M	sds
+/dev/sda1        19G   11G  7.6G  59% /
+== UAV-OBB
+UAV-OBB: Mendeley sent a browser check, not the zip (5373 bytes).
+== disk at end
+38M	/home/ubuntu/opennvr-work/bin
+600M	/home/ubuntu/opennvr-work/data
+5.7G	/home/ubuntu/opennvr-work/venv
+/dev/sda1        19G   11G  7.6G  59% /
