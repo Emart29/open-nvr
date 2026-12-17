@@ -18,7 +18,7 @@ echo "== disk at start"; df -h "$WORK" | tail -1
 echo "== SeaDronesSee"
 need_gb 4 "SeaDronesSee (shrunk)"
 HF_HUB_DISABLE_PROGRESS_BARS=1 "$PY" - <<'PY'
-import os, shutil, tempfile
+import os, shutil, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from huggingface_hub import HfApi, hf_hub_download
@@ -34,7 +34,14 @@ print(f"{len(files)} files, {len(todo)} to fetch", flush=True)
 def one(f):
     dest = out / f[len("data/"):]
     dest.parent.mkdir(parents=True, exist_ok=True)
-    p = Path(hf_hub_download(REPO, f, repo_type="dataset", local_dir=tmp))
+    for attempt in range(8):          # unauthenticated: Hugging Face may rate-limit
+        try:
+            p = Path(hf_hub_download(REPO, f, repo_type="dataset", local_dir=tmp))
+            break
+        except Exception as exc:
+            if attempt == 7:
+                raise
+            time.sleep(min(300, 15 * 2 ** attempt))
     if f.startswith("data/images/"):
         with Image.open(p) as im:
             im = im.convert("RGB")
