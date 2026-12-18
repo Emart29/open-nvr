@@ -2,5 +2,9 @@
  "job": "032-train-26s.sh",
  "started": "2026-12-18T02:54:09+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "done",
+ "exit_code": 0,
+ "finished": "2026-12-18T07:10:24+00:00",
+ "seconds": 15375.1,
+ "not_pushed": []
 }
