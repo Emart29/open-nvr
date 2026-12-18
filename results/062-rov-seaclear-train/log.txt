@@ -1,0 +1,21 @@
+/home/ubuntu/opennvr-work/data/seaclear/raw
+/home/ubuntu/opennvr-work/data/seaclear/raw/Lokrum
+/home/ubuntu/opennvr-work/data/seaclear/raw/Lokrum/SIP-E323CV
+/home/ubuntu/opennvr-work/data/seaclear/raw/Lokrum/Bluerobotics HD
+/home/ubuntu/opennvr-work/data/seaclear/raw/Lokrum/Paralenz Vaquita Gen 2
+/home/ubuntu/opennvr-work/data/seaclear/raw/Marseille
+/home/ubuntu/opennvr-work/data/seaclear/raw/Marseille/SIP-E323CV
+/home/ubuntu/opennvr-work/data/seaclear/raw/Jakljan
+/home/ubuntu/opennvr-work/data/seaclear/raw/Jakljan/Paralenz Vaquita
+/home/ubuntu/opennvr-work/data/seaclear/raw/Jakljan/Bluerobotics HD
+/home/ubuntu/opennvr-work/data/seaclear/raw/Bistrina
+/home/ubuntu/opennvr-work/data/seaclear/raw/Bistrina/SIP-E323CV
+/home/ubuntu/opennvr-work/data/seaclear/raw/Bistrina/Bluerobotics HD
+/home/ubuntu/opennvr-work/data/seaclear/raw/Bistrina/Paralenz Vaquita Gen 2
+/home/ubuntu/opennvr-work/data/seaclear/raw/Slano
+/home/ubuntu/opennvr-work/data/seaclear/raw/Slano/Paralenz Vaquita
+/home/ubuntu/opennvr-work/data/seaclear/raw/Slano/Bluerobotics HD
+/home/ubuntu/opennvr-work/data/seaclear/raw/dataset.json
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'yaml'
