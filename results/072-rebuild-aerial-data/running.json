@@ -1,0 +1,6 @@
+{
+ "job": "072-rebuild-aerial-data.sh",
+ "started": "2026-12-18T20:32:13+00:00",
+ "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
+ "state": "running"
+}
