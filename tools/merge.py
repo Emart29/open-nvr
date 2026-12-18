@@ -21,7 +21,8 @@ IMG = {".jpg", ".jpeg", ".png"}
 # One name per kind of thing; anything not listed keeps its own name.
 SYNONYMS = {
     "swimmer": "person", "people": "person", "pedestrian": "person", "human": "person",
-    "motorbike": "motorcycle", "motor": "motorcycle", "bike": "bicycle",
+    "motorbike": "two_wheeler", "motorcycle": "two_wheeler", "bike": "two_wheeler",
+    "taxi": "car",  # UAV-OBB marks taxis apart; one "car" class serves OpenNVR better
     "life_saving_appliances": "life_saving", "lifesaving": "life_saving",
     "jet_ski": "jetski", "ship": "boat", "vessel": "boat",
     "lorry": "truck", "pickup": "truck", "minibus": "bus", "suv": "car", "sedan": "car",

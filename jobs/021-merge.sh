@@ -12,6 +12,6 @@ rm -rf "$WORK/data/aerial"
 "$PY" -I "$TOOLS/merge.py" "$WORK" "$OUT"
 cp "$WORK/data/aerial/data.yaml" "$OUT/aerial_data.yaml"
 echo "== ultralytics"
-UV_NO_CACHE=1 VIRTUAL_ENV="$WORK/venv" uv pip install -q "ultralytics==8.4.200"
+UV_NO_CACHE=1 VIRTUAL_ENV="$WORK/venv" "$WORK/bin/uv" pip install -q "ultralytics==8.4.200"
 "$PY" -c "import ultralytics, torch; print('ultralytics', ultralytics.__version__, 'torch', torch.__version__, torch.cuda.is_available())"
-du -sh "$WORK/data/aerial"; df -h "$WORK" | tail -1
+touch "$WORK/data/aerial/.ok"; du -sh "$WORK/data/aerial"; df -h "$WORK" | tail -1

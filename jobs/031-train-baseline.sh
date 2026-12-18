@@ -2,7 +2,9 @@
 # Baseline aerial detector: YOLO26n from COCO weights, 1280 px (small objects
 # seen from above), 80 epochs on the merged set. Copies the summary files back.
 set -euo pipefail
+[ -f "$WORK/data/aerial/.ok" ] || { echo "021-merge has not finished: no merged dataset"; exit 1; }
 PY="$WORK/venv/bin/python"; RUN="$WORK/runs"; NAME=baseline-26n-1280
+"$PY" -c "import ultralytics as u; assert u.__version__.startswith(\"8.4\"), u.__version__"
 mkdir -p "$RUN"; cd "$RUN"; rm -rf "$RUN/$NAME"
 "$PY" - <<PYEOF
 from ultralytics import YOLO
