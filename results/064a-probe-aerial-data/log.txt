@@ -1,0 +1,17 @@
+/dev/sda1        19G   14G  5.4G  72% /
+41M	/home/ubuntu/opennvr-work/bin
+8.0K	/home/ubuntu/opennvr-work/data
+28M	/home/ubuntu/opennvr-work/runs
+5.7G	/home/ubuntu/opennvr-work/venv
+5.3M	/home/ubuntu/opennvr-work/yolo26n.pt
+total 12
+drwx------ 3 ubuntu ubuntu 4096 Dec 18 19:00 .
+drwx------ 6 ubuntu ubuntu 4096 Dec 18 17:40 ..
+drwx------ 2 ubuntu ubuntu 4096 Dec 18 13:17 cou
+train: 0 images, 0 labels
+val: 0 images, 0 labels
+test: 0 images, 0 labels
+ls: cannot access '/home/ubuntu/opennvr-work/data/uavobb': No such file or directory
+ls: cannot access '/home/ubuntu/opennvr-work/data/seadronessee': No such file or directory
+memory.used [MiB], memory.total [MiB]
+0 MiB, 46068 MiB

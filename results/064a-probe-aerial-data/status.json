@@ -2,5 +2,9 @@
  "job": "064a-probe-aerial-data.sh",
  "started": "2026-12-18T19:00:40+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "done",
+ "exit_code": 0,
+ "finished": "2026-12-18T19:00:47+00:00",
+ "seconds": 7.5,
+ "not_pushed": []
 }
