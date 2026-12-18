@@ -1,0 +1,22 @@
+open-nvr main at 8a3ba51 2026-12-18
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+nobody/meva.2018-03-11.16-30-00.16-35-00.hospital.G476.t240.jpg
+nobody/meva.2018-03-11.16-30-00.16-35-00.hospital.G479.t240.jpg
+nobody/meva.2018-03-11.16-30-00.16-35-00.school.G474.t240.jpg
+nobody/meva.2018-03-11.16-30-00.16-35-00.school.G474.t60.jpg
+nobody/meva.2018-03-11.16-35-00.16-40-00.hospital.G479.t240.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.admin.G326.t150.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G331.t150.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G331.t240.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G475.t150.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G505.t150.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G505.t240.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G506.t150.jpg
+[h264 @ 0x3fd52780] co located POCs unavailable
+[h264 @ 0x3fec4ec0] mmco: unref short failure
+[h264 @ 0x3feec140] corrupted macroblock 113 15 (total_coeff=-1)
+[h264 @ 0x3feec140] error while decoding MB 113 15
+nobody/meva.2018-03-11.23-55-00.00-00-00.hospital.G476.t150.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.hospital.G479.t150.jpg
+57/58 pictures; labels in /home/ubuntu/opennvr-work/look-public/cases.csv
+  missing nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G509.t150.jpg: ffmpeg wrote no frame for meva.2018-03-11.23-55-00.00-00-00.bus.G509.t150.jpg

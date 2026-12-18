@@ -1,0 +1,63 @@
+animal/ena24.Coyote.7150.jpg
+animal/ena24.Coyote.7423.jpg
+animal/ena24.Dog.5516.jpg
+animal/ena24.Dog.5689.jpg
+animal/ena24.Dog.5705.jpg
+animal/ena24.Dog.5722.jpg
+animal/ena24.Dog.5778.jpg
+animal/ena24.Domestic_Cat.6707.jpg
+animal/ena24.Domestic_Cat.6739.jpg
+animal/ena24.Domestic_Cat.6742.jpg
+animal/ena24.Domestic_Cat.6768.jpg
+animal/ena24.Grey_Fox.4382.jpg
+animal/ena24.Grey_Fox.4390.jpg
+animal/ena24.Northern_Raccoon.3718.jpg
+animal/ena24.Northern_Raccoon.3801.jpg
+animal/ena24.Northern_Raccoon.3972.jpg
+animal/ena24.Red_Fox.3298.jpg
+animal/ena24.Red_Fox.3468.jpg
+animal/ena24.Virginia_Opossum.1996.jpg
+animal/ena24.Virginia_Opossum.2471.jpg
+stranger/meva.2018-03-07.17-00-00.17-05-00.bus.G506.f5327.jpg
+stranger/meva.2018-03-07.17-00-00.17-05-00.bus.G506.f6979.jpg
+stranger/meva.2018-03-07.17-00-01.17-05-01.bus.G505.f1035.jpg
+stranger/meva.2018-03-07.17-00-01.17-05-01.bus.G505.f4393.jpg
+stranger/meva.2018-03-07.17-05-00.17-10-00.admin.G329.f305.jpg
+stranger/meva.2018-03-07.17-05-00.17-10-00.admin.G329.f4036.jpg
+stranger/meva.2018-03-07.17-05-00.17-10-00.bus.G509.f5653.jpg
+stranger/meva.2018-03-07.17-05-00.17-10-00.bus.G509.f5777.jpg
+stranger/meva.2018-03-07.17-30-01.17-35-01.admin.G326.f1813.jpg
+stranger/meva.2018-03-07.17-30-01.17-35-01.admin.G326.f7170.jpg
+stranger/meva.2018-03-07.17-30-01.17-35-01.school.G423.f1614.jpg
+stranger/meva.2018-03-07.17-30-01.17-35-01.school.G423.f2302.jpg
+stranger/meva.2018-03-11.17-10-02.17-15-02.school.G424.f3282.jpg
+stranger/meva.2018-03-11.17-10-02.17-15-02.school.G424.f3398.jpg
+stranger/meva.2018-03-11.17-25-01.17-30-01.school.G419.f138.jpg
+stranger/meva.2018-03-11.17-25-04.17-30-04.school.G300.f603.jpg
+stranger/meva.2018-03-13.17-10-00.17-15-00.school.G421.f7712.jpg
+stranger/meva.2018-03-13.17-10-00.17-15-00.school.G421.f7957.jpg
+nobody/meva.2018-03-11.11-40-00.11-45-00.school.G474.t240.jpg
+nobody/meva.2018-03-11.11-45-00.11-50-00.school.G474.t240.jpg
+nobody/meva.2018-03-11.16-15-00.16-20-00.hospital.G479.t240.jpg
+nobody/meva.2018-03-11.16-20-00.16-25-00.hospital.G479.t240.jpg
+nobody/meva.2018-03-11.16-30-00.16-35-00.bus.G475.t240.jpg
+nobody/meva.2018-03-11.16-30-00.16-35-00.hospital.G476.t240.jpg
+nobody/meva.2018-03-11.16-30-00.16-35-00.hospital.G479.t240.jpg
+nobody/meva.2018-03-11.16-30-00.16-35-00.school.G474.t240.jpg
+nobody/meva.2018-03-11.16-30-00.16-35-00.school.G474.t60.jpg
+nobody/meva.2018-03-11.16-35-00.16-40-00.hospital.G479.t240.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.admin.G326.t150.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G331.t150.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G331.t240.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G475.t150.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G505.t150.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G505.t240.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G506.t150.jpg
+[h264 @ 0x3fd52780] co located POCs unavailable
+[h264 @ 0x3fec4ec0] mmco: unref short failure
+[h264 @ 0x3feec140] corrupted macroblock 113 15 (total_coeff=-1)
+[h264 @ 0x3feec140] error while decoding MB 113 15
+nobody/meva.2018-03-11.23-55-00.00-00-00.hospital.G476.t150.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.hospital.G479.t150.jpg
+57/58 pictures; labels in /home/ubuntu/opennvr-work/look-public/cases.csv
+  missing nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G509.t150.jpg: ffmpeg wrote no frame for meva.2018-03-11.23-55-00.00-00-00.bus.G509.t150.jpg
