@@ -1,0 +1,24 @@
+open-nvr main at 8a3ba51 2026-12-18
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+58 pictures to test
+nobody/meva.2018-03-11.23-55-00.00-00-00.hospital.G476.t150.jpg
+nobody/meva.2018-03-11.23-55-00.00-00-00.hospital.G479.t150.jpg
+58/58 pictures; labels in /home/ubuntu/opennvr-work/look-public/cases.csv
+/dev/sda1        19G   17G  2.2G  89% /
+== qwen3-vl:4b-instruct
+/dev/sda1        19G   17G  2.2G  89% /
+pull failed: qwen3-vl:4b-instruct
+███████████  ▏ 2.3 GB/2.5 GB  249 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 3a859c4dca68:  90% ▕████████████████  ▏ 2.3 GB/2.5 GB  249 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 3a859c4dca68:  91% ▕████████████████  ▏ 2.3 GB/2.5 GB  249 MB/s      0s[K[?25h[?2026l
+Error: write /home/ubuntu/opennvr-work/ollama-models/blobs/sha256-3a859c4dca6883593e389a08987f04762f2a374d475cabc1538360473a72b1da-partial: no space left on device
+
+== qwen3-vl:8b-instruct
+/dev/sda1        19G   19G     0 100% /
+pull failed: qwen3-vl:8b-instruct
+
+== gemma3:4b
+/dev/sda1        19G   19G     0 100% /
+pull failed: gemma3:4b
+
+done

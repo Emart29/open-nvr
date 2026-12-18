@@ -1,0 +1,17 @@
+time=2026-12-18T19:01:23.007Z level=INFO source=routes.go:2521 msg="server config" env="map[CUDA_VISIBLE_DEVICES: GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: LLAMA_ARG_FIT: LLAMA_ARG_FIT_TARGET: NO_PROXY: OLLAMA_CONTEXT_LENGTH:0 OLLAMA_CREATE_REMOTE:false OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GO_TEMPLATE:true OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11434 OLLAMA_IGPU_ENABLE: OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_DIR: OLLAMA_KV_CACHE_DISK_SIZE: OLLAMA_KV_CACHE_DISK_TTL: OLLAMA_KV_CACHE_POLICY: OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MAX_TRANSFER_STREAMS:4 OLLAMA_MODELS:/home/ubuntu/opennvr-work/ollama-models OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:0 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:true ROCR_VISIBLE_DEVICES: http_proxy: https_proxy: no_proxy:]"
+time=2026-12-18T19:01:23.007Z level=INFO source=routes.go:2523 msg="Ollama cloud disabled: false"
+time=2026-12-18T19:01:23.007Z level=INFO source=images.go:1039 msg="total blobs: 0"
+time=2026-12-18T19:01:23.007Z level=INFO source=images.go:1048 msg="total unused blobs removed: 0"
+time=2026-12-18T19:01:23.007Z level=INFO source=routes.go:2581 msg="Listening on 127.0.0.1:11434 (version 0.40.24)"
+time=2026-12-18T19:01:23.008Z level=INFO source=runner.go:60 msg="discovering available GPUs..."
+time=2026-12-18T19:01:24.189Z level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h25m54.487175429s consecutive_failures=0
+time=2026-12-18T19:01:26.605Z level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=CUDA compute=8.9 name=CUDA0 description="NVIDIA L40S" libdirs=ollama,cuda_v13 driver=13.0 pci_id=0000:06:00.0 type=discrete total="44.4 GiB" available="44.0 GiB"
+time=2026-12-18T19:01:26.605Z level=INFO source=routes.go:2637 msg="vram-based default context" total_vram="44.4 GiB" default_num_ctx=32768
+[GIN] 2026/12/18 - 19:01:26 | 200 | 77.171µs |       127.0.0.1 | GET      "/api/version"
+[GIN] 2026/12/18 - 20:31:18 | 200 |  29.16µs |       127.0.0.1 | HEAD     "/"
+time=2026-12-18T20:31:20.904Z level=INFO source=download.go:182 msg="downloading 3a859c4dca68 in 16 156 MB part(s)"
+[GIN] 2026/12/18 - 20:31:31 | 200 |   12.36s |       127.0.0.1 | POST     "/api/pull"
+[GIN] 2026/12/18 - 20:31:31 | 200 |  32.53µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/12/18 - 20:31:33 | 200 |    2.89s |       127.0.0.1 | POST     "/api/pull"
+[GIN] 2026/12/18 - 20:31:34 | 200 |  29.75µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/12/18 - 20:31:36 | 200 |    2.05s |       127.0.0.1 | POST     "/api/pull"
