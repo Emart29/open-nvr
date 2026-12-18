@@ -1,0 +1,45 @@
+path: /home/ubuntu/opennvr-work/data/seaclear/yolo
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: can_metal
+  1: tarp_plastic
+  2: container_plastic
+  3: bottle_plastic
+  4: tube_cement
+  5: plant
+  6: container_middle_size_metal
+  7: animal_etc
+  8: animal_sponge
+  9: bottle_glass
+  10: wreckage_metal
+  11: unknown_instance
+  12: pipe_plastic
+  13: net_plastic
+  14: animal_shells
+  15: rope_fiber
+  16: animal_urchin
+  17: cup_plastic
+  18: brick_clay
+  19: bag_plastic
+  20: sanitaries_plastic
+  21: clothing_fiber
+  22: cup_ceramic
+  23: boot_rubber
+  24: tire_rubber
+  25: jar_glass
+  26: rov_cable
+  27: rov_tortuga
+  28: branch_wood
+  29: furniture_wood
+  30: snack_wrapper_plastic
+  31: lid_plastic
+  32: cardboard_paper
+  33: rope_plastic
+  34: cable_metal
+  35: animal_fish
+  36: snack_wrapper_paper
+  37: rov_vehicle_leg
+  38: rov_bluerov
+  39: animal_starfish
