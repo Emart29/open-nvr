@@ -2,5 +2,9 @@
  "job": "064-seaclear-check-names.sh",
  "started": "2026-12-18T17:41:10+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "failed",
+ "exit_code": 18,
+ "finished": "2026-12-18T19:00:06+00:00",
+ "seconds": 4736.3,
+ "not_pushed": []
 }
