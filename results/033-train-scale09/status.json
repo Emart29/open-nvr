@@ -2,5 +2,9 @@
  "job": "033-train-scale09.sh",
  "started": "2026-12-18T08:27:59+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "done",
+ "exit_code": 0,
+ "finished": "2026-12-18T11:18:13+00:00",
+ "seconds": 10213.4,
+ "not_pushed": []
 }
