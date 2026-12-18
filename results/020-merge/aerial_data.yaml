@@ -1,0 +1,16 @@
+path: /home/ubuntu/opennvr-work/data/aerial
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: person
+  1: car
+  2: truck
+  3: bus
+  4: bicycle
+  5: other_vehicle
+  6: taxi
+  7: boat
+  8: jetski
+  9: life_saving
+  10: buoy
