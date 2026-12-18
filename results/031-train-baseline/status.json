@@ -2,5 +2,9 @@
  "job": "031-train-baseline.sh",
  "started": "2026-12-18T00:43:47+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "done",
+ "exit_code": 0,
+ "finished": "2026-12-18T02:53:00+00:00",
+ "seconds": 7753.3,
+ "not_pushed": []
 }
