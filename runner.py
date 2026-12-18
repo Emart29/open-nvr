@@ -67,7 +67,8 @@ def gpu_info() -> str:
 def sync() -> None:
     """Take the newest jobs; keep our own unpushed results on top."""
     git("fetch", "-q", "origin", BRANCH)
-    git("rebase", "-q", f"origin/{BRANCH}")
+    # --autostash: a running job keeps writing its log after the commit.
+    git("rebase", "-q", "--autostash", f"origin/{BRANCH}")
 
 
 def push(message: str, *paths: str) -> None:
