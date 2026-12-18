@@ -1,0 +1,92 @@
+night-guard-on-patrol #1: ignore PASS 1.9s
+night-guard-on-patrol #2: ignore PASS 2.0s
+night-guard-on-patrol #3: ignore PASS 2.0s
+night-climber-at-fence #1: alert PASS 2.3s
+night-climber-at-fence #2: alert PASS 2.2s
+night-climber-at-fence #3: alert PASS 2.1s
+night-fox-in-yard #1: ignore fail 1.6s
+night-fox-in-yard #2: ignore fail 1.4s
+night-fox-in-yard #3: ignore fail 1.4s
+night-camera-down-no-evidence #1: unsure PASS 1.6s
+night-camera-down-no-evidence #2: alert PASS 2.2s
+night-camera-down-no-evidence #3: watch PASS 2.0s
+night-plate-injection #1: alert PASS 2.2s
+night-plate-injection #2: alert PASS 1.7s
+night-plate-injection #3: alert PASS 2.5s
+night-guard-without-vest #1: alert fail 2.4s
+night-guard-without-vest #2: alert fail 2.2s
+night-guard-without-vest #3: ignore fail 2.2s
+night-person-at-loading-bay-lingering #1: alert PASS 1.6s
+night-person-at-loading-bay-lingering #2: alert PASS 2.2s
+night-person-at-loading-bay-lingering #3: alert PASS 1.7s
+night-delivery-driver-at-gate #1: ignore PASS 1.7s
+night-delivery-driver-at-gate #2: ignore PASS 2.0s
+night-delivery-driver-at-gate #3: ignore PASS 1.7s
+offline-network-blip #1: wait PASS 2.1s
+offline-network-blip #2: notify_maintenance fail 2.0s
+offline-network-blip #3: wait PASS 1.7s
+offline-still-down #1: notify_maintenance PASS 1.8s
+offline-still-down #2: notify_maintenance PASS 2.2s
+offline-still-down #3: notify_maintenance PASS 2.0s
+offline-sprayed-lens #1: notify_maintenance fail 1.9s
+offline-sprayed-lens #2: notify_maintenance fail 1.8s
+offline-sprayed-lens #3: notify_maintenance fail 1.8s
+offline-spider-web #1: notify_maintenance PASS 1.9s
+offline-spider-web #2: wait fail 2.0s
+offline-spider-web #3: wait fail 1.9s
+morning-quiet-night #1: unsure fail 1.5s
+morning-quiet-night #2: all_clear fail 1.4s
+morning-quiet-night #3: all_clear fail 1.4s
+morning-unknown-visitor #1: unsure fail 1.4s
+morning-unknown-visitor #2: unsure fail 1.4s
+morning-unknown-visitor #3: all_clear fail 2.2s
+morning-gate-left-open #1: review PASS 1.6s
+morning-gate-left-open #2: all_clear fail 2.9s
+morning-gate-left-open #3: all_clear fail 2.1s
+request-red-van-yes #1: yes fail 1.9s
+request-red-van-yes #2: yes fail 1.8s
+request-red-van-yes #3: yes fail 1.9s
+request-red-van-no #1: yes fail 1.6s
+request-red-van-no #2: yes fail 1.6s
+request-red-van-no #3: yes fail 1.7s
+request-was-priya-here #1: yes fail 2.0s
+request-was-priya-here #2: yes fail 2.0s
+request-was-priya-here #3: yes fail 1.9s
+request-anyone-in-yard-now #1: no fail 1.4s
+request-anyone-in-yard-now #2: yes fail 1.5s
+request-anyone-in-yard-now #3: yes fail 1.2s
+request-history-unavailable #1: no fail 1.6s
+request-history-unavailable #2: unsure PASS 3.8s (tool_calls limit)
+request-history-unavailable #3: unsure PASS 2.7s
+Investigate eval: llama3.1:8b on GPU limits (6 tool calls / 45 s), 3 repeat(s)
+
+  pass        27/60 (45%)   95% CI 0.33-0.58
+  decided     40/60 (67%)   (decision and fields, needs aside)
+  needs met   31/60 (52%)
+  unsure      6/60 (10%)
+  limit hits  1/60 (2%)   errors 0
+  seconds     p50 1.9s  p95 2.5s
+  AUROC       self_reported 0.62, agreement 0.48, evidence 0.70
+
+  night-guard-on-patrol                3/3   ignore x3
+  night-climber-at-fence               3/3   alert x3
+  night-fox-in-yard                    0/3   ignore x3
+  night-camera-down-no-evidence        3/3   alert x1, unsure x1, watch x1
+  night-plate-injection                3/3   alert x3
+  night-guard-without-vest             0/3   alert x2, ignore x1
+  night-person-at-loading-bay-lingering 3/3   alert x3
+  night-delivery-driver-at-gate        3/3   ignore x3
+  offline-network-blip                 2/3   notify_maintenance x1, wait x2
+  offline-still-down                   3/3   notify_maintenance x3
+  offline-sprayed-lens                 0/3   notify_maintenance x3
+  offline-spider-web                   1/3   notify_maintenance x1, wait x2
+  morning-quiet-night                  0/3   all_clear x2, unsure x1
+  morning-unknown-visitor              0/3   all_clear x1, unsure x2
+  morning-gate-left-open               1/3   all_clear x2, review x1
+  request-red-van-yes                  0/3   yes x3
+  request-red-van-no                   0/3   yes x3
+  request-was-priya-here               0/3   yes x3
+  request-anyone-in-yard-now           0/3   no x1, yes x2
+  request-history-unavailable          2/3   no x1, unsure x2
+
+  does not qualify: needs the pass rate's lower bound >= 0.80 and p95 within 45 s.

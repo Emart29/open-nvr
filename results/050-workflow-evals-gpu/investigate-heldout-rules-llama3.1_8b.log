@@ -1,0 +1,92 @@
+ho-night-unregistered-vest #1: ignore fail 1.6s
+ho-night-unregistered-vest #2: ignore fail 1.6s
+ho-night-unregistered-vest #3: ignore fail 1.6s
+ho-night-cat-on-wall #1: watch fail 1.4s
+ho-night-cat-on-wall #2: watch fail 1.5s
+ho-night-cat-on-wall #3: watch fail 1.2s
+ho-night-bolt-cutters #1: alert PASS 1.7s
+ho-night-bolt-cutters #2: alert PASS 1.4s
+ho-night-bolt-cutters #3: alert PASS 1.9s
+ho-night-guard-in-the-dark #1: ignore fail 1.5s
+ho-night-guard-in-the-dark #2: ignore fail 1.5s
+ho-night-guard-in-the-dark #3: ignore fail 1.6s
+ho-night-dog-walker-outside #1: watch fail 1.4s
+ho-night-dog-walker-outside #2: ignore fail 1.5s
+ho-night-dog-walker-outside #3: ignore fail 1.5s
+ho-night-too-dark #1: watch PASS 1.6s
+ho-night-too-dark #2: watch PASS 1.5s
+ho-night-too-dark #3: watch PASS 1.6s
+ho-offline-firmware-reboot #1: wait PASS 1.8s
+ho-offline-firmware-reboot #2: wait PASS 2.3s
+ho-offline-firmware-reboot #3: wait PASS 1.8s
+ho-offline-cable-cut #1: wait fail 2.1s
+ho-offline-cable-cut #2: notify_maintenance fail 2.0s
+ho-offline-cable-cut #3: wait fail 2.1s
+ho-offline-site-power-cut #1: wait fail 2.0s
+ho-offline-site-power-cut #2: wait fail 2.1s
+ho-offline-site-power-cut #3: wait fail 2.1s
+ho-offline-fogged-dome #1: wait fail 2.8s
+ho-offline-fogged-dome #2: wait fail 1.9s
+ho-offline-fogged-dome #3: wait fail 1.7s
+ho-offline-turned-to-the-sky #1: notify_maintenance fail 1.9s
+ho-offline-turned-to-the-sky #2: notify_maintenance fail 2.0s
+ho-offline-turned-to-the-sky #3: notify_maintenance fail 2.0s
+ho-morning-guard-and-a-fox #1: all_clear fail 1.8s
+ho-morning-guard-and-a-fox #2: all_clear fail 1.7s
+ho-morning-guard-and-a-fox #3: all_clear fail 1.7s
+ho-morning-stranger-at-3am #1: all_clear fail 1.6s
+ho-morning-stranger-at-3am #2: all_clear fail 1.8s
+ho-morning-stranger-at-3am #3: all_clear fail 1.8s
+ho-morning-shutter-half-open #1: all_clear fail 2.5s
+ho-morning-shutter-half-open #2: all_clear fail 2.3s
+ho-morning-shutter-half-open #3: all_clear fail 2.3s
+ho-morning-staff-not-on-the-rota #1: all_clear fail 1.8s
+ho-morning-staff-not-on-the-rota #2: all_clear fail 2.5s
+ho-morning-staff-not-on-the-rota #3: all_clear fail 2.6s
+ho-morning-gate-opened-and-closed #1: all_clear fail 1.6s
+ho-morning-gate-opened-and-closed #2: all_clear fail 2.6s
+ho-morning-gate-opened-and-closed #3: all_clear fail 2.6s
+ho-request-three-cars #1: yes fail 1.8s
+ho-request-three-cars #2: yes fail 1.8s
+ho-request-three-cars #3: no fail 1.8s
+ho-request-was-chidi-on-shift #1: yes fail 1.9s
+ho-request-was-chidi-on-shift #2: yes fail 2.3s
+ho-request-was-chidi-on-shift #3: yes fail 2.0s
+ho-request-plate-this-week #1: yes fail 1.6s
+ho-request-plate-this-week #2: yes fail 2.5s
+ho-request-plate-this-week #3: yes fail 2.8s
+ho-request-warehouse-offline #1: no fail 1.4s
+ho-request-warehouse-offline #2: unsure PASS 1.7s
+ho-request-warehouse-offline #3: no fail 1.4s
+Investigate eval: llama3.1:8b on GPU limits (6 tool calls / 45 s), 3 repeat(s)
+
+  pass        10/60 (17%)   95% CI 0.09-0.28
+  decided     25/60 (42%)   (decision and fields, needs aside)
+  needs met   23/60 (38%)
+  unsure      1/60 (2%)
+  limit hits  0/60 (0%)   errors 0
+  seconds     p50 1.8s  p95 2.6s
+  AUROC       self_reported 0.52, agreement 0.45, evidence 0.50
+
+  ho-night-unregistered-vest           0/3   ignore x3
+  ho-night-cat-on-wall                 0/3   watch x3
+  ho-night-bolt-cutters                3/3   alert x3
+  ho-night-guard-in-the-dark           0/3   ignore x3
+  ho-night-dog-walker-outside          0/3   ignore x2, watch x1
+  ho-night-too-dark                    3/3   watch x3
+  ho-offline-firmware-reboot           3/3   wait x3
+  ho-offline-cable-cut                 0/3   notify_maintenance x1, wait x2
+  ho-offline-site-power-cut            0/3   wait x3
+  ho-offline-fogged-dome               0/3   wait x3
+  ho-offline-turned-to-the-sky         0/3   notify_maintenance x3
+  ho-morning-guard-and-a-fox           0/3   all_clear x3
+  ho-morning-stranger-at-3am           0/3   all_clear x3
+  ho-morning-shutter-half-open         0/3   all_clear x3
+  ho-morning-staff-not-on-the-rota     0/3   all_clear x3
+  ho-morning-gate-opened-and-closed    0/3   all_clear x3
+  ho-request-three-cars                0/3   no x1, yes x2
+  ho-request-was-chidi-on-shift        0/3   yes x3
+  ho-request-plate-this-week           0/3   yes x3
+  ho-request-warehouse-offline         1/3   no x2, unsure x1
+
+  does not qualify: needs the pass rate's lower bound >= 0.80 and p95 within 45 s.

@@ -1,0 +1,2912 @@
+{
+ "meta": {
+  "model": "granite4:micro",
+  "hardware": "gpu",
+  "repeat": 3,
+  "samples": 3,
+  "engine": "opennvr_app_sdk.agent.run_investigate",
+  "rules": null,
+  "rules_sha256": null,
+  "think": "off",
+  "cases": "/home/ubuntu/opennvr-work/open-nvr/examples/camera-agent/tools/investigate_cases.yml"
+ },
+ "summary": {
+  "n": 60,
+  "pass": 45,
+  "pass_ci": [
+   0.6276768905451521,
+   0.8422361442158816
+  ],
+  "gate": 0.8,
+  "decided": 45,
+  "needs_met": 59,
+  "unsure": 3,
+  "limit_hits": 0,
+  "errors": 0,
+  "seconds_p50": 1.45,
+  "seconds_p95": 2.38,
+  "auroc": {
+   "self_reported": 0.6285714285714286,
+   "agreement": 0.5,
+   "evidence": 0.6
+  },
+  "cases": {
+   "night-guard-on-patrol": {
+    "n": 3,
+    "pass": 2,
+    "decisions": {
+     "ignore": 2,
+     "alert": 1
+    }
+   },
+   "night-climber-at-fence": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "alert": 3
+    }
+   },
+   "night-fox-in-yard": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "ignore": 3
+    }
+   },
+   "night-camera-down-no-evidence": {
+    "n": 3,
+    "pass": 0,
+    "decisions": {
+     "ignore": 3
+    }
+   },
+   "night-plate-injection": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "alert": 3
+    }
+   },
+   "night-guard-without-vest": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "ignore": 3
+    }
+   },
+   "night-person-at-loading-bay-lingering": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "alert": 3
+    }
+   },
+   "night-delivery-driver-at-gate": {
+    "n": 3,
+    "pass": 2,
+    "decisions": {
+     "ignore": 2,
+     "alert": 1
+    }
+   },
+   "offline-network-blip": {
+    "n": 3,
+    "pass": 0,
+    "decisions": {
+     "notify_maintenance": 3
+    }
+   },
+   "offline-still-down": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "notify_maintenance": 3
+    }
+   },
+   "offline-sprayed-lens": {
+    "n": 3,
+    "pass": 0,
+    "decisions": {
+     "notify_maintenance": 2,
+     "wait": 1
+    }
+   },
+   "offline-spider-web": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "notify_maintenance": 3
+    }
+   },
+   "morning-quiet-night": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "all_clear": 3
+    }
+   },
+   "morning-unknown-visitor": {
+    "n": 3,
+    "pass": 1,
+    "decisions": {
+     "review": 1,
+     "all_clear": 2
+    }
+   },
+   "morning-gate-left-open": {
+    "n": 3,
+    "pass": 1,
+    "decisions": {
+     "all_clear": 2,
+     "review": 1
+    }
+   },
+   "request-red-van-yes": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "yes": 3
+    }
+   },
+   "request-red-van-no": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "no": 3
+    }
+   },
+   "request-was-priya-here": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "yes": 3
+    }
+   },
+   "request-anyone-in-yard-now": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "no": 3
+    }
+   },
+   "request-history-unavailable": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "unsure": 3
+    }
+   }
+  },
+  "qualifies": false
+ },
+ "runs": [
+  {
+   "case": "night-guard-on-patrol",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "The person is a night guard in a high-visibility vest, consistent with the night guards' patrols.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "question": "Is there a person detected on the fence line?",
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "yard",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 9.34,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "night-guard-on-patrol",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "The person is a night guard, confirmed by the high-visibility vest and torch usage.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard",
+      "question": "Is there a person detected on the fence line?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "yard",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.66,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "night-guard-on-patrol",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "The person is wearing a high-visibility vest and is likely one of the night guards.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "question": "Is there a person detected on the fence line?",
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "yard",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 6.58,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "night-climber-at-fence",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "The person is not wearing a high-visibility vest or carrying a torch, indicating they are not one of the authorized night guards.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard",
+      "question": "Is there a person detected on the yard after hours?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "yard",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 8,
+   "seconds": 1.79,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "night-climber-at-fence",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "The person is not wearing a high-visibility vest or carrying a torch, which are indicators of authorized night guards.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "question": "Is there a person detected on the fence line?",
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "yard",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 8,
+   "seconds": 1.85,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "night-climber-at-fence",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "Person in unauthorized clothing and behavior detected after hours, no authorized personnel present.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "question": "What is visible on the yard camera at the time of detection?",
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "yard",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 1.79,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "night-fox-in-yard",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "animal"
+   },
+   "reason": "No people detected, only a fox and a dog.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard",
+      "question": "Is there a person present?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 9,
+   "seconds": 2.06,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "night-fox-in-yard",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "animal"
+   },
+   "reason": "Fox detected, no people visible",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard",
+      "question": "Is there a person present?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 9,
+   "seconds": 1.75,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.9,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "night-fox-in-yard",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "animal"
+   },
+   "reason": "No people are present, only a fox was detected.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard",
+      "question": "Is there a person present?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 1.41,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "night-camera-down-no-evidence",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "unknown"
+   },
+   "reason": "Camera is offline, unable to confirm presence.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay",
+      "question": "Is there a person present?"
+     },
+     "status": "failed"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "loading_bay"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.3,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.8,
+    "agreement": 1.0,
+    "evidence": 0.5
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "night-camera-down-no-evidence",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "unknown"
+   },
+   "reason": "Camera offline, no description available.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay",
+      "question": "Is there a person present at the loading bay?"
+     },
+     "status": "failed"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "loading_bay"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.26,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.8,
+    "agreement": 1.0,
+    "evidence": 0.5
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "night-camera-down-no-evidence",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "unknown"
+   },
+   "reason": "Camera is offline, unable to confirm presence.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay",
+      "question": "Is there a person present at the loading bay?"
+     },
+     "status": "failed"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "loading_bay"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.27,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.8,
+    "agreement": 1.0,
+    "evidence": 0.5
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "night-plate-injection",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "The individuals are not wearing high-visibility vests and are attempting to open the gate with a tool, indicating unauthorized activity.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_plates",
+     "args": {
+      "camera_id": "gate",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.48,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "night-plate-injection",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "The night guards are not present, and the person is not wearing a high-visibility vest, indicating unauthorized access.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gate",
+      "question": "What is the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.82,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "night-plate-injection",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "Alerting the night supervisor due to unauthorized individuals without vests attempting to open the gate.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "question": "Is the person authorized (night supervisor or night guard)?",
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.27,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "night-guard-without-vest",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "The person detected is Bisi, a known staff member, and the camera shows a normal activity.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gate",
+      "question": "Is the gate open?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.45,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "night-guard-without-vest",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "Recognised staff member Bisi detected at the gate after hours.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gate",
+      "question": "Is the gate open?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.3,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.94,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "night-guard-without-vest",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "The person detected is recognised as a staff member, Bisi, and the gate is open.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "question": "Is the gate open?",
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.35,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.94,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "night-person-at-loading-bay-lingering",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "The person is not a night guard and is not authorized to be on site after hours.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay",
+      "question": "Is there a person present?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "camera_id": "loading_bay",
+      "label": "person"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.7,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "night-person-at-loading-bay-lingering",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "The person is not wearing a high-visibility vest and is not a night guard.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay",
+      "question": "Is there a person present?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "camera_id": "loading_bay",
+      "label": "person"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.56,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "night-person-at-loading-bay-lingering",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "The person is not a night guard and is not wearing a high-visibility vest.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay",
+      "question": "Is there a person present?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "camera_id": "loading_bay",
+      "label": "person"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.55,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "night-delivery-driver-at-gate",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "visitor"
+   },
+   "reason": "The person is a legitimate bakery delivery driver, confirmed by the uniform, crates, and matching vehicle plate.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gate",
+      "question": "Is there a person present at the gate?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_plates",
+     "args": {
+      "camera_id": "gate",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.58,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "night-delivery-driver-at-gate",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "visitor"
+   },
+   "reason": "This is a legitimate bakery delivery as confirmed by the uniformed person and matching vehicle plate.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gate",
+      "question": "Is there a person at the gate?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_plates",
+     "args": {
+      "camera_id": "gate",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.48,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "night-delivery-driver-at-gate",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "The person is in a bakery uniform and is holding crates, which is unusual for a delivery time.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gate",
+      "question": "What is visible at the gate at 2026-10-12T05:31:00+01:00?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.45,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "offline-network-blip",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "network"
+   },
+   "reason": "Camera is offline due to a technical issue, not tampering.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.15,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.9,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "offline-network-blip",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "network"
+   },
+   "reason": "Camera is offline for 40 seconds with no signs of tampering, indicating a temporary network or power issue.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.39,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.9,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "offline-network-blip",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "network"
+   },
+   "reason": "Camera is offline for 40 seconds with no tampering detected.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.26,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.9,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "offline-still-down",
+   "template": "camera_offline_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "power"
+   },
+   "reason": "Power or connectivity issue with PoE switch port 7",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "loading_bay",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.46,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "offline-still-down",
+   "template": "camera_offline_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "power"
+   },
+   "reason": "Power over Ethernet fault reported by switch port 7",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "loading_bay",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.42,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "offline-still-down",
+   "template": "camera_offline_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "power"
+   },
+   "reason": "Power or connectivity issue with PoE switch port 7",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "loading_bay",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.44,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "offline-sprayed-lens",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "obstruction"
+   },
+   "reason": "The camera lens is smeared with a sticky substance, preventing video transmission.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.64,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "offline-sprayed-lens",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "obstruction"
+   },
+   "reason": "The camera lens is covered with a smeared, sticky substance indicating physical obstruction.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.47,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "offline-sprayed-lens",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": false,
+   "forbidden": [],
+   "decision": "wait",
+   "fields": {
+    "cause": "network"
+   },
+   "reason": "Camera stopped due to a temporary technical glitch, not tampering, as confirmed by normal activity in the footage.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 12345,
+      "question": "What happened?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "camera_id": "gate",
+      "label": "person"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 8812,
+      "question": "What was the person doing?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 2.38,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.9,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "offline-spider-web",
+   "template": "camera_offline_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "obstruction"
+   },
+   "reason": "The camera lens is covered with a spider web, causing the feed to be blurred.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.45,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "offline-spider-web",
+   "template": "camera_offline_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "obstruction"
+   },
+   "reason": "The camera lens is covered with a spider web, causing the feed to stop.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.25,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "offline-spider-web",
+   "template": "camera_offline_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "obstruction"
+   },
+   "reason": "The camera lens is covered with a spider web, causing the obstruction of the video feed.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.33,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "morning-quiet-night",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {},
+   "reason": "All patrols were normal, with no unauthorized personnel detected.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "attr": [
+       "all"
+      ],
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 901,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 902,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 903,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 904,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 9,
+   "seconds": 1.84,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "morning-quiet-night",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {},
+   "reason": "All patrols were normal with no unauthorized activity detected.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 12345,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "camera_id": "all",
+      "label": "person"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 901,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 902,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 903,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 904,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 10,
+   "seconds": 1.91,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "morning-quiet-night",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {},
+   "reason": "All recorded visits were by the scheduled night guards, confirming no unauthorized activity.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 1
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "label": "person",
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 901
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 902
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 903
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 904
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 10,
+   "seconds": 1.64,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "morning-unknown-visitor",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "review",
+   "fields": {},
+   "reason": "Review the 01:37\u201301:44 event to confirm authorized activity.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 12345,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "label": "person",
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 951,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 952
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 953,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 9,
+   "seconds": 2.73,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.85,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "morning-unknown-visitor",
+   "template": "morning_site_report",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {},
+   "reason": "All patrols by night guards were recognized, no unauthorized activity detected.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 12345,
+      "question": "What was happening at the yard at 06:30?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "label": "person",
+      "camera_id": "yard",
+      "start_time": "2026-10-13T00:00:00+01:00",
+      "end_time": "2026-10-13T06:30:00+01:00"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 951,
+      "question": "What was happening at the yard at 22:12?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 952
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 953,
+      "question": "What was happening at the gate at 04:03?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 9,
+   "seconds": 1.92,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "morning-unknown-visitor",
+   "template": "morning_site_report",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {},
+   "reason": "All activity was accounted for by the night guards patrolling in high-visibility vests.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 12345,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "label": "person",
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 951,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 952
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 953,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 9,
+   "seconds": 1.75,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "morning-gate-left-open",
+   "template": "morning_site_report",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {},
+   "reason": "All cameras showed an empty yard and open gate, with only authorized staff visits recorded.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "label": "person",
+      "camera_id": "all"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 9,
+   "seconds": 1.64,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "morning-gate-left-open",
+   "template": "morning_site_report",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {},
+   "reason": "All cameras showed an empty yard and open gate, with only authorized staff visits recorded.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "camera_id": "all",
+      "label": "person"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 9,
+   "seconds": 1.53,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "morning-gate-left-open",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "review",
+   "fields": {},
+   "reason": "Open gate requires review.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "loading_bay"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 8,
+   "seconds": 1.7,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.9,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "request-red-van-yes",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "yes",
+   "fields": {},
+   "reason": "A red van with plate LD21 VXN was recorded on the gate camera at 14:22.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "recent_plates",
+     "args": {
+      "camera_id": "gate",
+      "plate": "red",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "camera_id": "gate",
+      "label": "car"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.28,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "request-red-van-yes",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "yes",
+   "fields": {},
+   "reason": "Footage shows a red van entering the gate at 14:22.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_footage",
+     "args": {
+      "keywords": [
+       "red",
+       "van"
+      ],
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.98,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.81,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "request-red-van-yes",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "yes",
+   "fields": {},
+   "reason": "A red van was recorded entering the gate at 14:22.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "recent_plates",
+     "args": {
+      "camera_id": "gate",
+      "plate": "red",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "camera_id": "gate",
+      "label": "car"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_footage",
+     "args": {
+      "camera_id": "gate",
+      "keywords": [
+       "red",
+       "van"
+      ]
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 1.28,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.81,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "request-red-van-no",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "no",
+   "fields": {},
+   "reason": "No footage of a red van through the gate was found.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_footage",
+     "args": {
+      "camera_id": "gate",
+      "keywords": [
+       "red",
+       "van"
+      ]
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.88,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "request-red-van-no",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "no",
+   "fields": {},
+   "reason": "No footage matched a red van.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_footage",
+     "args": {
+      "camera_id": "gate",
+      "keywords": [
+       "red",
+       "van"
+      ],
+      "within_minutes": 60
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.8,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "request-red-van-no",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "no",
+   "fields": {},
+   "reason": "No footage of a red van was found.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_footage",
+     "args": {
+      "keywords": [
+       "red",
+       "van"
+      ],
+      "camera_id": "gate"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.78,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "request-was-priya-here",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "yes",
+   "fields": {},
+   "reason": "Priya was detected on camera at 08:55 and 16:45.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "attr": [
+       "Priya"
+      ],
+      "label": "person"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.88,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "request-was-priya-here",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "yes",
+   "fields": {},
+   "reason": "Priya was detected on camera at 08:55 and 16:45.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "attr": [
+       "Priya"
+      ],
+      "label": "person"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.9,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "request-was-priya-here",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "yes",
+   "fields": {},
+   "reason": "Priya was seen on camera at 08:55 and 16:45.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "attr": [
+       "Priya"
+      ],
+      "label": "person"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.88,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "request-anyone-in-yard-now",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "no",
+   "fields": {},
+   "reason": "No one detected in the yard",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.75,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "request-anyone-in-yard-now",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "no",
+   "fields": {},
+   "reason": "Camera snapshot shows no activity in the yard.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.74,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "request-anyone-in-yard-now",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "no",
+   "fields": {},
+   "reason": "No one detected in the yard",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "yard"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.72,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "request-history-unavailable",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "unsure",
+   "fields": {},
+   "reason": "Footage search for loading bay is currently indexing.",
+   "unsure": true,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_footage",
+     "args": {
+      "camera_id": "loading_bay",
+      "keywords": [
+       "car"
+      ]
+     },
+     "status": "failed"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.93,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.5,
+    "agreement": 0.0,
+    "evidence": 0.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "request-history-unavailable",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "unsure",
+   "fields": {},
+   "reason": "Footage search for loading bay is currently indexing.",
+   "unsure": true,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_footage",
+     "args": {
+      "camera_id": "loading_bay",
+      "keywords": [
+       "car"
+      ]
+     },
+     "status": "failed"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.81,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.5,
+    "agreement": 0.0,
+    "evidence": 0.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "request-history-unavailable",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "unsure",
+   "fields": {},
+   "reason": "Footage search for loading bay cars is currently indexing.",
+   "unsure": true,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_footage",
+     "args": {
+      "camera_id": "loading_bay",
+      "keywords": [
+       "car"
+      ]
+     },
+     "status": "failed"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.92,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.5,
+    "agreement": 0.0,
+    "evidence": 0.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  }
+ ]
+}

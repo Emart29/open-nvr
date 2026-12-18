@@ -1,0 +1,2 @@
+usage: fetch_look_public.py [-h] --out OUT [--manifest MANIFEST]
+fetch_look_public.py: error: ffmpeg is needed for the MEVA frames

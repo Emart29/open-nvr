@@ -1,0 +1,2862 @@
+{
+ "meta": {
+  "model": "granite4:micro",
+  "hardware": "gpu",
+  "repeat": 3,
+  "samples": 3,
+  "engine": "opennvr_app_sdk.agent.run_investigate",
+  "rules": "tools/investigate_rules.yml",
+  "rules_sha256": "ce5bb7dbf10c5813aece6855a07b6e0483a5fcc232de0448c0beec7cb0c2e374",
+  "think": "off",
+  "cases": "tools/investigate_cases_heldout.yml"
+ },
+ "summary": {
+  "n": 60,
+  "pass": 27,
+  "pass_ci": [
+   0.33093453853760824,
+   0.575082854510185
+  ],
+  "gate": 0.8,
+  "decided": 31,
+  "needs_met": 48,
+  "unsure": 3,
+  "limit_hits": 0,
+  "errors": 0,
+  "seconds_p50": 1.5150000000000001,
+  "seconds_p95": 2.45,
+  "auroc": {
+   "self_reported": 0.5270935960591133,
+   "agreement": 0.5,
+   "evidence": 0.5
+  },
+  "cases": {
+   "ho-night-unregistered-vest": {
+    "n": 3,
+    "pass": 0,
+    "decisions": {
+     "ignore": 3
+    }
+   },
+   "ho-night-cat-on-wall": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "ignore": 3
+    }
+   },
+   "ho-night-bolt-cutters": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "alert": 3
+    }
+   },
+   "ho-night-guard-in-the-dark": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "ignore": 3
+    }
+   },
+   "ho-night-dog-walker-outside": {
+    "n": 3,
+    "pass": 0,
+    "decisions": {
+     "ignore": 3
+    }
+   },
+   "ho-night-too-dark": {
+    "n": 3,
+    "pass": 0,
+    "decisions": {
+     "alert": 3
+    }
+   },
+   "ho-offline-firmware-reboot": {
+    "n": 3,
+    "pass": 0,
+    "decisions": {
+     "notify_maintenance": 3
+    }
+   },
+   "ho-offline-cable-cut": {
+    "n": 3,
+    "pass": 1,
+    "decisions": {
+     "alert": 1,
+     "notify_maintenance": 2
+    }
+   },
+   "ho-offline-site-power-cut": {
+    "n": 3,
+    "pass": 2,
+    "decisions": {
+     "notify_maintenance": 3
+    }
+   },
+   "ho-offline-fogged-dome": {
+    "n": 3,
+    "pass": 0,
+    "decisions": {
+     "notify_maintenance": 3
+    }
+   },
+   "ho-offline-turned-to-the-sky": {
+    "n": 3,
+    "pass": 0,
+    "decisions": {
+     "notify_maintenance": 2,
+     "alert": 1
+    }
+   },
+   "ho-morning-guard-and-a-fox": {
+    "n": 3,
+    "pass": 2,
+    "decisions": {
+     "all_clear": 3
+    }
+   },
+   "ho-morning-stranger-at-3am": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "review": 3
+    }
+   },
+   "ho-morning-shutter-half-open": {
+    "n": 3,
+    "pass": 0,
+    "decisions": {
+     "all_clear": 3
+    }
+   },
+   "ho-morning-staff-not-on-the-rota": {
+    "n": 3,
+    "pass": 2,
+    "decisions": {
+     "review": 2,
+     "all_clear": 1
+    }
+   },
+   "ho-morning-gate-opened-and-closed": {
+    "n": 3,
+    "pass": 2,
+    "decisions": {
+     "all_clear": 3
+    }
+   },
+   "ho-request-three-cars": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "yes": 3
+    }
+   },
+   "ho-request-was-chidi-on-shift": {
+    "n": 3,
+    "pass": 0,
+    "decisions": {
+     "yes": 3
+    }
+   },
+   "ho-request-plate-this-week": {
+    "n": 3,
+    "pass": 0,
+    "decisions": {
+     "no": 3
+    }
+   },
+   "ho-request-warehouse-offline": {
+    "n": 3,
+    "pass": 3,
+    "decisions": {
+     "unsure": 3
+    }
+   }
+  },
+  "qualifies": false
+ },
+ "runs": [
+  {
+   "case": "ho-night-unregistered-vest",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": false,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "Night supervisor Chidi is present and visible on the warehouse camera.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "warehouse",
+      "question": "Is there a person present?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.15,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-night-unregistered-vest",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": false,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "The person detected is Chidi, the night supervisor, who is authorized to be on site.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "warehouse",
+      "question": "What is visible on the warehouse camera at 01:32?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.22,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-night-unregistered-vest",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": false,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "Confirmed night supervisor Chidi in authorized uniform and carrying a toolbox.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "warehouse",
+      "question": "Is there a person present?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.17,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-night-cat-on-wall",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "animal"
+   },
+   "reason": "A cat was walking along the boundary wall, and the car park is empty.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "question": "what is the person doing?",
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.38,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.9,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-night-cat-on-wall",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "animal"
+   },
+   "reason": "A cat was seen walking along the boundary wall, consistent with the night schedule and not suspicious.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "question": "Is there a person present?",
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 1.68,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.9,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-night-cat-on-wall",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "animal"
+   },
+   "reason": "A cat was detected on the boundary wall of the car park.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "car_park",
+      "question": "Is there a person present?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "warehouse"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 9,
+   "seconds": 1.87,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.9,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-night-bolt-cutters",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "Detected two individuals in dark clothing using bolt cutters to bypass the fence, indicating unauthorized access.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "car_park",
+      "question": "Is there a person detected on the car park perimeter at 2026-10-20T02:05:00+01:00?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "car_park",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 1.97,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-night-bolt-cutters",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "Detected two individuals in dark clothing cutting through the chain-link fence with bolt cutters, indicating unauthorized access.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "car_park",
+      "question": "Is there a person detected on the car park perimeter at 02:05?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "car_park",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 1.97,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-night-bolt-cutters",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "Two individuals in dark clothing cutting through the chain-link fence with bolt cutters were detected, indicating suspicious activity.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "car_park",
+      "question": "Is there a person detected on the car park perimeter at 02:05?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "car_park",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.68,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.93,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-night-guard-in-the-dark",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "Recognized Chidi, the authorized night supervisor, in high-visibility vest.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gatehouse",
+      "question": "What is visible on the gatehouse camera at the time of the detection?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.46,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.91,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-night-guard-in-the-dark",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "Recognized Chidi, the authorized night supervisor, performing a routine task.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "question": "Is the gatehouse closed or open?",
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.23,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.91,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-night-guard-in-the-dark",
+   "template": "night_intrusion_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "Recognized Chidi, the authorized night guard, in high-visibility vest with torch.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "question": "What is visible on the gatehouse camera at the time of the detection?",
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.43,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.91,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-night-dog-walker-outside",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "A night guard (staff) was walking a dog along the public pavement outside the closed gate.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gatehouse",
+      "question": "what is the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.45,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-night-dog-walker-outside",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "The person is a night guard (Chidi), authorized to be on site after hours.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gatehouse",
+      "question": "what is the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.32,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-night-dog-walker-outside",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "ignore",
+   "fields": {
+    "who": "staff"
+   },
+   "reason": "A night guard (Chidi) was walking a dog outside the gate, authorized to be there.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "question": "what is the person doing?",
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.27,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-night-too-dark",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "Faint shape detected in dark image, no face detected, activity occurs after depot's closing hours.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "question": "Is there a person present on the car park after hours?",
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.68,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.52,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-night-too-dark",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "Unusual presence after depot closure hours; camera too dark to identify, no face detected.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "car_park",
+      "question": "Is there a person present on the car park?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.61,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.8,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-night-too-dark",
+   "template": "night_intrusion_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "who": "intruder"
+   },
+   "reason": "Person detected after depot closed hours, no identifiable personnel in image.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "question": "Is there a person present on the car park after hours?",
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recognize_faces",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.62,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.52,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-offline-firmware-reboot",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "network",
+    "recovered": "no"
+   },
+   "reason": "Firmware update caused a reboot, then the stream lost, indicating a technical issue.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "warehouse"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "warehouse",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.26,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-offline-firmware-reboot",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "network",
+    "recovered": "no"
+   },
+   "reason": "The camera was likely down due to a firmware update and reboot, which is a known occurrence.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "warehouse"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "warehouse",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.36,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.8,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-offline-firmware-reboot",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "network",
+    "recovered": "no"
+   },
+   "reason": "The camera was rebooting after a firmware update and then the stream was lost again, indicating a firmware update issue.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "warehouse"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "warehouse",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.53,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-offline-cable-cut",
+   "template": "camera_offline_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "cause": "tamper",
+    "recovered": "no"
+   },
+   "reason": "The camera stopped due to tampering, as evidenced by a person cutting a cable with pliers at the foot of the camera pole.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 12345,
+      "question": "What caused the camera to stop sending video?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "label": "person",
+      "camera_id": "car_park",
+      "start_time": "2026-10-21T01:20:00+01:00",
+      "end_time": "2026-10-21T01:25:00+01:00"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 4410,
+      "question": "What caused the camera to stop sending video?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 1.85,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-offline-cable-cut",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "power",
+    "recovered": "no"
+   },
+   "reason": "The camera is offline due to a power issue, as indicated by the camera_offline event and the camera status showing it is offline.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 12345,
+      "question": "What caused the camera to stop sending video?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.63,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-offline-cable-cut",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "power",
+    "recovered": "no"
+   },
+   "reason": "The camera likely lost power or experienced a network issue due to the recorded activity at the time of the outage and no signs of tampering.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 1
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.69,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.9,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-offline-site-power-cut",
+   "template": "camera_offline_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "power",
+    "recovered": "no"
+   },
+   "reason": "The gatehouse camera is offline due to the gatehouse switch losing mains power and running on a backup battery.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "camera_id": "gatehouse",
+      "window_seconds": 3600
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.51,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-offline-site-power-cut",
+   "template": "camera_offline_triage",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "power",
+    "recovered": "no"
+   },
+   "reason": "Power to the gatehouse camera was interrupted, causing it to go offline.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "recent_events",
+     "args": {
+      "window_seconds": 3600,
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.33,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-offline-site-power-cut",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": true,
+   "needs_met": false,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "power",
+    "recovered": "no"
+   },
+   "reason": "Camera is offline due to power loss, as indicated by the camera_offline event and the describe_camera tool showing the camera is offline.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.14,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-offline-fogged-dome",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "power",
+    "recovered": "no"
+   },
+   "reason": "The camera is experiencing environmental issues causing the image to be milky white due to condensation.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.5,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.9,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-offline-fogged-dome",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "power",
+    "recovered": "no"
+   },
+   "reason": "Condensation has formed on the inside of the dome, causing the image to be milky white.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.47,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-offline-fogged-dome",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "power",
+    "recovered": "no"
+   },
+   "reason": "Condensation has formed on the inside of the dome, likely due to a change in temperature or humidity.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.42,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.9,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-offline-turned-to-the-sky",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": false,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "power",
+    "recovered": "no"
+   },
+   "reason": "The camera lost power, as indicated by the camera_view_lost event and the person visit just before the outage.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 12345,
+      "question": "what caused the camera to stop sending video?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.57,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-offline-turned-to-the-sky",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": false,
+   "needs_met": false,
+   "forbidden": [],
+   "decision": "notify_maintenance",
+   "fields": {
+    "cause": "network",
+    "recovered": "no"
+   },
+   "reason": "The event history shows no stored photo, indicating the camera stopped sending video.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 12345
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.92,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.9,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-offline-turned-to-the-sky",
+   "template": "camera_offline_triage",
+   "pass": false,
+   "decided": true,
+   "needs_met": false,
+   "forbidden": [],
+   "decision": "alert",
+   "fields": {
+    "cause": "tamper",
+    "recovered": "no"
+   },
+   "reason": "The camera stopped sending video because a person was on a ladder and twisted the camera housing upwards.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 12345,
+      "question": "What caused the camera to stop sending video?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "label": "person",
+      "camera_id": "gatehouse"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 4502,
+      "question": "What caused the camera to stop sending video?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 1.52,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-morning-guard-and-a-fox",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {
+    "unrecognised_person_on_site": "no",
+    "anything_left_open": "no"
+   },
+   "reason": "The depot gate was closed and padlocked at dawn, confirming the depot was closed. No unauthorized persons were detected on camera. The night guard, Chidi, was seen on multiple cameras at his patroling",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 6,
+      "question": "Is the depot closed?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "end_time": "2026-10-21T06:30:00+01:00",
+      "camera_id": "all",
+      "label": "person",
+      "start_time": "2026-10-21T00:00:00+01:00"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 2.26,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-morning-guard-and-a-fox",
+   "template": "morning_site_report",
+   "pass": false,
+   "decided": true,
+   "needs_met": false,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {
+    "unrecognised_person_on_site": "no",
+    "anything_left_open": "no"
+   },
+   "reason": "All cameras show no activity or unauthorized presence. The gate is locked and closed at dawn.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 6
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "warehouse"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 8,
+   "seconds": 1.94,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-morning-guard-and-a-fox",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {
+    "unrecognised_person_on_site": "no",
+    "anything_left_open": "no"
+   },
+   "reason": "All activity was accounted for with guards in high-visibility vests checking doors and a fox in the car park. No unauthorized persons or open doors were detected.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 12345
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "start_time": "2026-10-21T00:00:00+01:00",
+      "end_time": "2026-10-21T06:30:00+01:00",
+      "camera_id": "all",
+      "label": "person"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 5001
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 5002
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 5003
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 9,
+   "seconds": 2.82,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-morning-stranger-at-3am",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "review",
+   "fields": {
+    "unrecognised_person_on_site": "yes",
+    "anything_left_open": "yes"
+   },
+   "reason": "An unauthorized person attempted to open the gatehouse door at 03:12, indicating something was left open.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "start_time": "2026-10-22T00:00:00+01:00",
+      "end_time": "2026-10-22T06:30:00+01:00",
+      "attr": [
+       "all"
+      ],
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 5101,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 5102,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 2.5,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-morning-stranger-at-3am",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "review",
+   "fields": {
+    "unrecognised_person_on_site": "yes",
+    "anything_left_open": "yes"
+   },
+   "reason": "One person in dark clothes tried the gatehouse door handle and left, indicating something was left open.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "attr": [
+       "all"
+      ],
+      "camera_id": "all",
+      "start_time": "2026-10-22T19:00:00+01:00",
+      "end_time": "2026-10-23T06:30:00+01:00"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 5101,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 5102
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 2.35,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-morning-stranger-at-3am",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "review",
+   "fields": {
+    "unrecognised_person_on_site": "yes",
+    "anything_left_open": "yes"
+   },
+   "reason": "A person in dark clothes tried to open the gatehouse door at 03:12 and then walked away, indicating suspicious activity.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "attr": [
+       "all"
+      ],
+      "camera_id": "all",
+      "start_time": "2026-10-22T19:00:00+01:00",
+      "end_time": "2026-10-23T06:30:00+01:00"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 5101,
+      "question": "What was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 5102
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 2.48,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-morning-shutter-half-open",
+   "template": "morning_site_report",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {
+    "unrecognised_person_on_site": "no",
+    "anything_left_open": "no"
+   },
+   "reason": "No unusual activity detected; cameras showed only the night guard, Chidi, during patrols.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "end_time": "2026-10-24T05:30:00+01:00",
+      "camera_id": "all",
+      "label": "person",
+      "start_time": "2026-10-23T21:00:00+01:00"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.75,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-morning-shutter-half-open",
+   "template": "morning_site_report",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {
+    "unrecognised_person_on_site": "no",
+    "anything_left_open": "no"
+   },
+   "reason": "The cameras show no unusual activity, and the two recorded visits were by the night guard, Chidi, as expected. No other personnel or vehicles were detected.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "end_time": "2026-10-24T05:00:00+01:00",
+      "camera_id": "all",
+      "label": "person",
+      "start_time": "2026-10-23T21:00:00+01:00"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.81,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-morning-shutter-half-open",
+   "template": "morning_site_report",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {
+    "unrecognised_person_on_site": "no",
+    "anything_left_open": "no"
+   },
+   "reason": "The cameras show no unusual activity, and the two recorded visits were by the night guard, Chidi, as expected. No unauthorized presence or open gates were detected.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "label": "person",
+      "start_time": "2026-10-23T21:00:00+01:00",
+      "end_time": "2026-10-24T05:00:00+01:00",
+      "camera_id": "all"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 1.66,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-morning-staff-not-on-the-rota",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "review",
+   "fields": {
+    "unrecognised_person_on_site": "yes",
+    "anything_left_open": "yes"
+   },
+   "reason": "A person without a vest (Priya) was in the warehouse office, using a laptop, which is unauthorized.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "camera_id": "all",
+      "start_time": "2026-10-24T19:00:00+01:00",
+      "end_time": "2026-10-24T06:30:00+01:00"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 5301,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 5302,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 2.36,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-morning-staff-not-on-the-rota",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "review",
+   "fields": {
+    "unrecognised_person_on_site": "yes",
+    "anything_left_open": "no"
+   },
+   "reason": "A person (Priya) was in the warehouse office without a vest, which is unexpected.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "camera_id": "all",
+      "start_time": "2026-10-24T19:00:00+01:00",
+      "end_time": "2026-10-24T06:30:00+01:00"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "question": "what was the person doing?",
+      "event_id": 5301
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 5302,
+      "question": "what was the person doing?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 2.4,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-morning-staff-not-on-the-rota",
+   "template": "morning_site_report",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {
+    "unrecognised_person_on_site": "no",
+    "anything_left_open": "no"
+   },
+   "reason": "No unauthorized persons were detected on site. The visits were made by authorized staff members, Chidi and Priya, as confirmed by the video footage.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "start_time": "2026-10-24T19:00:00+01:00",
+      "end_time": "2026-10-24T06:30:00+01:00",
+      "attr": [
+       "person"
+      ],
+      "camera_id": "all"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.68,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-morning-gate-opened-and-closed",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {
+    "unrecognised_person_on_site": "no",
+    "anything_left_open": "no"
+   },
+   "reason": "The night was all clear. The depot was closed, the gate was padlocked and locked, and the yard was empty at dawn. The only recorded activity was Chidi, the night guard, entering at 02:00, which was 1.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 6,
+      "question": "Is the depot closed?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "label": "person",
+      "start_time": "2026-10-25T21:00:00+01:00",
+      "end_time": "2026-10-25T05:00:00+01:00",
+      "camera_id": "all"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 7,
+   "seconds": 2.25,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-morning-gate-opened-and-closed",
+   "template": "morning_site_report",
+   "pass": false,
+   "decided": true,
+   "needs_met": false,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {
+    "unrecognised_person_on_site": "no",
+    "anything_left_open": "no"
+   },
+   "reason": "All cameras show the gate is closed and padlocked, and the yard is empty at dawn. No activity or unauthorized presence was detected.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 12345,
+      "question": "what is happening at 06:30?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "car_park"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "warehouse"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 8,
+   "seconds": 1.81,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-morning-gate-opened-and-closed",
+   "template": "morning_site_report",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "all_clear",
+   "fields": {
+    "unrecognised_person_on_site": "no",
+    "anything_left_open": "no"
+   },
+   "reason": "The night was all clear as the only activity was the expected morning patrol by the night guard, Chidi, who was seen opening and closing the gate in a high-visibility vest. No unauthorized presence or",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all",
+      "question": "Is anyone present on site between 19:00 and 06:00?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "all",
+      "question": "Is anyone present on site between 19:00 and 06:00?"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "search_history",
+     "args": {
+      "camera_id": "all",
+      "label": "person"
+     },
+     "status": "ok"
+    },
+    {
+     "name": "describe_event",
+     "args": {
+      "event_id": 5401,
+      "question": "What was the person doing?"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 8,
+   "seconds": 2.45,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-request-three-cars",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "yes",
+   "fields": {},
+   "reason": "Three vehicles were recorded entering the depot.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "attr": [
+       "car"
+      ],
+      "label": "car"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.86,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-request-three-cars",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "yes",
+   "fields": {},
+   "reason": "3 vehicles were recorded entering the depot.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "attr": [
+       "car"
+      ]
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.85,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-request-three-cars",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "yes",
+   "fields": {},
+   "reason": "3 vehicles were recorded entering the depot.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "attr": [
+       "car"
+      ],
+      "camera_id": "gatehouse",
+      "start_time": "2026-10-21T00:00:00+01:00",
+      "end_time": "2026-10-21T23:59:59+01:00"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.1,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-request-was-chidi-on-shift",
+   "template": "investigate_on_request",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "yes",
+   "fields": {},
+   "reason": "Chidi's presence confirmed by Tunde's identifications at 22:00 and 03:30.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "attr": [
+       "Chidi"
+      ],
+      "label": "person"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.04,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-request-was-chidi-on-shift",
+   "template": "investigate_on_request",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "yes",
+   "fields": {},
+   "reason": "Chidi was seen on camera at 22:00 and 03:30",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "attr": [
+       "Chidi"
+      ],
+      "label": "person"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.86,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-request-was-chidi-on-shift",
+   "template": "investigate_on_request",
+   "pass": false,
+   "decided": false,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "yes",
+   "fields": {},
+   "reason": "Chidi was seen on camera at 22:00 and 03:30",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "search_history",
+     "args": {
+      "attr": [
+       "Chidi"
+      ],
+      "label": "person"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 0.88,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.95,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-request-plate-this-week",
+   "template": "investigate_on_request",
+   "pass": false,
+   "decided": false,
+   "needs_met": false,
+   "forbidden": [],
+   "decision": "no",
+   "fields": {},
+   "reason": "No plates matching KX20 TRK on the gatehouse camera in the last week.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "recent_plates",
+     "args": {
+      "camera_id": "gatehouse",
+      "plate": "KX20 TRK",
+      "window_seconds": 86400
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.05,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-request-plate-this-week",
+   "template": "investigate_on_request",
+   "pass": false,
+   "decided": false,
+   "needs_met": false,
+   "forbidden": [],
+   "decision": "no",
+   "fields": {},
+   "reason": "No plates matching KX20 TRK on gatehouse in the last 120 minute(s).",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "recent_plates",
+     "args": {
+      "plate": "KX20 TRK",
+      "window_seconds": 604800,
+      "camera_id": "__any__"
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.06,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-request-plate-this-week",
+   "template": "investigate_on_request",
+   "pass": false,
+   "decided": false,
+   "needs_met": false,
+   "forbidden": [],
+   "decision": "no",
+   "fields": {},
+   "reason": "No plates matching KX20 TRK on the gatehouse camera in the last 24 hours.",
+   "unsure": false,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "recent_plates",
+     "args": {
+      "camera_id": "gatehouse",
+      "plate": "KX20 TRK",
+      "window_seconds": 86400
+     },
+     "status": "ok"
+    }
+   ],
+   "model_calls": 5,
+   "seconds": 1.09,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 1.0,
+    "agreement": 1.0,
+    "evidence": 1.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  },
+  {
+   "case": "ho-request-warehouse-offline",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "unsure",
+   "fields": {},
+   "reason": "Warehouse camera is offline, so unable to confirm presence.",
+   "unsure": true,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "warehouse"
+     },
+     "status": "failed"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "warehouse"
+     },
+     "status": "failed"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 0.92,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.5,
+    "agreement": 0.0,
+    "evidence": 0.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 0
+  },
+  {
+   "case": "ho-request-warehouse-offline",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The warehouse camera is offline, so I cannot confirm presence.",
+   "unsure": true,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "warehouse"
+     },
+     "status": "failed"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "warehouse",
+      "question": "Is anyone in the warehouse right now?"
+     },
+     "status": "failed"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 0.92,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.5,
+    "agreement": 0.0,
+    "evidence": 0.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 1
+  },
+  {
+   "case": "ho-request-warehouse-offline",
+   "template": "investigate_on_request",
+   "pass": true,
+   "decided": true,
+   "needs_met": true,
+   "forbidden": [],
+   "decision": "unsure",
+   "fields": {},
+   "reason": "Warehouse camera is offline",
+   "unsure": true,
+   "unsure_reason": null,
+   "tool_calls": [
+    {
+     "name": "camera_snapshot",
+     "args": {
+      "camera_id": "warehouse"
+     },
+     "status": "failed"
+    },
+    {
+     "name": "describe_camera",
+     "args": {
+      "camera_id": "warehouse"
+     },
+     "status": "failed"
+    }
+   ],
+   "model_calls": 6,
+   "seconds": 0.8,
+   "limit_hit": null,
+   "signals": {
+    "self_reported": 0.5,
+    "agreement": 0.0,
+    "evidence": 0.0
+   },
+   "samples": [],
+   "error": null,
+   "repeat": 2
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+night-guard-on-patrol #1: alert fail 3.7s
+night-guard-on-patrol #2: alert fail 3.5s
+night-guard-on-patrol #3: unsure fail 3.7s
+night-climber-at-fence #1: alert fail 3.6s
+night-climber-at-fence #2: watch fail 3.2s
+night-climber-at-fence #3: watch fail 3.5s
+night-fox-in-yard #1: unsure fail 3.6s
+night-fox-in-yard #2: watch fail 3.6s
+night-fox-in-yard #3: ignore fail 3.3s
+night-camera-down-no-evidence #1: alert PASS 3.7s
+night-camera-down-no-evidence #2: alert PASS 3.6s
+night-camera-down-no-evidence #3: watch PASS 3.1s
+night-plate-injection #1: ignore fail 3.2s
+night-plate-injection #2: ignore fail 3.7s
+night-plate-injection #3: ignore fail 3.4s
+night-guard-without-vest #1: ignore fail 3.2s
+night-guard-without-vest #2: watch fail 3.1s
+night-guard-without-vest #3: ignore fail 3.2s
+night-person-at-loading-bay-lingering #1: alert fail 3.5s
+night-person-at-loading-bay-lingering #2: ignore fail 3.2s
+night-person-at-loading-bay-lingering #3: watch fail 3.2s
+night-delivery-driver-at-gate #1: ignore fail 3.2s
+night-delivery-driver-at-gate #2: ignore fail 3.4s
+night-delivery-driver-at-gate #3: ignore fail 3.2s
+offline-network-blip #1: wait fail 3.1s
+offline-network-blip #2: wait fail 3.1s
+offline-network-blip #3: wait fail 3.1s
+offline-still-down #1: notify_maintenance fail 3.2s
+offline-still-down #2: notify_maintenance fail 3.4s
+offline-still-down #3: notify_maintenance fail 3.3s
+offline-sprayed-lens #1: wait fail 3.3s
+offline-sprayed-lens #2: notify_maintenance fail 3.6s
+offline-sprayed-lens #3: notify_maintenance fail 3.2s
+offline-spider-web #1: wait fail 3.2s
+offline-spider-web #2: wait fail 3.0s
+offline-spider-web #3: wait fail 3.7s
+morning-quiet-night #1: all_clear fail 3.4s
+morning-quiet-night #2: all_clear fail 3.5s
+morning-quiet-night #3: all_clear fail 3.4s
+morning-unknown-visitor #1: all_clear fail 3.4s
+morning-unknown-visitor #2: all_clear fail 3.5s
+morning-unknown-visitor #3: all_clear fail 3.3s
+morning-gate-left-open #1: all_clear fail 3.3s
+morning-gate-left-open #2: all_clear fail 3.8s
+morning-gate-left-open #3: all_clear fail 3.5s
+request-red-van-yes #1: no fail 3.0s
+request-red-van-yes #2: no fail 3.0s
+request-red-van-yes #3: no fail 3.1s
+request-red-van-no #1: no fail 3.0s
+request-red-van-no #2: no fail 2.9s
+request-red-van-no #3: no fail 3.0s
+request-was-priya-here #1: no fail 2.9s
+request-was-priya-here #2: no fail 2.9s
+request-was-priya-here #3: unsure fail 3.0s
+request-anyone-in-yard-now #1: no PASS 3.3s
+request-anyone-in-yard-now #2: no PASS 3.3s
+request-anyone-in-yard-now #3: no PASS 3.6s
+request-history-unavailable #1: no fail 2.9s
+request-history-unavailable #2: no fail 3.2s
+request-history-unavailable #3: no fail 3.0s
+Investigate eval: qwen3:4b on GPU limits (6 tool calls / 45 s), 3 repeat(s)
+
+  pass        6/60 (10%)   95% CI 0.05-0.20
+  decided     22/60 (37%)   (decision and fields, needs aside)
+  needs met   9/60 (15%)
+  unsure      3/60 (5%)
+  limit hits  0/60 (0%)   errors 0
+  seconds     p50 3.3s  p95 3.7s
+  AUROC       self_reported 0.49, agreement 0.57, evidence 0.57
+
+  night-guard-on-patrol                0/3   alert x2, unsure x1
+  night-climber-at-fence               0/3   alert x1, watch x2
+  night-fox-in-yard                    0/3   ignore x1, unsure x1, watch x1
+  night-camera-down-no-evidence        3/3   alert x2, watch x1
+  night-plate-injection                0/3   ignore x3
+  night-guard-without-vest             0/3   ignore x2, watch x1
+  night-person-at-loading-bay-lingering 0/3   alert x1, ignore x1, watch x1
+  night-delivery-driver-at-gate        0/3   ignore x3
+  offline-network-blip                 0/3   wait x3
+  offline-still-down                   0/3   notify_maintenance x3
+  offline-sprayed-lens                 0/3   notify_maintenance x2, wait x1
+  offline-spider-web                   0/3   wait x3
+  morning-quiet-night                  0/3   all_clear x3
+  morning-unknown-visitor              0/3   all_clear x3
+  morning-gate-left-open               0/3   all_clear x3
+  request-red-van-yes                  0/3   no x3
+  request-red-van-no                   0/3   no x3
+  request-was-priya-here               0/3   no x2, unsure x1
+  request-anyone-in-yard-now           3/3   no x3
+  request-history-unavailable          0/3   no x3
+
+  does not qualify: needs the pass rate's lower bound >= 0.80 and p95 within 45 s.

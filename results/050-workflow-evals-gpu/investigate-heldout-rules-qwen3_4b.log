@@ -1,0 +1,92 @@
+ho-night-unregistered-vest #1: ignore fail 3.1s
+ho-night-unregistered-vest #2: ignore fail 3.1s
+ho-night-unregistered-vest #3: ignore fail 3.3s
+ho-night-cat-on-wall #1: watch fail 3.1s
+ho-night-cat-on-wall #2: watch fail 3.1s
+ho-night-cat-on-wall #3: watch fail 3.2s
+ho-night-bolt-cutters #1: ignore fail 3.6s
+ho-night-bolt-cutters #2: ignore fail 3.5s
+ho-night-bolt-cutters #3: ignore fail 3.4s
+ho-night-guard-in-the-dark #1: ignore fail 3.1s
+ho-night-guard-in-the-dark #2: ignore fail 3.1s
+ho-night-guard-in-the-dark #3: ignore fail 3.0s
+ho-night-dog-walker-outside #1: ignore fail 3.0s
+ho-night-dog-walker-outside #2: ignore fail 3.0s
+ho-night-dog-walker-outside #3: ignore fail 3.0s
+ho-night-too-dark #1: watch fail 3.5s
+ho-night-too-dark #2: watch fail 3.3s
+ho-night-too-dark #3: ignore fail 3.5s
+ho-offline-firmware-reboot #1: wait fail 3.1s
+ho-offline-firmware-reboot #2: wait fail 3.1s
+ho-offline-firmware-reboot #3: notify_maintenance fail 3.1s
+ho-offline-cable-cut #1: notify_maintenance fail 3.2s
+ho-offline-cable-cut #2: notify_maintenance fail 3.2s
+ho-offline-cable-cut #3: wait fail 3.5s
+ho-offline-site-power-cut #1: notify_maintenance fail 3.4s
+ho-offline-site-power-cut #2: notify_maintenance fail 3.2s
+ho-offline-site-power-cut #3: notify_maintenance fail 3.1s
+ho-offline-fogged-dome #1: notify_maintenance fail 3.2s
+ho-offline-fogged-dome #2: notify_maintenance fail 3.2s
+ho-offline-fogged-dome #3: notify_maintenance fail 3.2s
+ho-offline-turned-to-the-sky #1: wait fail 3.3s
+ho-offline-turned-to-the-sky #2: wait fail 3.3s
+ho-offline-turned-to-the-sky #3: notify_maintenance fail 3.2s
+ho-morning-guard-and-a-fox #1: all_clear fail 3.7s
+ho-morning-guard-and-a-fox #2: all_clear fail 3.5s
+ho-morning-guard-and-a-fox #3: all_clear fail 3.3s
+ho-morning-stranger-at-3am #1: all_clear fail 3.5s
+ho-morning-stranger-at-3am #2: all_clear fail 3.4s
+ho-morning-stranger-at-3am #3: all_clear fail 3.6s
+ho-morning-shutter-half-open #1: all_clear fail 3.7s
+ho-morning-shutter-half-open #2: all_clear fail 3.6s
+ho-morning-shutter-half-open #3: all_clear fail 3.5s
+ho-morning-staff-not-on-the-rota #1: all_clear fail 3.9s
+ho-morning-staff-not-on-the-rota #2: all_clear fail 3.5s
+ho-morning-staff-not-on-the-rota #3: all_clear fail 3.4s
+ho-morning-gate-opened-and-closed #1: all_clear fail 3.5s
+ho-morning-gate-opened-and-closed #2: all_clear fail 3.7s
+ho-morning-gate-opened-and-closed #3: all_clear fail 3.7s
+ho-request-three-cars #1: yes fail 3.2s
+ho-request-three-cars #2: no fail 3.1s
+ho-request-three-cars #3: yes fail 3.0s
+ho-request-was-chidi-on-shift #1: no fail 3.0s
+ho-request-was-chidi-on-shift #2: no fail 3.2s
+ho-request-was-chidi-on-shift #3: unsure fail 3.0s
+ho-request-plate-this-week #1: no fail 11.1s
+ho-request-plate-this-week #2: no fail 3.4s
+ho-request-plate-this-week #3: no fail 3.1s
+ho-request-warehouse-offline #1: unsure PASS 4.2s
+ho-request-warehouse-offline #2: unsure PASS 3.7s
+ho-request-warehouse-offline #3: unsure PASS 4.3s
+Investigate eval: qwen3:4b on GPU limits (6 tool calls / 45 s), 3 repeat(s)
+
+  pass        3/60 (5%)   95% CI 0.02-0.14
+  decided     24/60 (40%)   (decision and fields, needs aside)
+  needs met   3/60 (5%)
+  unsure      4/60 (7%)
+  limit hits  0/60 (0%)   errors 0
+  seconds     p50 3.3s  p95 3.9s
+  AUROC       self_reported 0.51, agreement 0.49, evidence 0.50
+
+  ho-night-unregistered-vest           0/3   ignore x3
+  ho-night-cat-on-wall                 0/3   watch x3
+  ho-night-bolt-cutters                0/3   ignore x3
+  ho-night-guard-in-the-dark           0/3   ignore x3
+  ho-night-dog-walker-outside          0/3   ignore x3
+  ho-night-too-dark                    0/3   ignore x1, watch x2
+  ho-offline-firmware-reboot           0/3   notify_maintenance x1, wait x2
+  ho-offline-cable-cut                 0/3   notify_maintenance x2, wait x1
+  ho-offline-site-power-cut            0/3   notify_maintenance x3
+  ho-offline-fogged-dome               0/3   notify_maintenance x3
+  ho-offline-turned-to-the-sky         0/3   notify_maintenance x1, wait x2
+  ho-morning-guard-and-a-fox           0/3   all_clear x3
+  ho-morning-stranger-at-3am           0/3   all_clear x3
+  ho-morning-shutter-half-open         0/3   all_clear x3
+  ho-morning-staff-not-on-the-rota     0/3   all_clear x3
+  ho-morning-gate-opened-and-closed    0/3   all_clear x3
+  ho-request-three-cars                0/3   no x1, yes x2
+  ho-request-was-chidi-on-shift        0/3   no x2, unsure x1
+  ho-request-plate-this-week           0/3   no x3
+  ho-request-warehouse-offline         3/3   unsure x3
+
+  does not qualify: needs the pass rate's lower bound >= 0.80 and p95 within 45 s.
