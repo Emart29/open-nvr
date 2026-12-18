@@ -24,7 +24,9 @@ fi
 export OLLAMA_MODELS="$WORK/ollama-models" OLLAMA_HOST=127.0.0.1:11434
 "$OLL/bin/ollama" serve > "$OUT/ollama-serve.log" 2>&1 &
 SERVE=$!
-trap 'kill $SERVE 2>/dev/null || true; rm -rf "$OLLAMA_MODELS"' EXIT
+# Leave the disk to the training jobs after this one: models, Ollama, the
+# checkout and the pictures all go (the results are in $OUT).
+trap 'kill $SERVE 2>/dev/null || true; sleep 2; rm -rf "$OLLAMA_MODELS" "$OLL" "$WORK/open-nvr" "$WORK/look-public"' EXIT
 for _ in $(seq 1 60); do curl -fs http://127.0.0.1:11434/api/version >/dev/null && break; sleep 1; done
 "$OLL/bin/ollama" --version
 df -h "$HOME" | tail -1

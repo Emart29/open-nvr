@@ -92,3 +92,6 @@ best.export(format="onnx", opset=12, imgsz=1280, simplify=False, end2end=False)
 shutil.copy(run / "weights/best.onnx", out / f"{name}.onnx")
 PY
 sha256sum "$OUT"/*.onnx | tee "$OUT/sha256.txt"
+# Free the disk for the next job; the dataset can be downloaded again.
+rm -rf "$D"
+df -h "$HOME" | tail -1
