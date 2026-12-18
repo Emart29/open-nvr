@@ -2,5 +2,9 @@
  "job": "052-look-evals-gpu.sh",
  "started": "2026-12-18T13:29:51+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "done",
+ "exit_code": 0,
+ "finished": "2026-12-18T15:10:36+00:00",
+ "seconds": 6045.7,
+ "not_pushed": []
 }

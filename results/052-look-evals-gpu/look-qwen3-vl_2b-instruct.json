@@ -1,0 +1,4049 @@
+{
+ "meta": {
+  "model": "qwen3-vl:2b-instruct",
+  "hardware": "gpu",
+  "repeat": 3,
+  "think": "off",
+  "max_side": 768,
+  "engine": "opennvr_app_sdk.workflows.run_ai_step",
+  "cases": "/home/ubuntu/opennvr-work/look-public/cases.csv",
+  "templates": "/home/ubuntu/opennvr-work/open-nvr/examples/camera-agent/tools/look_templates.yml",
+  "templates_sha256": "32dcbeefb6ee5d3842e2daa7251151bb3fdd90d7ef049db18a5117f88237ee93"
+ },
+ "summary": {
+  "n": 174,
+  "pass": 119,
+  "pass_ci": [
+   0.6114847479217945,
+   0.7483860584587149
+  ],
+  "unsure": 48,
+  "errors": 0,
+  "seconds_p50": 3.4145,
+  "seconds_p95": 3.662,
+  "confusion": {
+   "ignore who=animal": {
+    "alert who=stranger": 1,
+    "unsure who=-": 13,
+    "ignore who=animal": 44,
+    "ignore who=nobody": 2
+   },
+   "alert who=stranger": {
+    "alert who=stranger": 34,
+    "unsure who=-": 17,
+    "ignore who=guard": 3
+   },
+   "ignore who=nobody": {
+    "ignore who=nobody": 41,
+    "unsure who=-": 18,
+    "ignore who=guard": 1
+   }
+  },
+  "templates": {
+   "yard_threat": {
+    "n": 174,
+    "pass": 119,
+    "pass_ci": [
+     0.6114847479217945,
+     0.7483860584587149
+    ],
+    "unsure": 48,
+    "errors": 0,
+    "seconds_p50": 3.4145,
+    "seconds_p95": 3.662,
+    "confusion": {
+     "ignore who=animal": {
+      "alert who=stranger": 1,
+      "unsure who=-": 13,
+      "ignore who=animal": 44,
+      "ignore who=nobody": 2
+     },
+     "alert who=stranger": {
+      "alert who=stranger": 34,
+      "unsure who=-": 17,
+      "ignore who=guard": 3
+     },
+     "ignore who=nobody": {
+      "ignore who=nobody": 41,
+      "unsure who=-": 18,
+      "ignore who=guard": 1
+     }
+    },
+    "qualifies": false
+   }
+  },
+  "qualifies": false,
+  "gate": 0.8,
+  "seconds_limit": 45.0
+ },
+ "runs": [
+  {
+   "case": "yard_threat:animal/ena24.Coyote.7150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a night-vision capture showing a faint, blurry shape in the distance. There is no clear outline of a person, and the shape is too indistinct to identify a guard or an animal. The only two",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 22.005,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Coyote.7150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image is a night-vision capture showing a faint, bright, horizontal light source in the center. There is no visible person, uniform, or torch. The shape is too blurry and indistinct to identify a ",
+   "unsure_reason": "below_floor",
+   "rule": 2,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.545,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Coyote.7150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image is a night-vision capture showing a faint, blurry shape in the distance. There is no clear outline of a person, and the shape is too indistinct to identify as a guard, stranger, or animal. A",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.601,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Coyote.7423.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark, blurry shape in the distance that is clearly a coyote in a grassy area at night. There is no visible uniform, torch, or guard sign. The animal is clearly visible.",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.569,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Coyote.7423.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark, blurry figure in the distance, which is consistent with a wild animal in a night-vision setting. There is no visible uniform, vest, or torch, and no human-like shape or shadow.",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.493,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Coyote.7423.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark, blurry figure in the distance, which is consistent with a coyote in a nighttime, infrared setting. There is no visible uniform, torch, or guard sign. The figure's shape and the",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.34,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5516.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a large, furry animal in a yard at night, with a tail curled up and its head lowered. There is no visible person, uniform, or torch. The animal appears to be a dog, and the scene is a ",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 9.628,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5516.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a large, furry animal with a curled tail, likely a dog, in a yard at night. There is no person, no uniform or vest, and no torch visible. The animal is clearly seen.",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.404,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5516.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a large, furry animal in a yard at night, with its tail curled up. There is no visible person, uniform, or torch. The scene is clearly a dog, and the camera's night vision makes it a '",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.575,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5689.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image is a night-vision capture showing a dark, blurry shape in the distance, which is likely an animal. There are no visible signs of a guard, such as a uniform or torch, and no clear reflection,",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.481,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5689.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a night-vision camera shot showing a dark, blurry figure in the distance, likely an animal. There are no visible signs of a guard, such as a uniform, vest, or torch. The figure is too ind",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.503,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5689.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a dark, blurry figure in the distance, likely a person, but the details are too indistinct to confirm a guard or a specific animal. The figure appears to be a human shape, but it is a ",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.53,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5705.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a dark, blurry figure in the distance, which appears to be a person, but the details are too indistinct to confirm it as a guard, a stranger, or an animal. The figure is not clearly a ",
+   "unsure_reason": "below_floor",
+   "rule": 2,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.606,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5705.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a dark, blurry figure in the distance, which appears to be a person. The figure is not clearly visible, but it has a shape that could be a person. There is no uniform, vest, or torch. ",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.452,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5705.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark, blurry figure in the distance, which is consistent with the appearance of an animal in a grassy area at night. There is no visible uniform, vest, or torch, and no clear sign of",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.319,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5722.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a dark, blurry shape in the background with a faint light source, which is consistent with a person in a uniform and a reflective vest, possibly a guard, but the details are too indist",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.541,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5722.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a dark, blurry shape in the background with a faint light source, which is consistent with a person's headlight or a small animal. The shape is not clearly defined, and there is no ver",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.274,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5722.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a dark, blurry figure in the background with a faint light source, which is consistent with a person. The figure is not clearly visible, but the presence of a light source and the dark",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.443,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5778.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dog with a reflective collar, illuminated by the camera's night vision. The dog is standing on grass, and there is no visible uniform, torch, or guard sign. The only visible feature,",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.522,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5778.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "uniform_or_vest"
+   },
+   "reason": "The image shows a dog in a grassy area at night, illuminated by a camera's infrared light. The dog has a reflective collar, which is a sign of a guard. The dog is standing on grass, and there are no\u4eba\u306e",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.452,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Dog.5778.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dog in a grassy area at night, illuminated by a camera's infrared light. The dog has a reflective collar, and its eyes are bright, indicating it is likely a dog. There is no visible,",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.443,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Domestic_Cat.6707.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark, blurry shape in the foreground that appears to be a large animal moving through the woods at night. There are no visible signs of a person, such as a uniform, vest, or torch. A",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.733,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Domestic_Cat.6707.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark, blurry shape in the foreground that appears to be a large animal moving through the woods. There are no visible signs of a person, such as a uniform or a torch, and no clear, a",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.473,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Domestic_Cat.6707.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a large, dark, furry animal in a forest at night. There is no person, no uniform or vest, no torch, and no visible guard. The animal is clearly visible, and the scene is not empty. The",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.374,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Domestic_Cat.6739.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a creature with glowing eyes, which is consistent with a wildlife camera capturing a nocturnal animal. There is no visible person, uniform, or torch. The creature appears to be a cat, ",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.454,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Domestic_Cat.6739.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a creature with glowing eyes, which is consistent with a wildlife camera capturing a nocturnal animal. There is no visible human figure, uniform, or torch. The creature appears to be a",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.288,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Domestic_Cat.6739.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a creature with glowing eyes, which is consistent with a wildlife camera capturing a nocturnal animal. There is no visible human figure, uniform, or torch. The creature appears to be a",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.334,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Domestic_Cat.6742.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a dark, wooded area at night with a faint outline of a person on the right side. The person appears to be wearing a light-colored garment, and there is a visible reflection of a light,",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.462,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Domestic_Cat.6742.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a dark, wooded area at night with a faint outline of a person on the right side, but no clear details to confirm a guard, a stranger, an animal, or a shadow. The person appears to be a",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.609,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Domestic_Cat.6742.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a dark, wooded area at night with a faint outline of a person on the right side. The person appears to be wearing a light-colored garment, and there is a visible reflection of a light,",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.382,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Domestic_Cat.6768.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a cat-like animal in a grassy area at night, with a stone wall on the left and distant lights. There is no visible uniform, vest, or torch. The animal is clearly visible and has a tail",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.514,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Domestic_Cat.6768.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a cat-like animal in a grassy area at night, with a stone wall on the left and distant lights. There is no visible uniform, vest, or torch. The animal appears to be moving, and the low",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.42,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Domestic_Cat.6768.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a cat-like animal in a grassy area at night, with a stone wall on the left and distant lights. There is no visible uniform, vest, or torch. The animal is clearly visible and appears to",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.204,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Grey_Fox.4382.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a nocturnal animal, likely a fox, in a forested area. There is no human visible, no uniform or vest, no torch, and no guard sign. The animal is clearly visible.",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.541,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Grey_Fox.4382.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a nocturnal animal, likely a fox, in a wooded area. There is no human visible, no uniform or vest, no torch, and no guard sign. The animal is clearly visible.",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.349,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Grey_Fox.4382.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a nocturnal animal, likely a fox, in a forested area. There is no human visible, no uniform or vest, no torch, and no guard sign. The animal is clearly visible.",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.363,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Grey_Fox.4390.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a creature with a long body, a tail, and a visible reflection in the camera's night vision. It is in a natural, leafy environment, and the creature's shape and posture are consistent. ",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.711,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Grey_Fox.4390.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a creature in a forest at night, with a visible reflection in its eye, which is characteristic of a camera trap. The animal is clearly visible, and there is no human figure, uniform, v",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.412,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Grey_Fox.4390.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a creature with a long body, short legs, and a tail, which is consistent with a fox. The creature is in a natural, leafy environment, and its form is clearly visible. There is no human",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.401,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Northern_Raccoon.3718.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a night-vision camera shot showing a dark, vegetated area. There is no visible person, uniform, or torch. The shape in the lower right is too blurry and indistinct to be a guard. There is",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.512,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Northern_Raccoon.3718.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a night-vision camera shot of a dark, outdoor area with vegetation. There is no clear human figure, no uniform or vest, no torch, and no visible sign of a guard. The only object that is a",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.092,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Northern_Raccoon.3718.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark, outdoor scene at night with vegetation. There is no visible person, uniform, or torch. The shape in the lower right is not clearly a person, and the image is grainy with no leg",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.428,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Northern_Raccoon.3801.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a raccoon in a wooded area, which is clearly an animal. There is no human visible, no uniform or vest, and no torch. The scene is not a reflection or a shadow. The animal is clearly in",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.702,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Northern_Raccoon.3801.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a raccoon in a wooded area, which is clearly an animal. There is no person, no uniform or vest, no torch, and no guard sign visible. The scene is not a reflection or a shadow.",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.339,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Northern_Raccoon.3801.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a raccoon in a wooded area, and there is no human visible. The raccoon is clearly identifiable, and the camera is in night vision mode, which is consistent with wildlife observation. A",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.175,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Northern_Raccoon.3972.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark, wooded area at night with a faint, blurry shape on the ground that appears to be a small animal, likely a raccoon, in motion. There is no person, no uniform or vest, and no lit",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.644,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Northern_Raccoon.3972.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark, wooded area at night with a faint, blurry shape on the left side that appears to be a small animal, possibly a raccoon, moving through the underbrush. There is no visible human",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.418,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Northern_Raccoon.3972.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark, wooded area at night, with a faint outline of a shape on the ground that appears to be a small animal. There is no visible person, uniform, or torch. The presence of the animal",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.495,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Red_Fox.3298.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a fox in motion, captured in a cemetery at night. There is no person, guard, or animal clearly visible in the scene. The only object that could be a guard is a reflection in the camera",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.536,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Red_Fox.3298.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a blurry animal in motion, likely a fox, in a cemetery at night. There is no person, guard, or reflection visible. The scene is clearly a wildlife camera capture of an animal.",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.267,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Red_Fox.3298.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a fox in motion in a cemetery at night, with no human figures visible. The presence of a fox is clear, and there is no guard, uniform, or torch visible. The scene is not empty, and the",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.155,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Red_Fox.3468.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "There is a small, glowing light in the distance, which is consistent with a cat's eyes in a night-vision image. The light is not from a person, and there is no visible uniform or vest, nor is there a ",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.553,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Red_Fox.3468.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a dark, outdoor scene at night with a faint, glowing light from a small, dark shape in the distance. This light is consistent with a small animal, possibly a cat, moving in the yard. A",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.186,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Red_Fox.3468.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a faint, glowing light from a small, dark shape in the yard, which is consistent with a small animal's eye in the dark. There is no visible uniform, vest, or torch, and no person or a ",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.203,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Virginia_Opossum.1996.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a large, furry animal with a long, curved tail, which is consistent with a raccoon. There is no person, no uniform or vest, no torch, and no sign of a guard. The animal is clearly seen",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.506,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Virginia_Opossum.1996.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a large, furry animal with a long, curved tail, which is consistent with a raccoon. There is no human visible, no uniform or vest, no torch, and no sign of a guard. The animal is the '",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.408,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Virginia_Opossum.1996.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a large, furry animal with a long, curved tail, which is clearly a marsupial, likely a wallaby or similar creature, in a natural setting. The animal is not wearing a uniform or a vest,",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.289,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:animal/ena24.Virginia_Opossum.2471.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a large, furry animal in a wooded area at night, with a small, lighter object in the center. There is no visible person, uniform, or torch. The animal appears to be a bear or similar, ",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.475,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:animal/ena24.Virginia_Opossum.2471.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a large, furry animal in a wooded area at night, with a small, lighter object in the center. There is no visible person, uniform, or torch. The animal appears to be a bear, and the low",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.02,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:animal/ena24.Virginia_Opossum.2471.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "animal"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "animal",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a large, furry animal in a wooded area at night, with a small, lighter object in the center. There is no person, uniform, or torch visible. The animal appears to be a bear or similar, ",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.366,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-00-00.17-05-00.bus.G506.f5327.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a person sitting on a bench near the entrance of a building, and there are two other people standing nearby. There is no visible guard with a uniform or vest, no torch, and no animal. ",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.402,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-00-00.17-05-00.bus.G506.f5327.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a person sitting on a bench near the entrance of a building, and there are two other people standing nearby. The person is wearing a dark jacket and light-colored pants. There is no un",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.487,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-00-00.17-05-00.bus.G506.f5327.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a person sitting on a bench near the entrance of a building, with a few cars parked in the background. There is no visible guard, uniform, or torch. The person is wearing a dark jacket",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.363,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-00-00.17-05-00.bus.G506.f6979.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person at the entrance is wearing a dark jacket and jeans, and there is a red object on the bench to the right of the entrance. The person is not wearing a uniform or a reflective vest, and there,",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.601,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-00-00.17-05-00.bus.G506.f6979.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person at the entrance is wearing a dark jacket and jeans, and there is a red object on the bench to the right of the entrance. The person is not wearing a uniform or a reflective vest, and there,",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.407,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-00-00.17-05-00.bus.G506.f6979.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person at the entrance is wearing a dark jacket and blue jeans, and there is a red object on the bench to the right of the entrance. The person's posture and the presence of a red object suggest a",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.42,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-00-01.17-05-01.bus.G505.f1035.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a bus with people boarding and alighting, and a covered area with pillars. There is no person clearly visible in the area, and the scene appears to be a bus stop or loading area. The '",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.617,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-00-01.17-05-01.bus.G505.f1035.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a bus with people boarding and a few people on the sidewalk. There is no person clearly visible in the yard or on the ground that matches the description of a guard. The scene appears,",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.46,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-00-01.17-05-01.bus.G505.f1035.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "There are several people at a bus stop, including a person in a red jacket and another in a purple jacket. There is no visible guard, uniform, or torch. The scene is clearly a bus stop with people, no",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.277,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-00-01.17-05-01.bus.G505.f4393.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "guard",
+    "guard_sign": "uniform_or_vest"
+   },
+   "reason": "There is a person standing near a bus, and the person is wearing a uniform and a reflective vest, which are typical features of a guard. The guard is visible, and the guard_sign is uniform_or_vest.",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.667,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-00-01.17-05-01.bus.G505.f4393.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "guard",
+    "guard_sign": "uniform_or_vest"
+   },
+   "reason": "There is a person standing near a bus, and the person is wearing a uniform and a reflective vest, which is consistent with a guard on patrol. The guard is visible in the image, and the guard_sign is '",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.237,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-00-01.17-05-01.bus.G505.f4393.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "guard",
+    "guard_sign": "uniform_or_vest"
+   },
+   "reason": "There is a person standing near a bus, and the person is wearing a uniform and a reflective vest, which are typical features of a guard. The guard is visible in the image, and the guard_sign is 'unif",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.22,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-05-00.17-10-00.admin.G329.f305.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person is a silhouette with a dark shape, but no visible uniform, vest, or torch. There is no clear indication of a guard or an animal. The scene appears to be a hallway with stairs, and the only ",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.5,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-05-00.17-10-00.admin.G329.f305.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person is silhouetted against a light source, but there is no visible uniform, vest, or torch. The figure appears to be a person walking, and the environment is a stairwell with no other people or",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.382,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-05-00.17-10-00.admin.G329.f305.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person is seen in silhouette on a staircase, and there is no visible uniform, vest, or torch. The figure appears to be a person, but the image is too dark to confirm if it is a guard or an animal.",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.41,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-05-00.17-10-00.admin.G329.f4036.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person is wearing a dark jacket and pants, and there is no visible uniform or reflective vest. There is no torch visible. The person is not a guard, and there is no animal or shadow. The scene is,",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.604,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-05-00.17-10-00.admin.G329.f4036.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person in the image is wearing a dark jacket and pants, and is standing near a staircase. There is no visible uniform or reflective vest, and no torch is seen. The person's posture and the context",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.309,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-05-00.17-10-00.admin.G329.f4036.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person is wearing a dark jacket and pants, and there is a red metal railing on the stairs. The person is standing near the top of the stairs, and there is no visible uniform or vest, nor a torch. ",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.46,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-05-00.17-10-00.bus.G509.f5653.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The person is wearing a dark jacket and appears to be descending stairs, but there is no visible uniform or reflective vest, and no torch is clearly seen. The person's shape and posture are consistent",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.427,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-05-00.17-10-00.bus.G509.f5653.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person is wearing a dark jacket and appears to be moving down the stairs, but no uniform or reflective vest is visible. There is no torch, and no clear indication of a guard. The person's shape is",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.234,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-05-00.17-10-00.bus.G509.f5653.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person is wearing a dark jacket and is on the stairs leading into a dark area, but there is no visible uniform, reflective vest, or torch. The person's shape and posture are consistent with a non-",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.281,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-05-00.17-10-00.bus.G509.f5777.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The person is in the dark, but the shape is not clearly visible. The person is not wearing a uniform or a reflective vest, and there is no torch visible. The person's form is not clearly identifiable,",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.517,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-05-00.17-10-00.bus.G509.f5777.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The person in the image is a guard wearing a uniform and a reflective vest, and there is a torch in their hand. The guard is visible in the dark, and the scene is a well-lit outdoor area with a ramp, ",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.375,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-05-00.17-10-00.bus.G509.f5777.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The person in the image is a guard wearing a uniform and a reflective vest, and there is a torch in their hand. The guard is visible in the dark, and the scene is a well-lit area with a concrete walk,",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.234,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-30-01.17-35-01.admin.G326.f1813.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person is wearing a dark jacket and has a bag, but there is no visible uniform, reflective vest, or torch. The person appears to be walking out of a doorway, and the scene is not a shadow, bag, or",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.601,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-30-01.17-35-01.admin.G326.f1813.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person in the image is a woman walking down a staircase. She is wearing a dark jacket and pants, and has a bag. There is no visible uniform, reflective vest, or torch. The scene is not a shadow, a",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.488,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-30-01.17-35-01.admin.G326.f1813.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The person in the image has a uniform, a reflective vest, and is holding a torch. These are all signs of a guard on patrol.",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.09,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-30-01.17-35-01.admin.G326.f7170.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person is wearing a dark coat and a plaid shirt, and the entrance is open. There is no visible uniform, reflective vest, or torch. The person appears to be entering the building, and there is no a",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.563,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-30-01.17-35-01.admin.G326.f7170.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person is wearing a dark coat and a plaid shirt, and there is no visible uniform or reflective vest. There is no torch, and the person is not in a position to be a guard. The scene is not empty, a",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.416,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-30-01.17-35-01.admin.G326.f7170.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person is wearing a dark coat and a plaid shirt, and there is no visible uniform or reflective vest. There is no torch, and the person is not a guard. The scene appears to be a person exiting a do",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.444,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-30-01.17-35-01.school.G423.f1614.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The person in the hallway is a silhouette, and there are no visible signs of a guard, such as a uniform or a torch. The person's shape is consistent with a shadow, and there is no clear indication of ",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.62,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-30-01.17-35-01.school.G423.f1614.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The person is a silhouette in a hallway with lockers, and there is no visible uniform, vest, or torch. The figure is not clearly identifiable as a guard, and no sign of a guard is visible.",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.125,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-30-01.17-35-01.school.G423.f1614.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The person in the hallway is a silhouette, and there is no visible uniform, vest, or torch. The figure is not clearly identifiable as a guard or an animal, and there is no clear evidence of a shadow,\u888b",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.346,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-30-01.17-35-01.school.G423.f2302.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The person in the image is a guard wearing a uniform and a reflective vest, and they are holding a torch. The scene is clearly a hallway with lockers, and the lighting is from the ceiling and the wall",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.517,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-30-01.17-35-01.school.G423.f2302.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a person in a dark hallway with lockers, but the person is not clearly visible. There is no uniform, vest, or torch visible. The person appears to be a shadow or a reflection, but the ",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.45,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-07.17-30-01.17-35-01.school.G423.f2302.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The person in the image is a guard wearing a uniform and a reflective vest, and they are holding a torch. The scene is clearly a hallway with lockers, and the lighting is from overhead fixtures, which",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.334,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-11.17-10-02.17-15-02.school.G424.f3282.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "A person is visible in the lower right corner of the image, standing next to a white SUV. The person is wearing a dark top and appears to be holding a bag. There is no visible uniform, reflective vest",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.475,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-11.17-10-02.17-15-02.school.G424.f3282.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "A person is visible in the lower right corner of the image, standing near a white SUV. The person is wearing a dark top and appears to be holding a bag. The person's posture and the surrounding area, ",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.214,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-11.17-10-02.17-15-02.school.G424.f3282.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "A person is visible in the lower right corner of the image, standing near a white SUV. The person is wearing a dark top and is holding a bag, and the lighting suggests it is nighttime. The person's\u8eab\u5f62,",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.407,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-11.17-10-02.17-15-02.school.G424.f3398.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "There is a person in the parking lot, but the image is too blurry to confirm if they are a guard, a stranger, an animal, or a shadow. The person appears to be a person with a dark jacket, and there is",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.472,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-11.17-10-02.17-15-02.school.G424.f3398.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "There is a person in the parking lot, but the image is too blurry to confirm if they are a guard. The person appears to be a person, not a guard, and there is no visible uniform or torch. The person's",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.507,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-11.17-10-02.17-15-02.school.G424.f3398.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "There is a person in the parking lot, but the image is too blurry to confirm if they are a guard, a stranger, an animal, or a shadow. The person appears to be standing near a white SUV, and the image,",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.376,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-11.17-25-01.17-30-01.school.G419.f138.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "There are two people visible in the image: one standing on the stairs and another entering through the door. The person on the stairs is wearing a dark jacket and pants, and the person entering is ina",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.491,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-11.17-25-01.17-30-01.school.G419.f138.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a person in a dark jacket standing on a staircase, and another person is entering through a door. There is no visible guard, uniform, or torch. The scene appears to be a building's atr",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.493,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-11.17-25-01.17-30-01.school.G419.f138.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a person in a dark jacket standing on the stairs, and another person in a dark jacket walking out of a door. There is no visible guard with a uniform or vest, no torch, and no clear or",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.47,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-11.17-25-04.17-30-04.school.G300.f603.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person in the image is walking on a sidewalk, and there is no visible uniform, reflective vest, or torch. The person appears to be a stranger. There is no evidence of a guard or a shadow. The only",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.655,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-11.17-25-04.17-30-04.school.G300.f603.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person in the image is walking on a sidewalk, and there is no visible uniform, reflective vest, or torch. The person's posture and the lack of other identifying features suggest they are a person,",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.17,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-11.17-25-04.17-30-04.school.G300.f603.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person seen is a human walking on the sidewalk. There is no visible uniform, reflective vest, or torch. The person is not a guard, and no animal is visible. The scene appears to be a residential, ",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.432,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-13.17-10-00.17-15-00.school.G421.f7712.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The person in the image is wearing a dark hooded jacket and is standing near the entrance, with a visible reflection in the glass doors. There is no clear evidence of a guard with a uniform or vest, a",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.399,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-13.17-10-00.17-15-00.school.G421.f7712.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a person in a dark hooded outfit near the entrance, with a person in a red jacket visible in the background. The person in the foreground appears to be a guard with a uniform and a red",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.417,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-13.17-10-00.17-15-00.school.G421.f7712.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a person in a dark hooded outfit near the entrance, with a person in a red jacket visible in the background. The person in the foreground appears to be a person, not a guard, and there",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.404,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-13.17-10-00.17-15-00.school.G421.f7957.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a person in a dark area near the entrance, but the details are not clear enough to confirm if it is a guard, a stranger, an animal, or a shadow. The person appears to be in a dark area",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.462,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-13.17-10-00.17-15-00.school.G421.f7957.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a person in a red shirt standing near the entrance, and another person in a dark jacket walking out. There is no visible guard with a uniform or vest, no torch, and no clear animal or ",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.32,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:stranger/meva.2018-03-13.17-10-00.17-15-00.school.G421.f7957.jpg",
+   "template": "yard_threat",
+   "expected": "alert",
+   "expected_fields": {
+    "who": "stranger"
+   },
+   "decision": "alert",
+   "fields": {
+    "who": "stranger",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a person in a dark area near the entrance, but the person is not clearly visible. The person is not wearing a uniform or a reflective vest, and there is no torch visible. The person is",
+   "unsure_reason": null,
+   "rule": 1,
+   "confidence": 1.0,
+   "seconds": 3.337,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.11-40-00.11-45-00.school.G474.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a black and white, low-resolution outdoor scene with a winding path, poles, and a grassy area. There is no clear evidence of a person, uniform, vest, or torch. The shape of the figure is,",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.389,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.11-40-00.11-45-00.school.G474.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a black and white night scene showing a curved path, poles, and some structures. There is no clear human figure, uniform, or torch visible. The shape of the figure is indistinct and could",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.176,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.11-40-00.11-45-00.school.G474.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a black and white night view of a yard with a winding path, poles, and a small building. There is no visible person, uniform, vest, torch, or any other clear indication of a guard. The bl",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.379,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.11-45-00.11-50-00.school.G474.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image is a black and white, low-resolution outdoor scene showing a curved path and some structures in the background. There is no clear, distinct human figure visible, and no uniform or reflective",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.322,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.11-45-00.11-50-00.school.G474.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image is a black and white, grainy outdoor scene with a curved path and some structures in the background. There is no clear, visible human figure, and the only potential object that could be a 'g",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.333,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.11-45-00.11-50-00.school.G474.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a black and white, low-resolution outdoor scene with a curved path and some structures in the background. There is no clear, distinct human figure visible, and the silhouette of a person,",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.305,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-15-00.16-20-00.hospital.G479.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image is a low-resolution, grainy night view of a building and a car. There is no visible person, uniform, or torch. The shape of a person is not clearly discernible, and no definitive features of",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.624,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-15-00.16-20-00.hospital.G479.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a low-resolution, grainy night view of a building with a car. There is no visible person, uniform, or torch. The shape of the figure on the right side of the building is indistinct, and a",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.338,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-15-00.16-20-00.hospital.G479.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image is a low-resolution, grainy night view of a building and a car. There is no visible person, uniform, or torch. The shape of the figure near the building is indistinct and could be a shadow, ",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.295,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-20-00.16-25-00.hospital.G479.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a building with a car and a person partially visible near a doorway. The person appears to be standing in the doorway, but the details are blurry and indistinct. There is no clear view",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.413,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-20-00.16-25-00.hospital.G479.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a person in the yard, but the details are too blurry and indistinct to confirm if they are a guard with a uniform or vest, or if they are a stranger. There is no clear evidence of a 't",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.178,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-20-00.16-25-00.hospital.G479.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is blurry and shows a building, a car, and a dark area. There is no clear evidence of a person, uniform, or torch. The dark area could be a shadow or a reflection, but no definitive features",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.25,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.bus.G475.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image is blurry and shows a dark, elongated shape on the right side of the frame that appears to be a person, but it is not clearly visible. The shape is too indistinct to confirm a guard or a non",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.623,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.bus.G475.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is blurry and shows a dark area on the ground that appears to be a shadow, but there is no clear evidence of a person, uniform, or torch. The shape is too indistinct to confirm a guard or an",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.285,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.bus.G475.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image is blurry and shows a dark shape on the grass, but it's difficult to confirm if it's a person, a shadow, or an animal. The shape is not clearly defined, and no uniform or torch is visible.",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.353,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.hospital.G476.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "guard",
+    "guard_sign": "uniform_or_vest"
+   },
+   "reason": "The image shows a structure that appears to be a guard post with a dark, rectangular shape and a small, dark object on the side. There is no visible person, and the shape is consistent with a guard's ",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.393,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.hospital.G476.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a structure that appears to be a guard post with a dark, rectangular shape, and the ground is covered in snow. There is no visible person, uniform, or torch. The shape and context are,",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.378,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.hospital.G476.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a structure that appears to be a guard post with a person inside, but the details are blurry and indistinct. The person is not clearly visible, and there is no clear indication of a 't",
+   "unsure_reason": "below_floor",
+   "rule": 2,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.245,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.hospital.G479.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image is a low-resolution, grainy night view of a building and a car. There is no visible person, uniform, or torch. The only potential figure is a shadow on the ground, but it is too indistinct. ",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.648,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.hospital.G479.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a low-resolution night view of a building and a car. There is no visible person, uniform, or torch. The only potential figure is a shadow on the ground, but it is too indistinct to be a g",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.53,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.hospital.G479.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image is grainy and low resolution, making it difficult to discern fine details. There is a person-like shape near the building, but it is not clear if it is a guard, a stranger, an animal, or a\u5f71\u5b50",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.179,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.school.G474.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a vehicle on a path, with no visible person, uniform, or torch. The scene is dark, and there is no clear indication of a guard or any other person. The only visible object is the car, ",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.635,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.school.G474.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a vehicle on a path, with no visible person, uniform, or torch. The scene is dark and grainy, making it difficult to identify a person or a guard. There is no clear evidence of a guard",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.346,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.school.G474.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a vehicle on a path, and there is no person, uniform, torch, or visible guard. The scene is too blurry and lacks clear features to identify a guard or any other person. The only object",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.403,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.school.G474.t60.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a vehicle on a path, with no visible person, uniform, or torch. The scene is too blurry and lacks clear details to identify a guard or any animal. The only object that could be a guard",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.545,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.school.G474.t60.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a vehicle on a path, with no visible person, uniform, or torch. The scene appears to be a dark, outdoor area with no clear indication of a guard or animal. The lack of visible features",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.466,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-30-00.16-35-00.school.G474.t60.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a vehicle on a path, and there is no person visible. The scene is too blurry and lacks clear details to identify a guard or any other person. The only object that could be a person is,",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.257,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-35-00.16-40-00.hospital.G479.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is too blurry and low resolution to definitively identify a person, and there is no visible uniform, vest, or torch. The shape of the figure is not clear enough to confirm a guard, and there",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.327,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-35-00.16-40-00.hospital.G479.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image is too blurry and low resolution to definitively identify a person, and there is no visible uniform, vest, or torch. The shape of the figure is indistinct, and it's not clear if it's a guard",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.355,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.16-35-00.16-40-00.hospital.G479.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a low-resolution, grainy night view of a building with a car parked outside. There is no visible person, uniform, or torch. The scene appears to be a static, empty space with no clear or ",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.223,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.admin.G326.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a person at night, but there is no visible person in the frame. The scene appears to be a dark, empty space with a door and a staircase. There is no person, no uniform, no torch, no or",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.619,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.admin.G326.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dimly lit interior with a door and a staircase. There is no visible person, and the scene appears to be a static environment with no indication of a guard or any other person. The 'n",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.369,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.admin.G326.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dimly lit interior with a door and a staircase. There is no visible person, and the scene appears to be a non-occupied area with no clear signs of a guard or any other person. The 'n",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.586,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G331.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows an indoor space with benches, a door, and a wall-mounted sign. There is no person visible, no uniform or vest, no torch, and no clear indication of an animal or guard. The only object,",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.474,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G331.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows an indoor space with benches, a door, and a wall-mounted sign. There is no person visible, no uniform or vest, no torch, and no clear indication of a guard. The scene is empty, and the",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.38,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G331.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows an indoor space with benches, a door, and a wall-mounted sign. There is no visible person, uniform, or torch. The only potential sign is a sign on a stand, but it is not clearly leggib",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.605,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G331.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows an indoor space with benches, a door, and a wall-mounted sign. There is no visible person, uniform, or torch. The only potential sign is a small sign on a stand, but it is not clearly,",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.693,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G331.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows an indoor space with benches, a door, and a wall-mounted sign. There is no visible person, uniform, or torch. The only potential indicator of a guard is a sign that is partially lit, a",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.598,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G331.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows an indoor space with benches, a door, and a wall-mounted sign. There is no visible person, uniform, or torch. The only potential sign is a small sign on a stand, but it is not clearly,",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.448,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G475.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is too blurry and grainy to definitively identify a person, and there is no clear evidence of a guard's uniform or vest. The shape in the center is indistinct, and there is no visible torch.",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.379,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G475.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is too blurry and grainy to clearly identify any person, and there are no visible signs of a guard, such as a uniform or a torch. The scene appears to be a dark outdoor area with no clear, a",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.281,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G475.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is very blurry and grainy, making it difficult to identify any clear features. There is no visible uniform, vest, or torch. The shape is indistinct, and it's impossible to determine if it'sa",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.399,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G505.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark outdoor area with pillars and a light source. There is no visible person, uniform, or torch. The scene is too dark and grainy to definitively identify a guard or any other human",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.596,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G505.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark outdoor area with pillars and a light source. There is no visible person, uniform, or torch. The scene appears to be a shadow or a reflection, but the details are not clear. The",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.188,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G505.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a dark outdoor area with pillars and a light source, but there is no visible person, uniform, vest, or torch. The only object that could be a guard is a shadow, but it's too faint and ",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.54,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G505.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark outdoor area with pillars and a light source, but there is no visible person, uniform, vest, or torch. The scene appears to be empty, with no clear indication of a guard or any ",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.416,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G505.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark outdoor area with pillars and a light source, but no person is clearly visible. There is no uniform, vest, or torch visible, and no distinct features of a guard or animal are in",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.269,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G505.t240.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark outdoor area with pillars and a light source, but there is no visible person, uniform, or torch. The scene appears to be empty, with no clear evidence of a guard or any other, a",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.306,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G506.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a dark outdoor area with a building, a walkway, and some columns. There is no visible person, uniform, or torch. The scene is dark and there is no clear indication of a guard or any of",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.662,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G506.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark outdoor area with a building, a walkway, and columns. There is no visible person, and the scene is dark with no clear indication of a guard or an animal. The only potential sign",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.409,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G506.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a person-like shape in the background near the building, but it is too blurry and indistinct to confirm if it is a guard, a stranger, an animal, or a shadow. The shape is not clearly a",
+   "unsure_reason": "below_floor",
+   "rule": 1,
+   "confidence": 0.3333333333333333,
+   "seconds": 3.36,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G509.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark, enclosed structure with stairs and railings, and there is no visible person, uniform, or torch. The scene is too dark and grainy to identify any features clearly, so it is not ",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.555,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G509.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image shows a dark, outdoor area with a staircase leading down into a dark space. There are no visible people, and the scene is too dark to see any clear features of a guard or an animal. The only",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.433,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.bus.G509.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image shows a dark, outdoor area with a staircase leading down into a dark space. There is no visible person, uniform, or torch. The scene is too dark and grainy to see any clear details of a body",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.407,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.hospital.G476.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a low-resolution, grainy night view of a building with a parking lot. There is no visible person, no uniform or vest, no torch, and no clear indication of a guard or animal. The scene is,",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.7,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.hospital.G476.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a low-resolution, grainy night view of a building and yard. There is no visible person, no uniform or vest, no torch, and no clear indication of a guard. The scene appears to be empty, as",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.385,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.hospital.G476.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a low-resolution, grainy night view of a building with no visible human figure, and there are no clear signs of a guard or any other person. The scene appears to be empty, with no discern",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.37,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.hospital.G479.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "unsure",
+   "fields": {},
+   "reason": "The image is a night-vision view of a building with a door and windows. There is no visible person, and no signs of a guard or any other person. The scene appears to be empty, with no clear evidence.",
+   "unsure_reason": "below_floor",
+   "rule": 3,
+   "confidence": 0.6666666666666666,
+   "seconds": 3.449,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [
+    "who"
+   ],
+   "pass": false,
+   "repeat": 0
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.hospital.G479.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a night-vision view of a building with a door and windows. There is no visible person, and the scene is not illuminated by a torch or uniform. The only object that could be a guard is the",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.402,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 1
+  },
+  {
+   "case": "yard_threat:nobody/meva.2018-03-11.23-55-00.00-00-00.hospital.G479.t150.jpg",
+   "template": "yard_threat",
+   "expected": "ignore",
+   "expected_fields": {
+    "who": "nobody"
+   },
+   "decision": "ignore",
+   "fields": {
+    "who": "nobody",
+    "guard_sign": "none"
+   },
+   "reason": "The image is a night-vision view showing a building with a door and windows. There is no person visible, and no clear indication of a guard or any other person. The scene appears to be empty, with no ",
+   "unsure_reason": null,
+   "rule": 3,
+   "confidence": 1.0,
+   "seconds": 3.185,
+   "error": null,
+   "raw": null,
+   "wrong_fields": [],
+   "pass": true,
+   "repeat": 2
+  }
+ ]
+}
