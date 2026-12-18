@@ -1,0 +1,6 @@
+{
+ "job": "075-look-evals-rest.sh",
+ "started": "2026-12-18T19:01:09+00:00",
+ "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
+ "state": "running"
+}
