@@ -2,5 +2,9 @@
  "job": "070-yolox-m-aerial.sh",
  "started": "2026-12-18T19:00:49+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "failed",
+ "exit_code": 3,
+ "finished": "2026-12-18T19:00:57+00:00",
+ "seconds": 7.4,
+ "not_pushed": []
 }
