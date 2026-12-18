@@ -109,7 +109,10 @@ def drop_big_files(out: Path) -> list[str]:
 def run(job: Path) -> None:
     out = REPO / "results" / job.stem
     out.mkdir(parents=True, exist_ok=True)
-    log_path = out / "log.txt"
+    # The log lives outside the checkout: a rebase rewrites tracked files, and
+    # a job writing into results/ would keep writing to the replaced copy.
+    log_path = WORK / "logs" / f"{job.stem}.log"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
     rel = f"results/{job.stem}"
     started = time.time()
     status = {"job": job.name, "started": now(), "gpu": gpu_info(), "state": "running"}
@@ -129,8 +132,10 @@ def run(job: Path) -> None:
                 os.killpg(proc.pid, signal.SIGTERM)
             if time.time() - last >= PROGRESS_S:
                 log.flush()     # the log only: other files may be half-written
+                shutil.copy(log_path, out / "log.txt")
                 push(f"{job.stem}: progress", f"{rel}/log.txt")
                 last = time.time()
+    shutil.copy(log_path, out / "log.txt")
     (out / "running.json").unlink(missing_ok=True)
     status.update(state="done" if proc.returncode == 0 else "failed",
                   exit_code=proc.returncode, finished=now(),
@@ -148,9 +153,14 @@ def main() -> int:
     hb.write_text(json.dumps({"started": now(), "gpu": gpu_info(), "host": os.uname().nodename,
                               "python": sys.version.split()[0]}, indent=1))
     push("runner: started", "results/_runner.json")
+    me = Path(__file__).resolve()
+    mine = me.read_bytes()
     while not (REPO / "STOP").exists():
         try:
             sync()
+            if me.read_bytes() != mine:     # a newer runner was pushed: run it
+                say("runner.py changed; restarting")
+                os.execv(sys.executable, [sys.executable, str(me)])
             for job in pending():
                 if (REPO / "STOP").exists():
                     break
