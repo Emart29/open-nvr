@@ -175,3 +175,18 @@ pulling ba32b08db168: 100% ▕████████████████�
 verifying sha256 digest [K
 writing manifest [K
 success [K[?25h[?2026l
+  night-delivery-driver-at-gate        2/3   alert x1, ignore x2
+  offline-network-blip                 0/3   notify_maintenance x3
+  offline-still-down                   3/3   notify_maintenance x3
+  offline-sprayed-lens                 0/3   notify_maintenance x2, wait x1
+  offline-spider-web                   3/3   notify_maintenance x3
+  morning-quiet-night                  3/3   all_clear x3
+  morning-unknown-visitor              1/3   all_clear x2, review x1
+  morning-gate-left-open               1/3   all_clear x2, review x1
+  request-red-van-yes                  3/3   yes x3
+  request-red-van-no                   3/3   no x3
+  request-was-priya-here               3/3   yes x3
+  request-anyone-in-yard-now           3/3   no x3
+  request-history-unavailable          3/3   unsure x3
+
+  does not qualify: needs the pass rate's lower bound >= 0.80 and p95 within 45 s.
