@@ -2,5 +2,9 @@
  "job": "013-uavobb-wait.sh",
  "started": "2026-12-17T21:11:59+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "failed",
+ "exit_code": 1,
+ "finished": "2026-12-18T00:12:07+00:00",
+ "seconds": 10808.0,
+ "not_pushed": []
 }
