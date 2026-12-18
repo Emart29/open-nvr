@@ -1,0 +1,2 @@
+/dev/sda1        19G   11G  7.8G  58% /
+curl: (22) The requested URL returned error: 403
