@@ -1,0 +1,6 @@
+{
+ "job": "061-rov-seaclear-train.sh",
+ "started": "2026-12-18T13:17:42+00:00",
+ "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
+ "state": "running"
+}
