@@ -1,0 +1,6 @@
+{
+ "job": "050-workflow-evals-gpu.sh",
+ "started": "2026-12-18T12:47:18+00:00",
+ "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
+ "state": "running"
+}
