@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+  File "/home/ubuntu/opennvr-work/venv/lib/python3.11/site-packages/ultralytics/models/yolo/model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "/home/ubuntu/opennvr-work/venv/lib/python3.11/site-packages/ultralytics/engine/model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "/home/ubuntu/opennvr-work/venv/lib/python3.11/site-packages/ultralytics/engine/model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/opennvr-work/venv/lib/python3.11/site-packages/ultralytics/nn/tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/opennvr-work/venv/lib/python3.11/site-packages/ultralytics/nn/tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/opennvr-work/venv/lib/python3.11/site-packages/ultralytics/utils/patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/opennvr-work/venv/lib/python3.11/site-packages/torch/serialization.py", line 1319, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/opennvr-work/venv/lib/python3.11/site-packages/torch/serialization.py", line 659, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/opennvr-work/venv/lib/python3.11/site-packages/torch/serialization.py", line 640, in __init__
+    super().__init__(open(name, mode))
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'yolo26n.pt'
