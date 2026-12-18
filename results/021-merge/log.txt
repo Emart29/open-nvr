@@ -1,0 +1,132 @@
+== UAV-OBB data.yaml and readme (licence check)
+train: train/images
+val: valid/images
+test: test/images
+
+names: 
+  0: bike
+  1: bus
+  2: car
+  3: other_vehicle
+  4: taxi
+  5: truck
+--- /home/ubuntu/opennvr-work/data/uavobb/UAV-OBB/README.dataset.txt
+# My First Project > 2026-01-02 2:39pm
+https://universe.roboflow.com/bobo-48pem/my-first-project-ewwrm
+
+Provided by a Roboflow user
+License: CC BY 4.0
+
+This dataset is released under the Creative Commons Attribution 4.0 International License (CC BY 4.0). Users are free to share and adapt the material, provided appropriate credit is given. The dataset code of our UAV-OBB annotation verification is available here.]
+
+--- /home/ubuntu/opennvr-work/data/uavobb/UAV-OBB/README.roboflow.txt
+
+My First Project - v8 2026-01-02 2:39pm
+==============================
+
+This dataset was exported via roboflow.com on January 2, 2026 at 6:40 AM GMT
+
+Roboflow is an end-to-end computer vision platform that helps you
+* collaborate with your team on computer vision projects
+* collect & organize images
+* understand and search unstructured image data
+* annotate, and create datasets
+* export, train, and deploy computer vision models
+* use active learning to improve your dataset over time
+
+For state of the art Computer Vision training notebooks you can use with this dataset,
+visit https://github.com/roboflow/notebooks
+
+To find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com
+
+The dataset includes 932 images.
+Objects are annotated in YOLOv8 Oriented Object Detection format.
+
+The following pre-processing was applied to each image:
+* Auto-orientation of pixel data (with EXIF-orientation stripping)
+* Resize to 1920x1080 (Stretch)
+
+The following augmentation was applied to create 3 versions of each source image:
+* 50% probability of horizontal flip
+* 50% probability of vertical flip
+* Random brigthness adjustment of between -16 and +16 percent
+* Random Gaussian blur of between 0 and 0.4 pixels
+* Salt and pepper noise was applied to 0.14 percent of pixels
+
+
+
+== merge
+{
+ "uavobb_names": [
+  "bike",
+  "bus",
+  "car",
+  "other_vehicle",
+  "taxi",
+  "truck"
+ ],
+ "classes": [
+  "person",
+  "car",
+  "truck",
+  "bus",
+  "two_wheeler",
+  "other_vehicle",
+  "boat",
+  "jetski",
+  "life_saving",
+  "buoy"
+ ],
+ "counts": {
+  "test/uavobb": {
+   "car": 315,
+   "bus": 42,
+   "two_wheeler": 126,
+   "(images)": 16,
+   "other_vehicle": 21,
+   "truck": 8
+  },
+  "train/seadronessee": {
+   "person": 37096,
+   "boat": 13022,
+   "(images)": 8930,
+   "buoy": 4389,
+   "jetski": 2330,
+   "life_saving": 923
+  },
+  "train/uavobb": {
+   "car": 26735,
+   "other_vehicle": 1801,
+   "two_wheeler": 7384,
+   "(images)": 1383,
+   "truck": 318,
+   "bus": 3828
+  },
+  "val/seadronessee": {
+   "person": 6206,
+   "boat": 2214,
+   "(images)": 1547,
+   "jetski": 320,
+   "life_saving": 330,
+   "buoy": 560
+  },
+  "val/uavobb": {
+   "other_vehicle": 313,
+   "car": 4021,
+   "two_wheeler": 1089,
+   "(images)": 218,
+   "truck": 50,
+   "bus": 750
+  }
+ },
+ "dropped": {
+  "empty after clipping": 6
+ }
+}
+== ultralytics
+WARNING ⚠️ Ultralytics settings updated to the latest schema. Existing values were preserved where possible. 
+View Ultralytics Settings with 'yolo settings' or at '/home/ubuntu/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ultralytics 8.4.200 torch 2.5.1+cu124 True
+96M	/home/ubuntu/opennvr-work/data/aerial
+/dev/sda1        19G   14G  5.3G  72% /

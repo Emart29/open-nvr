@@ -2,5 +2,9 @@
  "job": "021-merge.sh",
  "started": "2026-12-18T00:43:27+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "done",
+ "exit_code": 0,
+ "finished": "2026-12-18T00:43:44+00:00",
+ "seconds": 17.3,
+ "not_pushed": []
 }
