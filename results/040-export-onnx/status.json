@@ -2,5 +2,9 @@
  "job": "040-export-onnx.sh",
  "started": "2026-12-18T07:11:11+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "done",
+ "exit_code": 0,
+ "finished": "2026-12-18T07:11:24+00:00",
+ "seconds": 12.2,
+ "not_pushed": []
 }

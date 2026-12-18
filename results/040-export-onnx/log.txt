@@ -1,0 +1,69 @@
+WARNING ⚠️ 'end2end=False' is deprecated and will be removed in the future. Use 'nms=None' instead.
+Ultralytics 8.4.200 🚀 Python-3.11.11 torch-2.5.1+cu124 CPU (AMD EPYC-Milan Processor)
+YOLO26n summary (fused): 121 layers, 2,391,922 parameters, 0 gradients, 23.0 GFLOPs
+
+[34m[1mPyTorch:[0m starting from '/home/ubuntu/opennvr-work/runs/baseline-26n-1280/weights/best.pt' with input shape (1, 3, 1280, 1280) BCHW and output shape(s) (1, 14, 33600) (5.3 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.23.2 opset 12...
+[34m[1mONNX:[0m export success ✅ 1.3s, saved as '/home/ubuntu/opennvr-work/runs/baseline-26n-1280/weights/best.onnx' (9.8 MB)
+
+Export complete (1.8s)
+Results saved to [1m/home/ubuntu/opennvr-work/runs/baseline-26n-1280/weights/best.onnx[0m
+Predict:         yolo predict task=detect model=/home/ubuntu/opennvr-work/runs/baseline-26n-1280/weights/best.onnx imgsz=1280 
+Validate:        yolo val task=detect model=/home/ubuntu/opennvr-work/runs/baseline-26n-1280/weights/best.onnx imgsz=1280 data=/home/ubuntu/opennvr-work/data/aerial/data.yaml 
+Visualize:       https://netron.app
+aerial-26n 1280 in [1, 3, 1280, 1280] out [(1, 14, 33600)] end2end False names {0: 'person', 1: 'car', 2: 'truck', 3: 'bus', 4: 'two_wheeler', 5: 'other_vehicle', 6: 'boat', 7: 'jetski', 8: 'life_saving', 9: 'buoy'} sha256 a5b3caaed094fbd8
+WARNING ⚠️ 'end2end=False' is deprecated and will be removed in the future. Use 'nms=None' instead.
+Ultralytics 8.4.200 🚀 Python-3.11.11 torch-2.5.1+cu124 CPU (AMD EPYC-Milan Processor)
+YOLO26n summary (fused): 121 layers, 2,391,922 parameters, 0 gradients, 5.4 GFLOPs
+
+[34m[1mPyTorch:[0m starting from '/home/ubuntu/opennvr-work/runs/baseline-26n-1280/weights/best.pt' with input shape (1, 3, 640, 640) BCHW and output shape(s) (1, 14, 8400) (5.3 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.23.2 opset 12...
+[34m[1mONNX:[0m export success ✅ 0.5s, saved as '/home/ubuntu/opennvr-work/runs/baseline-26n-1280/weights/best.onnx' (9.4 MB)
+
+Export complete (0.8s)
+Results saved to [1m/home/ubuntu/opennvr-work/runs/baseline-26n-1280/weights/best.onnx[0m
+Predict:         yolo predict task=detect model=/home/ubuntu/opennvr-work/runs/baseline-26n-1280/weights/best.onnx imgsz=640 
+Validate:        yolo val task=detect model=/home/ubuntu/opennvr-work/runs/baseline-26n-1280/weights/best.onnx imgsz=640 data=/home/ubuntu/opennvr-work/data/aerial/data.yaml 
+Visualize:       https://netron.app
+aerial-26n 640 in [1, 3, 640, 640] out [(1, 14, 8400)] end2end False names {0: 'person', 1: 'car', 2: 'truck', 3: 'bus', 4: 'two_wheeler', 5: 'other_vehicle', 6: 'boat', 7: 'jetski', 8: 'life_saving', 9: 'buoy'} sha256 1aaa55a906c66172
+WARNING ⚠️ 'end2end=False' is deprecated and will be removed in the future. Use 'nms=None' instead.
+Ultralytics 8.4.200 🚀 Python-3.11.11 torch-2.5.1+cu124 CPU (AMD EPYC-Milan Processor)
+YOLO26s summary (fused): 120 layers, 9,469,050 parameters, 0 gradients, 86.1 GFLOPs
+
+[34m[1mPyTorch:[0m starting from '/home/ubuntu/opennvr-work/runs/small-26s-1280/weights/best.pt' with input shape (1, 3, 1280, 1280) BCHW and output shape(s) (1, 14, 33600) (19.5 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.23.2 opset 12...
+[34m[1mONNX:[0m export success ✅ 1.2s, saved as '/home/ubuntu/opennvr-work/runs/small-26s-1280/weights/best.onnx' (36.8 MB)
+
+Export complete (1.8s)
+Results saved to [1m/home/ubuntu/opennvr-work/runs/small-26s-1280/weights/best.onnx[0m
+Predict:         yolo predict task=detect model=/home/ubuntu/opennvr-work/runs/small-26s-1280/weights/best.onnx imgsz=1280 
+Validate:        yolo val task=detect model=/home/ubuntu/opennvr-work/runs/small-26s-1280/weights/best.onnx imgsz=1280 data=/home/ubuntu/opennvr-work/data/aerial/data.yaml 
+Visualize:       https://netron.app
+aerial-26s 1280 in [1, 3, 1280, 1280] out [(1, 14, 33600)] end2end False names {0: 'person', 1: 'car', 2: 'truck', 3: 'bus', 4: 'two_wheeler', 5: 'other_vehicle', 6: 'boat', 7: 'jetski', 8: 'life_saving', 9: 'buoy'} sha256 95ff0ea4eb7aa413
+WARNING ⚠️ 'end2end=False' is deprecated and will be removed in the future. Use 'nms=None' instead.
+Ultralytics 8.4.200 🚀 Python-3.11.11 torch-2.5.1+cu124 CPU (AMD EPYC-Milan Processor)
+YOLO26s summary (fused): 120 layers, 9,469,050 parameters, 0 gradients, 20.8 GFLOPs
+
+[34m[1mPyTorch:[0m starting from '/home/ubuntu/opennvr-work/runs/small-26s-1280/weights/best.pt' with input shape (1, 3, 640, 640) BCHW and output shape(s) (1, 14, 8400) (19.5 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.23.2 opset 12...
+[34m[1mONNX:[0m export success ✅ 1.1s, saved as '/home/ubuntu/opennvr-work/runs/small-26s-1280/weights/best.onnx' (36.4 MB)
+
+Export complete (1.3s)
+Results saved to [1m/home/ubuntu/opennvr-work/runs/small-26s-1280/weights/best.onnx[0m
+Predict:         yolo predict task=detect model=/home/ubuntu/opennvr-work/runs/small-26s-1280/weights/best.onnx imgsz=640 
+Validate:        yolo val task=detect model=/home/ubuntu/opennvr-work/runs/small-26s-1280/weights/best.onnx imgsz=640 data=/home/ubuntu/opennvr-work/data/aerial/data.yaml 
+Visualize:       https://netron.app
+aerial-26s 640 in [1, 3, 640, 640] out [(1, 14, 8400)] end2end False names {0: 'person', 1: 'car', 2: 'truck', 3: 'bus', 4: 'two_wheeler', 5: 'other_vehicle', 6: 'boat', 7: 'jetski', 8: 'life_saving', 9: 'buoy'} sha256 c68c77b3c4a878ec
+total 94644
+drwx------  2 ubuntu ubuntu     4096 Dec 18 07:11 .
+drwxrwxr-x 14 ubuntu ubuntu     4096 Dec 18 07:11 ..
+-rw-------  1 ubuntu ubuntu 10318738 Dec 18 07:11 aerial-26n-1280.onnx
+-rw-------  1 ubuntu ubuntu  9814732 Dec 18 07:11 aerial-26n-640.onnx
+-rw-------  1 ubuntu ubuntu 38627415 Dec 18 07:11 aerial-26s-1280.onnx
+-rw-------  1 ubuntu ubuntu 38123409 Dec 18 07:11 aerial-26s-640.onnx
+-rw-------  1 ubuntu ubuntu     5383 Dec 18 07:11 log.txt
+-rw-------  1 ubuntu ubuntu      140 Dec 18 07:11 running.json
