@@ -98,6 +98,15 @@ def add(src_img: Path, src_lbl: Path, split: str, prefix: str, cmap: list[int], 
     stats[f"{split}/{source}"]["(images)"] += 1
 
 
+# A broken SeaDronesSee fetch (no labels, or no val split) must stop the run
+# here, before anything marks the data ready.
+for split in ("train", "val"):
+    sd_imgs = [p for p in (DATA / "sds" / "images" / split).rglob("*") if p.suffix.lower() in IMG]
+    sd_missing = [p for p in sd_imgs if not (DATA / "sds" / "labels" / split
+                  / p.relative_to(DATA / "sds" / "images" / split).with_suffix(".txt")).exists()]
+    if not sd_imgs or sd_missing:
+        sys.exit(f"SeaDronesSee {split}: {len(sd_imgs)} images, {len(sd_missing)} without labels")
+
 for split_src, split in (("train", "train"), ("valid", "val"), ("test", "test")):
     for im in sorted((uo_root / split_src / "images").glob("*")):
         if im.suffix.lower() in IMG:
