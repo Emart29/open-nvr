@@ -1,0 +1,5 @@
+/dev/sda1        19G   15G  4.0G  79% /
+  × No solution found when resolving dependencies:
+  ╰─▶ Because there is no version of onnxruntime-gpu==1.20.1 and you require
+      onnxruntime-gpu==1.20.1, we can conclude that your requirements are
+      unsatisfiable.
