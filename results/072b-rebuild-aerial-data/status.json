@@ -2,5 +2,9 @@
  "job": "072b-rebuild-aerial-data.sh",
  "started": "2026-12-19T05:56:36+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "failed",
+ "exit_code": 1,
+ "finished": "2026-12-19T05:56:43+00:00",
+ "seconds": 7.8,
+ "not_pushed": []
 }

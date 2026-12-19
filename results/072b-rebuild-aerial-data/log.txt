@@ -1,0 +1,3 @@
+/dev/sda1        19G   14G  4.5G  76% /
+error: Failed to inspect Python interpreter from active virtual environment at `/home/ubuntu/opennvr-work/venv/bin/python3`
+  Caused by: Python interpreter not found at `/home/ubuntu/opennvr-work/venv/bin/python3`
