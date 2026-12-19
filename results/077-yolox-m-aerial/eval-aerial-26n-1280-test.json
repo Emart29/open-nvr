@@ -3,7 +3,7 @@
  "kind": "yolo26",
  "split": "test",
  "images": 16,
- "ms_per_image_onnxruntime": 83.0,
+ "ms_per_image_onnxruntime": 81.4,
  "providers": [
   "CPUExecutionProvider"
  ],

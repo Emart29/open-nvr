@@ -1,0 +1,12 @@
+{
+ "job": "077-yolox-m-aerial.sh",
+ "started": "2026-12-19T16:01:20+00:00",
+ "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
+ "state": "done",
+ "exit_code": 0,
+ "finished": "2026-12-19T16:16:20+00:00",
+ "seconds": 900.7,
+ "not_pushed": [
+  "aerial-yolox-m-1280.onnx (96 MB) kept on the box in /home/ubuntu/opennvr-work/big-results/077-yolox-m-aerial"
+ ]
+}

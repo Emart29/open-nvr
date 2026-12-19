@@ -1,0 +1,1 @@
+546f79f53c81c3ebce3f9d9c2b4ae5d77b61cd0b3981403dfe8a4963d7ce3d30  /home/ubuntu/opennvr-gpu/results/077-yolox-m-aerial/aerial-yolox-m-1280.onnx
