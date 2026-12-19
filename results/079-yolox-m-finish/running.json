@@ -1,0 +1,6 @@
+{
+ "job": "079-yolox-m-finish.sh",
+ "started": "2026-12-19T19:43:47+00:00",
+ "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
+ "state": "running"
+}
