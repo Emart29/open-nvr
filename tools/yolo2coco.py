@@ -84,9 +84,13 @@ def main() -> int:
     uav = [n for n in train if n.startswith("uo_")]
     sea = [n for n in train if not n.startswith("uo_")]
     rng = random.Random(0)
-    pick = rng.sample(sea, min(100, len(sea))) + rng.sample(uav, min(100, len(uav)))
+    if uav:
+        pick = rng.sample(sea, min(100, len(sea))) + rng.sample(uav, min(100, len(uav)))
+    else:                                   # one source (not the aerial merge): 200 from it
+        pick = rng.sample(sea, min(200, len(sea)))
     (out / "calibration.txt").write_text("\n".join(sorted(pick)) + "\n")
-    report["calibration"] = {"seadronessee": min(100, len(sea)), "uavobb": min(100, len(uav))}
+    report["calibration"] = ({"seadronessee": min(100, len(sea)), "uavobb": min(100, len(uav))}
+                             if uav else {"images": len(pick)})
     (out / "coco_report.json").write_text(json.dumps(report, indent=1))
     print("calibration:", report["calibration"])
     return 0

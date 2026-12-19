@@ -4,6 +4,7 @@ Environment: AERIAL_SIZE (s or m), AERIAL_COCO (the yolo2coco.py folder),
 AERIAL_EPOCHS (default 60), AERIAL_MAX_LABELS (default 1000),
 AERIAL_OUTPUT (where checkpoints go).
 """
+import json
 import os
 
 import yolox.data.data_augment as _aug
@@ -28,9 +29,11 @@ class Exp(BaseExp):
         super().__init__()
         size = os.environ.get("AERIAL_SIZE", "m")
         self.depth, self.width = {"s": (0.33, 0.50), "m": (0.67, 0.75)}[size]
-        self.exp_name = f"aerial_yolox_{size}_1280"
-        self.num_classes = 10
+        task = os.environ.get("YX_TASK", "aerial")
+        self.exp_name = f"{task}_yolox_{size}_1280"
         self.data_dir = os.environ["AERIAL_COCO"]
+        with open(os.path.join(self.data_dir, "annotations", "train.json")) as f:
+            self.num_classes = len(json.load(f)["categories"])
         self.output_dir = os.environ.get("AERIAL_OUTPUT", "./YOLOX_outputs")
         self.train_ann, self.val_ann, self.test_ann = "train.json", "val.json", "test.json"
         self.input_size = self.test_size = (1280, 1280)
