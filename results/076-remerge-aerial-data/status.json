@@ -2,5 +2,9 @@
  "job": "076-remerge-aerial-data.sh",
  "started": "2026-12-19T06:48:00+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "done",
+ "exit_code": 0,
+ "finished": "2026-12-19T08:33:12+00:00",
+ "seconds": 6312.2,
+ "not_pushed": []
 }

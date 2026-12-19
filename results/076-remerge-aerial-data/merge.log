@@ -1,0 +1,67 @@
+{
+ "uavobb_names": [
+  "bike",
+  "bus",
+  "car",
+  "other_vehicle",
+  "taxi",
+  "truck"
+ ],
+ "classes": [
+  "person",
+  "car",
+  "truck",
+  "bus",
+  "two_wheeler",
+  "other_vehicle",
+  "boat",
+  "jetski",
+  "life_saving",
+  "buoy"
+ ],
+ "counts": {
+  "test/uavobb": {
+   "car": 315,
+   "bus": 42,
+   "two_wheeler": 126,
+   "(images)": 16,
+   "other_vehicle": 21,
+   "truck": 8
+  },
+  "train/seadronessee": {
+   "person": 37096,
+   "boat": 13022,
+   "(images)": 8930,
+   "buoy": 4389,
+   "jetski": 2330,
+   "life_saving": 923
+  },
+  "train/uavobb": {
+   "car": 26735,
+   "other_vehicle": 1801,
+   "two_wheeler": 7384,
+   "(images)": 1383,
+   "truck": 318,
+   "bus": 3828
+  },
+  "val/seadronessee": {
+   "person": 6206,
+   "boat": 2214,
+   "(images)": 1547,
+   "jetski": 320,
+   "life_saving": 330,
+   "buoy": 560
+  },
+  "val/uavobb": {
+   "other_vehicle": 313,
+   "car": 4021,
+   "two_wheeler": 1089,
+   "(images)": 218,
+   "truck": 50,
+   "bus": 750
+  }
+ },
+ "dropped": {
+  "empty after clipping": 6
+ }
+}
