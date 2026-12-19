@@ -4,3 +4,140 @@ YOLOX at 6ddff4824372906469a7fae2dc3206c7aa4bbaee 2025-06-08
 60076992b32da82951c90cfa7bd6ab70eba9eda243e08b940a396f60ac2d19b6  /home/ubuntu/opennvr-work/yolox-weights/yolox_m.pth
 f55ded7181e1b0c13285c56e7790b8f0e8f8db590fe4edb37f0b7f345c913a30  /home/ubuntu/opennvr-work/yolox-weights/yolox_s.pth
 -rw------- 1 ubuntu ubuntu 52869120 Dec 19 16:01 /home/ubuntu/opennvr-gpu/results/077-yolox-m-aerial/calibration-200.tar
+[1;31m2026-12-19 16:01:32.391429542 [E:onnxruntime:Default, provider_bridge_ort.cc:1862 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1539 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[m
+[0;93m2026-12-19 16:01:32.391457992 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:993 CreateExecutionProviderInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+aerial-26n-1280.onnx on val (1765 images): AP50 0.816 AP50-95 0.567, 82.9 ms/image, best F1 at 0.35
+  class           boxes   AP50  AP50-95  R/P at 0.35
+  person           6206  0.798    0.355  0.819/0.854
+  car              4021  0.891    0.688  0.901/0.902
+  truck              50  0.958    0.843  0.96/0.828
+  bus               750  0.908    0.774  0.912/0.97
+  two_wheeler      1089  0.636    0.313  0.637/0.748
+  other_vehicle     313  0.759    0.573  0.754/0.925
+  boat             2214  0.959    0.731  0.958/0.967
+  jetski            320  0.869    0.576  0.9/0.84
+  life_saving       330  0.469    0.228  0.436/0.923
+  buoy              560  0.916    0.585  0.938/0.907
+[1;31m2026-12-19 16:04:56.208423304 [E:onnxruntime:Default, provider_bridge_ort.cc:1862 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1539 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[m
+[0;93m2026-12-19 16:04:56.208449684 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:993 CreateExecutionProviderInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+aerial-26n-1280.onnx on test (16 images): AP50 0.854 AP50-95 0.657, 81.4 ms/image, best F1 at 0.3
+  class           boxes   AP50  AP50-95  R/P at 0.3
+  person              0 -1.000   -1.000  None/None
+  car               315  0.852    0.638  0.851/0.918
+  truck               8  1.000    0.823  1.0/1.0
+  bus                42  0.860    0.729  0.929/0.83
+  two_wheeler       126  0.707    0.371  0.698/0.822
+  other_vehicle      21  0.852    0.724  0.857/0.947
+  boat                0 -1.000   -1.000  None/None
+  jetski              0 -1.000   -1.000  None/None
+  life_saving         0 -1.000   -1.000  None/None
+  buoy                0 -1.000   -1.000  None/None
+/home/ubuntu/opennvr-work/YOLOX/yolox/core/trainer.py:47: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.scaler = torch.cuda.amp.GradScaler(enabled=args.fp16)
+2026-12-19 16:05:00 | INFO     | yolox.core.trainer:132 - args: Namespace(experiment_name='aerial_yolox_m_1280', name=None, dist_backend='nccl', dist_url=None, batch_size=8, devices=1, exp_file='/home/ubuntu/opennvr-gpu/tools/yolox_aerial_exp.py', resume=False, ckpt='/home/ubuntu/opennvr-work/yolox-weights/yolox_m.pth', start_epoch=None, num_machines=1, machine_rank=0, fp16=True, cache=None, occupy=False, logger='tensorboard', opts=[])
+2026-12-19 16:05:00 | INFO     | yolox.core.trainer:133 - exp value:
+╒═══════════════════╤══════════════════════════════════════════════╕
+│ keys              │ values                                       │
+╞═══════════════════╪══════════════════════════════════════════════╡
+│ seed              │ None                                         │
+├───────────────────┼──────────────────────────────────────────────┤
+│ output_dir        │ '/home/ubuntu/opennvr-work/yolox-runs'       │
+├───────────────────┼──────────────────────────────────────────────┤
+│ print_interval    │ 10                                           │
+├───────────────────┼──────────────────────────────────────────────┤
+│ eval_interval     │ 5                                            │
+├───────────────────┼──────────────────────────────────────────────┤
+│ dataset           │ None                                         │
+├───────────────────┼──────────────────────────────────────────────┤
+│ num_classes       │ 10                                           │
+├───────────────────┼──────────────────────────────────────────────┤
+│ depth             │ 0.67                                         │
+├───────────────────┼──────────────────────────────────────────────┤
+│ width             │ 0.75                                         │
+├───────────────────┼──────────────────────────────────────────────┤
+│ act               │ 'silu'                                       │
+├───────────────────┼──────────────────────────────────────────────┤
+│ data_num_workers  │ 12                                           │
+├───────────────────┼──────────────────────────────────────────────┤
+│ input_size        │ (1280, 1280)                                 │
+├───────────────────┼──────────────────────────────────────────────┤
+│ multiscale_range  │ 3                                            │
+├───────────────────┼──────────────────────────────────────────────┤
+│ data_dir          │ '/home/ubuntu/opennvr-work/data/aerial-coco' │
+├───────────────────┼──────────────────────────────────────────────┤
+│ train_ann         │ 'train.json'                                 │
+├───────────────────┼──────────────────────────────────────────────┤
+│ val_ann           │ 'val.json'                                   │
+├───────────────────┼──────────────────────────────────────────────┤
+│ test_ann          │ 'test.json'                                  │
+├───────────────────┼──────────────────────────────────────────────┤
+│ mosaic_prob       │ 1.0                                          │
+├───────────────────┼──────────────────────────────────────────────┤
+│ mixup_prob        │ 0.0                                          │
+├───────────────────┼──────────────────────────────────────────────┤
+│ hsv_prob          │ 1.0                                          │
+├───────────────────┼──────────────────────────────────────────────┤
+│ flip_prob         │ 0.5                                          │
+├───────────────────┼──────────────────────────────────────────────┤
+│ degrees           │ 10.0                                         │
+├───────────────────┼──────────────────────────────────────────────┤
+│ translate         │ 0.1                                          │
+├───────────────────┼──────────────────────────────────────────────┤
+│ mosaic_scale      │ (0.1, 2)                                     │
+├───────────────────┼──────────────────────────────────────────────┤
+│ enable_mixup      │ False                                        │
+├───────────────────┼──────────────────────────────────────────────┤
+│ mixup_scale       │ (0.5, 1.5)                                   │
+├───────────────────┼──────────────────────────────────────────────┤
+│ shear             │ 2.0                                          │
+├───────────────────┼──────────────────────────────────────────────┤
+│ warmup_epochs     │ 2                                            │
+├───────────────────┼──────────────────────────────────────────────┤
+│ max_epoch         │ 60                                           │
+├───────────────────┼──────────────────────────────────────────────┤
+│ warmup_lr         │ 0                                            │
+├───────────────────┼──────────────────────────────────────────────┤
+│ min_lr_ratio      │ 0.05                                         │
+├───────────────────┼──────────────────────────────────────────────┤
+│ basic_lr_per_img  │ 0.00015625                                   │
+├───────────────────┼──────────────────────────────────────────────┤
+│ scheduler         │ 'yoloxwarmcos'                               │
+├───────────────────┼──────────────────────────────────────────────┤
+│ no_aug_epochs     │ 10                                           │
+├───────────────────┼──────────────────────────────────────────────┤
+│ ema               │ True                                         │
+├───────────────────┼──────────────────────────────────────────────┤
+│ weight_decay      │ 0.0005                                       │
+├───────────────────┼──────────────────────────────────────────────┤
+│ momentum          │ 0.9                                          │
+├───────────────────┼──────────────────────────────────────────────┤
+│ save_history_ckpt │ False                                        │
+├───────────────────┼──────────────────────────────────────────────┤
+│ exp_name          │ 'aerial_yolox_m_1280'                        │
+├───────────────────┼──────────────────────────────────────────────┤
+│ test_size         │ (1280, 1280)                                 │
+├───────────────────┼──────────────────────────────────────────────┤
+│ test_conf         │ 0.001                                        │
+├───────────────────┼──────────────────────────────────────────────┤
+│ nmsthre           │ 0.65                                         │
+╘═══════════════════╧══════════════════════════════════════════════╛
+2026-12-19 16:05:01 | INFO     | yolox.core.trainer:138 - Model Summary: Params: 25.29M, Gflops: 295.02
+2026-12-19 16:05:01 | INFO     | yolox.core.trainer:338 - loading checkpoint for fine tuning
+/home/ubuntu/opennvr-work/YOLOX/yolox/core/trainer.py:340: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(ckpt_file, map_location=self.device)["model"]
+2026-12-19 16:05:01 | WARNING  | yolox.utils.checkpoint:24 - Shape of head.cls_preds.0.weight in checkpoint is torch.Size([80, 192, 1, 1]), while shape of head.cls_preds.0.weight in model is torch.Size([10, 192, 1, 1]).
+2026-12-19 16:05:01 | WARNING  | yolox.utils.checkpoint:24 - Shape of head.cls_preds.0.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.0.bias in model is torch.Size([10]).
+2026-12-19 16:05:01 | WARNING  | yolox.utils.checkpoint:24 - Shape of head.cls_preds.1.weight in checkpoint is torch.Size([80, 192, 1, 1]), while shape of head.cls_preds.1.weight in model is torch.Size([10, 192, 1, 1]).
+2026-12-19 16:05:01 | WARNING  | yolox.utils.checkpoint:24 - Shape of head.cls_preds.1.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.1.bias in model is torch.Size([10]).
+2026-12-19 16:05:01 | WARNING  | yolox.utils.checkpoint:24 - Shape of head.cls_preds.2.weight in checkpoint is torch.Size([80, 192, 1, 1]), while shape of head.cls_preds.2.weight in model is torch.Size([10, 192, 1, 1]).
+2026-12-19 16:05:01 | WARNING  | yolox.utils.checkpoint:24 - Shape of head.cls_preds.2.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.2.bias in model is torch.Size([10]).
+2026-12-19 16:05:01 | INFO     | yolox.data.datasets.coco:63 - loading annotations into memory...
+2026-12-19 16:05:02 | INFO     | yolox.data.datasets.coco:63 - Done (t=0.38s)
+2026-12-19 16:05:02 | INFO     | pycocotools.coco:86 - creating index...
+2026-12-19 16:05:02 | INFO     | pycocotools.coco:86 - index created!
+Terminated
+/dev/sda1        19G   17G  1.9G  90% /
+/home/ubuntu/opennvr-gpu/results/077-yolox-m-aerial/aerial-yolox-m-1280.onnx: input [1, 3, 1280, 1280], output [1, 33600, 15], opset 11
+546f79f53c81c3ebce3f9d9c2b4ae5d77b61cd0b3981403dfe8a4963d7ce3d30  /home/ubuntu/opennvr-gpu/results/077-yolox-m-aerial/aerial-yolox-m-1280.onnx
