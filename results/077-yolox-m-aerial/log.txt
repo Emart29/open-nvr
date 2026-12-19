@@ -1496,4 +1496,34 @@ Average forward time: 11.47 ms, Average NMS time: 0.70 ms, Average inference tim
  Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.308
  Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.557
  Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.604
- Average Recall     (AR) @[ IoU=0.50:0.95 | are
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.472
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.686
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.734
+per class AP:
+| class   | AP     | class       | AP     | class         | AP     |
+|:--------|:-------|:------------|:-------|:--------------|:-------|
+| person  | 34.711 | car         | 64.369 | truck         | 72.846 |
+| bus     | 65.724 | two_wheeler | 29.697 | other_vehicle | 56.729 |
+| boat    | 64.036 | jetski      | 51.140 | life_saving   | 30.397 |
+| buoy    | 50.599 |             |        |               |        |
+per class AR:
+| class   | AR     | class       | AR     | class         | AR     |
+|:--------|:-------|:------------|:-------|:--------------|:-------|
+| person  | 45.124 | car         | 71.614 | truck         | 79.800 |
+| bus     | 72.093 | two_wheeler | 46.051 | other_vehicle | 65.335 |
+| boat    | 69.770 | jetski      | 58.000 | life_saving   | 38.758 |
+| buoy    | 57.125 |             |        |               |        |
+
+2026-12-19 11:49:39 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/aerial_yolox_m_1280
+2026-12-19 11:49:41 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/aerial_yolox_m_1280
+2026-12-19 11:49:41 | INFO     | yolox.core.trainer:218 - ---> start train epoch36
+2026-12-19 11:50:06 | INFO     | yolox.core.trainer:270 - epoch: 36/60, iter: 100/1290, gpu mem: 40390Mb, mem: 18.8Gb, iter_time: 0.217s, data_time: 0.001s, total_loss: 3.1, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 3.239e-04, size: 1184, ETA: 2:11:47
+2026-12-19 11:50:29 | INFO     | yolox.core.trainer:270 - epoch: 36/60, iter: 200/1290, gpu mem: 40390Mb, mem: 18.6Gb, iter_time: 0.224s, data_time: 0.001s, total_loss: 2.5, iou_loss: 1.5, l1_loss: 0.0, conf_loss: 0.6, cls_loss: 0.4, lr: 3.214e-04, size: 1216, ETA: 2:11:22
+2026-12-19 11:50:54 | INFO     | yolox.core.trainer:270 - epoch: 36/60, iter: 300/1290, gpu mem: 40390Mb, mem: 18.6Gb, iter_time: 0.262s, data_time: 0.001s, total_loss: 3.6, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.6, lr: 3.189e-04, size: 1344, ETA: 2:10:57
+2026-12-19 11:51:18 | INFO     | yolox.core.trainer:270 - epoch: 36/60, iter: 400/1290, gpu mem: 40390Mb, mem: 18.8Gb, iter_time: 0.224s, data_time: 0.001s, total_loss: 3.8, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 3.164e-04, size: 1216, ETA: 2:10:32
+2026-12-19 11:51:43 | INFO     | yolox.core.trainer:270 - epoch: 36/60, iter: 500/1290, gpu mem: 40390Mb, mem: 18.8Gb, iter_time: 0.245s, data_time: 0.001s, total_loss: 3.1, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.6, cls_loss: 0.5, lr: 3.140e-04, size: 1280, ETA: 2:10:08
+2026-12-19 11:52:07 | INFO     | yolox.core.trainer:270 - epoch: 36/60, iter: 600/1290, gpu mem: 40390Mb, mem: 19.1Gb, iter_time: 0.246s, data_time: 0.001s, total_loss: 2.8, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.5, cls_loss: 0.5, lr: 3.115e-04, size: 1280, ETA: 2:09:43
+2026-12-19 11:52:32 | INFO     | yolox.core.trainer:270 - epoch: 36/60, iter: 700/1290, gpu mem: 40390Mb, mem: 18.9Gb, iter_time: 0.270s, data_time: 0.001s, total_loss: 3.0, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 3.091e-04, size: 1376, ETA: 2:09:19
+2026-12-19 11:52:57 | INFO     | yolox.core.trainer:270 - epoch: 36/60, iter: 800/1290, gpu mem: 40390Mb, mem: 18.9Gb, iter_time: 0.240s, data_time: 0.001s, total_loss: 2.9, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.6, cls_loss: 0.5, lr: 3.066e-04, size: 1280, ETA: 2:08:54
+2026-12-19 11:53:22 | INFO     | yolox.core.trainer:270 - epoch: 36/60, iter: 900/1290, gpu mem: 40390Mb, mem: 18.6Gb, iter_time: 0.279s, data_time: 0.001s, total_loss: 3.9, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.6, lr: 3.042e-04, size: 1376, ETA: 2:08:30
+2026-12-19 11:53:48 | INFO     | yolox.core.trainer:270 - epoch: 36/60, iter: 1000/1290, gpu mem: 40390Mb, mem: 18.6Gb, iter_time: 0.268s, data_time: 0.001s, total_loss: 3.0, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, 
