@@ -1,1 +1,10 @@
 /dev/sda1        19G  8.0G   11G  44% /
+torch 2.5.1+cu124 cuda True yolox 0.3.0
+YOLOX at 6ddff4824372906469a7fae2dc3206c7aa4bbaee 2025-06-08
+train {'images': 10313, 'boxes': 97826, 'most_boxes_on_one_image': 100}
+val {'images': 1765, 'boxes': 15853, 'most_boxes_on_one_image': 99}
+test {'images': 16, 'boxes': 512, 'most_boxes_on_one_image': 85}
+calibration: {'seadronessee': 100, 'uavobb': 100}
+60076992b32da82951c90cfa7bd6ab70eba9eda243e08b940a396f60ac2d19b6  /home/ubuntu/opennvr-work/yolox-weights/yolox_m.pth
+f55ded7181e1b0c13285c56e7790b8f0e8f8db590fe4edb37f0b7f345c913a30  /home/ubuntu/opennvr-work/yolox-weights/yolox_s.pth
+-rw------- 1 ubuntu ubuntu 52869120 Dec 19 08:36 /home/ubuntu/opennvr-gpu/results/077-yolox-m-aerial/calibration-200.tar
