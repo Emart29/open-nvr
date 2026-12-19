@@ -47,12 +47,36 @@ sha256sum "$WORK"/yolox-weights/*.pth | tee "$OUT/coco_weights_sha256.txt"
 
 # train_and_report SIZE BATCH: fine-tune, export, score on val and test.
 train_and_report() {
-  local size=$1 batch=$2 name="aerial-yolox-$1-1280"
+  train_run "$1" "$2" -c "$WORK/yolox-weights/yolox_$1.pth"
+  report_run "$1"
+}
+
+# resume_and_report SIZE BATCH: carry an interrupted run on from its last
+# finished epoch (same exp, same output folder), then export and score.
+resume_and_report() {
+  local run="$WORK/yolox-runs/aerial_yolox_${1}_1280"
+  rm -f "$run"/epoch_*_ckpt.pth
+  "$PYX" -c "import torch,sys; c=torch.load(sys.argv[1],map_location='cpu',weights_only=False); print('resuming after epoch', c['start_epoch'], 'best AP50-95 so far', c['best_ap'])" \
+    "$run/last_epoch_ckpt.pth"
+  train_run "$1" "$2" --resume -c "$run/last_epoch_ckpt.pth"
+  report_run "$1"
+}
+
+# train_run SIZE BATCH ARGS...: one YOLOX training call.
+train_run() {
+  local size=$1 batch=$2; shift 2
   export AERIAL_SIZE=$size AERIAL_OUTPUT="$WORK/yolox-runs"
   cd "$YX"
   "$PYX" tools/train.py -f "$TOOLS/yolox_aerial_exp.py" -d 1 -b "$batch" --fp16 \
-    -c "$WORK/yolox-weights/yolox_$size.pth" 2>&1 | grep -vE 'iter: ([0-9]*[1-9]0|[0-9]*[1-9])/' || true
+    "$@" 2>&1 | grep -vE 'iter: ([0-9]*[1-9]0|[0-9]*[1-9])/' || true
   # (every 100th iteration and every evaluation stay in this log; all of them in train_log)
+  rm -f "$WORK/yolox-runs/aerial_yolox_${size}_1280"/epoch_*_ckpt.pth
+  df -h "$HOME" | tail -1
+}
+
+# report_run SIZE: export the best checkpoint, keep fp16 weights, score val/test.
+report_run() {
+  local size=$1 name="aerial-yolox-$1-1280"
   local run="$WORK/yolox-runs/aerial_yolox_${size}_1280"
   cp "$run/train_log.txt" "$OUT/train_log_$size.txt" 2>/dev/null || true
   [ -f "$run/best_ckpt.pth" ] || { echo "training left no best_ckpt.pth"; ls -la "$run" || true; return 1; }

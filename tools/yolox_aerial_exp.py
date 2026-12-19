@@ -42,5 +42,8 @@ class Exp(BaseExp):
         # objects (a swimmer is often under 20 px) fade into the other one.
         self.enable_mixup, self.mixup_prob = False, 0.0
         self.eval_interval = 5
+        # One checkpoint per evaluated epoch filled the 19 GB disk in job 077;
+        # best, last and latest are all a run needs.
+        self.save_history_ckpt = False
         self.data_num_workers = 12
         self.test_conf, self.nmsthre = 0.001, 0.65
