@@ -1,0 +1,490 @@
+{
+ "model": "aerial-26n-1280.onnx",
+ "kind": "yolo26",
+ "split": "test",
+ "images": 16,
+ "ms_per_image_onnxruntime": 83.0,
+ "providers": [
+  "CPUExecutionProvider"
+ ],
+ "AP50_95": 0.657,
+ "AP50": 0.8539,
+ "per_class": {
+  "person": {
+   "AP50": -1,
+   "AP50_95": -1,
+   "boxes": 0
+  },
+  "car": {
+   "AP50": 0.8518,
+   "AP50_95": 0.6381,
+   "boxes": 315
+  },
+  "truck": {
+   "AP50": 1.0,
+   "AP50_95": 0.8231,
+   "boxes": 8
+  },
+  "bus": {
+   "AP50": 0.8598,
+   "AP50_95": 0.7293,
+   "boxes": 42
+  },
+  "two_wheeler": {
+   "AP50": 0.7065,
+   "AP50_95": 0.3711,
+   "boxes": 126
+  },
+  "other_vehicle": {
+   "AP50": 0.8515,
+   "AP50_95": 0.7236,
+   "boxes": 21
+  },
+  "boat": {
+   "AP50": -1,
+   "AP50_95": -1,
+   "boxes": 0
+  },
+  "jetski": {
+   "AP50": -1,
+   "AP50_95": -1,
+   "boxes": 0
+  },
+  "life_saving": {
+   "AP50": -1,
+   "AP50_95": -1,
+   "boxes": 0
+  },
+  "buoy": {
+   "AP50": -1,
+   "AP50_95": -1,
+   "boxes": 0
+  }
+ },
+ "sweep": {
+  "0.1": {
+   "mean_P": 0.858,
+   "mean_R": 0.879,
+   "mean_F1": 0.868,
+   "per_class": {
+    "person": {
+     "R": null,
+     "P": null
+    },
+    "car": {
+     "R": 0.87,
+     "P": 0.833
+    },
+    "truck": {
+     "R": 1.0,
+     "P": 1.0
+    },
+    "bus": {
+     "R": 0.929,
+     "P": 0.78
+    },
+    "two_wheeler": {
+     "R": 0.738,
+     "P": 0.732
+    },
+    "other_vehicle": {
+     "R": 0.857,
+     "P": 0.947
+    },
+    "boat": {
+     "R": null,
+     "P": null
+    },
+    "jetski": {
+     "R": null,
+     "P": null
+    },
+    "life_saving": {
+     "R": null,
+     "P": null
+    },
+    "buoy": {
+     "R": null,
+     "P": null
+    }
+   }
+  },
+  "0.15": {
+   "mean_P": 0.863,
+   "mean_R": 0.877,
+   "mean_F1": 0.87,
+   "per_class": {
+    "person": {
+     "R": null,
+     "P": null
+    },
+    "car": {
+     "R": 0.87,
+     "P": 0.84
+    },
+    "truck": {
+     "R": 1.0,
+     "P": 1.0
+    },
+    "bus": {
+     "R": 0.929,
+     "P": 0.78
+    },
+    "two_wheeler": {
+     "R": 0.73,
+     "P": 0.748
+    },
+    "other_vehicle": {
+     "R": 0.857,
+     "P": 0.947
+    },
+    "boat": {
+     "R": null,
+     "P": null
+    },
+    "jetski": {
+     "R": null,
+     "P": null
+    },
+    "life_saving": {
+     "R": null,
+     "P": null
+    },
+    "buoy": {
+     "R": null,
+     "P": null
+    }
+   }
+  },
+  "0.2": {
+   "mean_P": 0.874,
+   "mean_R": 0.874,
+   "mean_F1": 0.874,
+   "per_class": {
+    "person": {
+     "R": null,
+     "P": null
+    },
+    "car": {
+     "R": 0.87,
+     "P": 0.867
+    },
+    "truck": {
+     "R": 1.0,
+     "P": 1.0
+    },
+    "bus": {
+     "R": 0.929,
+     "P": 0.78
+    },
+    "two_wheeler": {
+     "R": 0.714,
+     "P": 0.776
+    },
+    "other_vehicle": {
+     "R": 0.857,
+     "P": 0.947
+    },
+    "boat": {
+     "R": null,
+     "P": null
+    },
+    "jetski": {
+     "R": null,
+     "P": null
+    },
+    "life_saving": {
+     "R": null,
+     "P": null
+    },
+    "buoy": {
+     "R": null,
+     "P": null
+    }
+   }
+  },
+  "0.25": {
+   "mean_P": 0.893,
+   "mean_R": 0.871,
+   "mean_F1": 0.882,
+   "per_class": {
+    "person": {
+     "R": null,
+     "P": null
+    },
+    "car": {
+     "R": 0.863,
+     "P": 0.898
+    },
+    "truck": {
+     "R": 1.0,
+     "P": 1.0
+    },
+    "bus": {
+     "R": 0.929,
+     "P": 0.812
+    },
+    "two_wheeler": {
+     "R": 0.706,
+     "P": 0.809
+    },
+    "other_vehicle": {
+     "R": 0.857,
+     "P": 0.947
+    },
+    "boat": {
+     "R": null,
+     "P": null
+    },
+    "jetski": {
+     "R": null,
+     "P": null
+    },
+    "life_saving": {
+     "R": null,
+     "P": null
+    },
+    "buoy": {
+     "R": null,
+     "P": null
+    }
+   }
+  },
+  "0.3": {
+   "mean_P": 0.903,
+   "mean_R": 0.867,
+   "mean_F1": 0.885,
+   "per_class": {
+    "person": {
+     "R": null,
+     "P": null
+    },
+    "car": {
+     "R": 0.851,
+     "P": 0.918
+    },
+    "truck": {
+     "R": 1.0,
+     "P": 1.0
+    },
+    "bus": {
+     "R": 0.929,
+     "P": 0.83
+    },
+    "two_wheeler": {
+     "R": 0.698,
+     "P": 0.822
+    },
+    "other_vehicle": {
+     "R": 0.857,
+     "P": 0.947
+    },
+    "boat": {
+     "R": null,
+     "P": null
+    },
+    "jetski": {
+     "R": null,
+     "P": null
+    },
+    "life_saving": {
+     "R": null,
+     "P": null
+    },
+    "buoy": {
+     "R": null,
+     "P": null
+    }
+   }
+  },
+  "0.35": {
+   "mean_P": 0.908,
+   "mean_R": 0.859,
+   "mean_F1": 0.883,
+   "per_class": {
+    "person": {
+     "R": null,
+     "P": null
+    },
+    "car": {
+     "R": 0.841,
+     "P": 0.93
+    },
+    "truck": {
+     "R": 1.0,
+     "P": 1.0
+    },
+    "bus": {
+     "R": 0.905,
+     "P": 0.826
+    },
+    "two_wheeler": {
+     "R": 0.69,
+     "P": 0.837
+    },
+    "other_vehicle": {
+     "R": 0.857,
+     "P": 0.947
+    },
+    "boat": {
+     "R": null,
+     "P": null
+    },
+    "jetski": {
+     "R": null,
+     "P": null
+    },
+    "life_saving": {
+     "R": null,
+     "P": null
+    },
+    "buoy": {
+     "R": null,
+     "P": null
+    }
+   }
+  },
+  "0.4": {
+   "mean_P": 0.917,
+   "mean_R": 0.852,
+   "mean_F1": 0.883,
+   "per_class": {
+    "person": {
+     "R": null,
+     "P": null
+    },
+    "car": {
+     "R": 0.838,
+     "P": 0.936
+    },
+    "truck": {
+     "R": 1.0,
+     "P": 1.0
+    },
+    "bus": {
+     "R": 0.905,
+     "P": 0.826
+    },
+    "two_wheeler": {
+     "R": 0.659,
+     "P": 0.874
+    },
+    "other_vehicle": {
+     "R": 0.857,
+     "P": 0.947
+    },
+    "boat": {
+     "R": null,
+     "P": null
+    },
+    "jetski": {
+     "R": null,
+     "P": null
+    },
+    "life_saving": {
+     "R": null,
+     "P": null
+    },
+    "buoy": {
+     "R": null,
+     "P": null
+    }
+   }
+  },
+  "0.45": {
+   "mean_P": 0.921,
+   "mean_R": 0.847,
+   "mean_F1": 0.882,
+   "per_class": {
+    "person": {
+     "R": null,
+     "P": null
+    },
+    "car": {
+     "R": 0.838,
+     "P": 0.943
+    },
+    "truck": {
+     "R": 1.0,
+     "P": 1.0
+    },
+    "bus": {
+     "R": 0.905,
+     "P": 0.844
+    },
+    "two_wheeler": {
+     "R": 0.635,
+     "P": 0.87
+    },
+    "other_vehicle": {
+     "R": 0.857,
+     "P": 0.947
+    },
+    "boat": {
+     "R": null,
+     "P": null
+    },
+    "jetski": {
+     "R": null,
+     "P": null
+    },
+    "life_saving": {
+     "R": null,
+     "P": null
+    },
+    "buoy": {
+     "R": null,
+     "P": null
+    }
+   }
+  },
+  "0.5": {
+   "mean_P": 0.936,
+   "mean_R": 0.832,
+   "mean_F1": 0.881,
+   "per_class": {
+    "person": {
+     "R": null,
+     "P": null
+    },
+    "car": {
+     "R": 0.829,
+     "P": 0.967
+    },
+    "truck": {
+     "R": 1.0,
+     "P": 1.0
+    },
+    "bus": {
+     "R": 0.905,
+     "P": 0.864
+    },
+    "two_wheeler": {
+     "R": 0.571,
+     "P": 0.9
+    },
+    "other_vehicle": {
+     "R": 0.857,
+     "P": 0.947
+    },
+    "boat": {
+     "R": null,
+     "P": null
+    },
+    "jetski": {
+     "R": null,
+     "P": null
+    },
+    "life_saving": {
+     "R": null,
+     "P": null
+    },
+    "buoy": {
+     "R": null,
+     "P": null
+    }
+   }
+  }
+ },
+ "best_F1_threshold": 0.3
+}

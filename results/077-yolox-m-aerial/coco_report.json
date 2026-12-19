@@ -1,0 +1,33 @@
+{
+ "names": [
+  "person",
+  "car",
+  "truck",
+  "bus",
+  "two_wheeler",
+  "other_vehicle",
+  "boat",
+  "jetski",
+  "life_saving",
+  "buoy"
+ ],
+ "train": {
+  "images": 10313,
+  "boxes": 97826,
+  "most_boxes_on_one_image": 100
+ },
+ "val": {
+  "images": 1765,
+  "boxes": 15853,
+  "most_boxes_on_one_image": 99
+ },
+ "test": {
+  "images": 16,
+  "boxes": 512,
+  "most_boxes_on_one_image": 85
+ },
+ "calibration": {
+  "seadronessee": 100,
+  "uavobb": 100
+ }
+}
