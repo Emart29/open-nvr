@@ -1,0 +1,44 @@
+/dev/sda1        19G   14G  5.3G  72% /
+== SeaDronesSee
+20958 files, 20958 to fetch
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  1000/20958
+  2000/20958
+  3000/20958
+Traceback (most recent call last):
+  File "<stdin>", line 37, in <module>
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<stdin>", line 26, in one
+  File "/home/ubuntu/opennvr-work/venv/lib/python3.11/site-packages/PIL/Image.py", line 3730, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file '/home/ubuntu/opennvr-work/data/tmpb1ij3tyg/data/images/train/shard_000/metadata.jsonl'
+find: ‘sds/labels/train’: No such file or directory
+sds train images: 3016  labels: 0
+find: ‘sds/images/val’: No such file or directory
+find: ‘sds/labels/val’: No such file or directory
+sds val images: 0  labels: 0
+586M	sds
+== UAV-OBB: waiting for uavobb.zip (copy it in with scp)
+uavobb.zip arrived: 601733549 bytes
+588M	uavobb
+== merge (as job 021)
+same counts as the YOLO26n run (021): False
+  train/seadronessee now {'(images)': 3016} then {'person': 37096, 'boat': 13022, '(images)': 8930, 'buoy': 4389, 'jetski': 2330, 'life_saving': 923}
+  val/seadronessee now None then {'person': 6206, 'boat': 2214, '(images)': 1547, 'jetski': 320, 'life_saving': 330, 'buoy': 560}
+== removing the Ultralytics environment
+41M	/home/ubuntu/opennvr-work/bin
+1.2G	/home/ubuntu/opennvr-work/data
+/dev/sda1        19G  9.4G  9.0G  52% /
