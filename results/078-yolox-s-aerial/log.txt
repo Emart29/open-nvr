@@ -1196,4 +1196,26 @@ per class AR:
 | class   | AR     | class       | AR     | class         | AR     |
 |:--------|:-------|:------------|:-------|:--------------|:-------|
 | person  | 43.555 | car         | 70.868 | truck         | 77.800 |
-| bus     | 70.000 | two_wheeler | 46.446 | o
+| bus     | 70.000 | two_wheeler | 46.446 | other_vehicle | 65.655 |
+| boat    | 67.977 | jetski      | 57.938 | life_saving   | 32.879 |
+| buoy    | 55.054 |             |        |               |        |
+
+2026-12-19 18:29:48 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/aerial_yolox_s_1280
+2026-12-19 18:29:49 | INFO     | yolox.core.trainer:218 - ---> start train epoch41
+2026-12-19 18:30:18 | INFO     | yolox.core.trainer:270 - epoch: 41/60, iter: 100/645, gpu mem: 19866Mb, mem: 31.5Gb, iter_time: 0.332s, data_time: 0.001s, total_loss: 3.4, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 3.631e-04, size: 1376, ETA: 1:04:17
+2026-12-19 18:30:48 | INFO     | yolox.core.trainer:270 - epoch: 41/60, iter: 200/645, gpu mem: 19866Mb, mem: 31.6Gb, iter_time: 0.319s, data_time: 0.001s, total_loss: 3.2, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 3.559e-04, size: 1312, ETA: 1:03:47
+2026-12-19 18:31:18 | INFO     | yolox.core.trainer:270 - epoch: 41/60, iter: 300/645, gpu mem: 19866Mb, mem: 31.6Gb, iter_time: 0.335s, data_time: 0.001s, total_loss: 3.0, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 3.488e-04, size: 1376, ETA: 1:03:16
+2026-12-19 18:31:49 | INFO     | yolox.core.trainer:270 - epoch: 41/60, iter: 400/645, gpu mem: 19866Mb, mem: 31.7Gb, iter_time: 0.332s, data_time: 0.001s, total_loss: 3.2, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 3.418e-04, size: 1376, ETA: 1:02:47
+2026-12-19 18:32:19 | INFO     | yolox.core.trainer:270 - epoch: 41/60, iter: 500/645, gpu mem: 19866Mb, mem: 31.9Gb, iter_time: 0.312s, data_time: 0.001s, total_loss: 3.4, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 3.349e-04, size: 1344, ETA: 1:02:17
+2026-12-19 18:32:50 | INFO     | yolox.core.trainer:270 - epoch: 41/60, iter: 600/645, gpu mem: 19866Mb, mem: 32.4Gb, iter_time: 0.321s, data_time: 0.002s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 3.282e-04, size: 1312, ETA: 1:01:47
+2026-12-19 18:33:04 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/aerial_yolox_s_1280
+2026-12-19 18:33:04 | INFO     | yolox.core.trainer:218 - ---> start train epoch42
+2026-12-19 18:33:33 | INFO     | yolox.core.trainer:270 - epoch: 42/60, iter: 100/645, gpu mem: 19866Mb, mem: 31.7Gb, iter_time: 0.292s, data_time: 0.001s, total_loss: 2.9, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.6, cls_loss: 0.5, lr: 3.185e-04, size: 1216, ETA: 1:01:03
+2026-12-19 18:34:05 | INFO     | yolox.core.trainer:270 - epoch: 42/60, iter: 200/645, gpu mem: 19866Mb, mem: 31.5Gb, iter_time: 0.313s, data_time: 0.001s, total_loss: 3.3, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 3.119e-04, size: 1248, ETA: 1:00:33
+2026-12-19 18:34:36 | INFO     | yolox.core.trainer:270 - epoch: 42/60, iter: 300/645, gpu mem: 19866Mb, mem: 31.6Gb, iter_time: 0.312s, data_time: 0.001s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 3.055e-04, size: 1248, ETA: 1:00:03
+2026-12-19 18:35:07 | INFO     | yolox.core.trainer:270 - epoch: 42/60, iter: 400/645, gpu mem: 19866Mb, mem: 31.6Gb, iter_time: 0.331s, data_time: 0.001s, total_loss: 3.0, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.4, lr: 2.992e-04, size: 1376, ETA: 0:59:34
+2026-12-19 18:35:38 | INFO     | yolox.core.trainer:270 - epoch: 42/60, iter: 500/645, gpu mem: 19866Mb, mem: 30.8Gb, iter_time: 0.303s, data_time: 0.002s, total_loss: 3.6, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 2.929e-04, size: 1184, ETA: 0:59:04
+2026-12-19 18:36:09 | INFO     | yolox.core.trainer:270 - epoch: 42/60, iter: 600/645, gpu mem: 19866Mb, mem: 31.4Gb, iter_time: 0.285s, data_time: 0.001s, total_loss: 3.2, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 2.868e-04, size: 1280, ETA: 0:58:34
+2026-12-19 18:36:23 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/aerial_yolox_s_1280
+2026-12-19 18:36:23 | INFO     | yolox.core.trainer:218 - ---> start train epoch43
+2026-12-19 18:3
