@@ -25,7 +25,7 @@ if [ ! -f "$YV/.ok" ]; then
   uv venv -q --python 3.11 "$YV"
   VIRTUAL_ENV="$YV" uv pip install -q --index-url https://download.pytorch.org/whl/cu124 torch==2.5.1 torchvision==0.20.1
   VIRTUAL_ENV="$YV" uv pip install -q "numpy<2" opencv-python-headless==4.10.0.84 loguru tqdm thop ninja tabulate \
-    psutil tensorboard pycocotools==2.0.8 "onnx==1.17.0" "onnxruntime-gpu==1.20.1" pillow
+    psutil tensorboard pycocotools==2.0.8 "onnx==1.17.0" "onnxruntime-gpu==1.20.0" pillow
   VIRTUAL_ENV="$YV" uv pip install -q --no-deps --no-build-isolation -e "$YX"
   touch "$YV/.ok"
 fi
