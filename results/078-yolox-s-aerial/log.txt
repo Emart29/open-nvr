@@ -1006,4 +1006,45 @@ per class AR:
 2026-12-19 17:56:46 | INFO     | pycocotools.coco:366 - index created!
 Running per image evaluation...
 Evaluate annotation type *bbox*
-COCOeval_opt.evaluate() fi
+COCOeval_opt.evaluate() finished in 0.67 seconds.
+Accumulating evaluation results...
+COCOeval_opt.accumulate() finished in 0.09 seconds.
+2026-12-19 17:56:47 | INFO     | yolox.core.trainer:381 - 
+Average forward time: 5.99 ms, Average NMS time: 0.69 ms, Average inference time: 6.68 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.501
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.834
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.539
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.348
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.578
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.659
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.297
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.534
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.581
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.448
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.670
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.716
+per class AP:
+| class   | AP     | class       | AP     | class         | AP     |
+|:--------|:-------|:------------|:-------|:--------------|:-------|
+| person  | 32.959 | car         | 62.972 | truck         | 71.986 |
+| bus     | 63.442 | two_wheeler | 29.370 | other_vehicle | 55.909 |
+| boat    | 61.964 | jetski      | 50.359 | life_saving   | 25.416 |
+| buoy    | 46.903 |             |        |               |        |
+per class AR:
+| class   | AR     | class       | AR     | class         | AR     |
+|:--------|:-------|:------------|:-------|:--------------|:-------|
+| person  | 43.141 | car         | 70.617 | truck         | 77.600 |
+| bus     | 69.667 | two_wheeler | 45.629 | other_vehicle | 65.591 |
+| boat    | 67.620 | jetski      | 57.688 | life_saving   | 30.091 |
+| buoy    | 53.321 |             |        |               |        |
+
+2026-12-19 17:56:47 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/aerial_yolox_s_1280
+2026-12-19 17:56:47 | INFO     | yolox.core.trainer:218 - ---> start train epoch31
+2026-12-19 17:57:18 | INFO     | yolox.core.trainer:270 - epoch: 31/60, iter: 100/645, gpu mem: 19866Mb, mem: 31.1Gb, iter_time: 0.331s, data_time: 0.001s, total_loss: 2.8, iou_loss: 1.7, l1_loss: 0.0, conf_loss: 0.6, cls_loss: 0.4, lr: 9.935e-04, size: 1376, ETA: 1:36:52
+2026-12-19 17:57:48 | INFO     | yolox.core.trainer:270 - epoch: 31/60, iter: 200/645, gpu mem: 19866Mb, mem: 31.0Gb, iter_time: 0.333s, data_time: 0.001s, total_loss: 3.4, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 9.819e-04, size: 1376, ETA: 1:36:22
+2026-12-19 17:58:18 | INFO     | yolox.core.trainer:270 - epoch: 31/60, iter: 300/645, gpu mem: 19866Mb, mem: 31.3Gb, iter_time: 0.292s, data_time: 0.001s, total_loss: 3.1, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 9.704e-04, size: 1248, ETA: 1:35:52
+2026-12-19 17:58:46 | INFO     | yolox.core.trainer:270 - epoch: 31/60, iter: 400/645, gpu mem: 19866Mb, mem: 31.0Gb, iter_time: 0.268s, data_time: 0.001s, total_loss: 3.2, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 9.589e-04, size: 1184, ETA: 1:35:19
+2026-12-19 17:59:17 | INFO     | yolox.core.trainer:270 - epoch: 31/60, iter: 500/645, gpu mem: 19866Mb, mem: 31.1Gb, iter_time: 0.328s, data_time: 0.001s, total_loss: 3.1, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 9.474e-04, size: 1312, ETA: 1:34:50
+2026-12-19 17:59:48 | INFO     | yolox.core.trainer:270 - epoch: 31/60, iter: 600/645, gpu mem: 19866Mb, mem: 31.4Gb, iter_time: 0.335s, data_time: 0.001s, total_loss: 3.2, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 9.359e-04, size: 1376, ETA: 1:34:21
+2026-12-19 18:00:01 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/aerial_yolox_s_1280
+2026-12-19 18:00:02 | INFO     | yol
