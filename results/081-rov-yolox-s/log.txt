@@ -1,0 +1,55 @@
+/dev/sda1        19G   16G  3.1G  84% /
+torch 2.5.1+cu124 cuda True yolox 0.3.0
+YOLOX at 6ddff4824372906469a7fae2dc3206c7aa4bbaee 2025-06-08
+train {'images': 6892, 'boxes': 25431, 'most_boxes_on_one_image': 74}
+val {'images': 862, 'boxes': 2980, 'most_boxes_on_one_image': 14}
+test {'images': 856, 'boxes': 2974, 'most_boxes_on_one_image': 49}
+calibration: {'images': 200}
+60076992b32da82951c90cfa7bd6ab70eba9eda243e08b940a396f60ac2d19b6  /home/ubuntu/opennvr-work/yolox-weights/yolox_m.pth
+f55ded7181e1b0c13285c56e7790b8f0e8f8db590fe4edb37f0b7f345c913a30  /home/ubuntu/opennvr-work/yolox-weights/yolox_s.pth
+-rw------- 1 ubuntu ubuntu 42444800 Dec 20 06:07 /home/ubuntu/opennvr-gpu/results/081-rov-yolox-s/calibration-200.tar
+[1;31m2026-12-20 06:07:12.802619843 [E:onnxruntime:Default, provider_bridge_ort.cc:1862 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1539 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[m
+[0;93m2026-12-20 06:07:12.802646592 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:993 CreateExecutionProviderInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+rov-seaclear-26n-1280.onnx on val (862 images): AP50 0.471 AP50-95 0.323, 83.9 ms/image, best F1 at 0.25
+  class           boxes   AP50  AP50-95  R/P at 0.25
+  can_metal         209  0.781    0.502  0.713/0.828
+  tarp_plastic        6  0.000    0.000  0.0/None
+  container_plastic     10  0.000    0.000  0.0/None
+  bottle_plastic     97  0.598    0.469  0.588/0.613
+  tube_cement       122  0.810    0.651  0.77/0.825
+  plant              14  0.000    0.000  0.0/None
+  container_middle_size_metal      1  0.000    0.000  0.0/None
+  animal_etc        263  0.768    0.518  0.711/0.745
+  animal_sponge     235  0.740    0.503  0.672/0.749
+  bottle_glass       81  0.459    0.248  0.37/0.714
+  wreckage_metal      2  0.000    0.000  0.0/None
+  unknown_instance     49  0.316    0.103  0.388/0.576
+  pipe_plastic        4  0.000    0.000  0.0/0.0
+  net_plastic        60  0.008    0.003  0.0/0.0
+  animal_shells       2  0.000    0.000  0.0/0.0
+  rope_fiber        302  0.621    0.361  0.556/0.675
+  animal_urchin     864  0.889    0.477  0.853/0.842
+  cup_plastic        69  0.417    0.267  0.348/1.0
+  brick_clay         33  0.563    0.487  0.515/0.607
+  bag_plastic       212  0.137    0.114  0.118/0.833
+  sanitaries_plastic      0 -1.000   -1.000  None/None
+  clothing_fiber     57  0.566    0.482  0.509/0.806
+  cup_ceramic        33  0.938    0.616  0.818/0.964
+  boot_rubber        29  0.641    0.509  0.586/0.68
+  tire_rubber         1  0.091    0.073  0.0/None
+  jar_glass           5  0.402    0.179  0.0/None
+  rov_cable         114  0.611    0.409  0.456/0.839
+  rov_tortuga        10  0.991    0.607  1.0/0.833
+  branch_wood        17  0.128    0.115  0.118/0.4
+  furniture_wood      0 -1.000   -1.000  None/None
+  snack_wrapper_plastic     13  0.762    0.735  0.769/1.0
+  lid_plastic         0 -1.000   -1.000  None/None
+  cardboard_paper      0 -1.000   -1.000  None/None
+  rope_plastic        0 -1.000   -1.000  None/None
+  cable_metal         0 -1.000   -1.000  None/0.0
+  animal_fish         0 -1.000   -1.000  None/0.0
+  snack_wrapper_paper      0 -1.000   -1.000  None/None
+  rov_vehicle_leg     45  0.998    0.953  0.933/1.0
+  rov_bluerov        18  0.835    0.544  0.778/0.933
+  animal_starfish      3  1.000    0.422  1.0/1.0
