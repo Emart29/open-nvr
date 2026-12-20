@@ -2029,4 +2029,62 @@ per class AR:
 | snack_wrapper_paper         | nan    | rov_vehicle_leg | 97.333 | rov_bluerov        | 42.778 |
 | animal_starfish             | 76.667 |                 |        |                    |        |
 
-2026-12-20 08:15:11 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs
+2026-12-20 08:15:11 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/rov_yolox_s_1280
+2026-12-20 08:15:12 | INFO     | yolox.core.trainer:218 - ---> start train epoch58
+2026-12-20 08:15:41 | INFO     | yolox.core.trainer:270 - epoch: 58/60, iter: 100/431, gpu mem: 19865Mb, mem: 30.5Gb, iter_time: 0.297s, data_time: 0.001s, total_loss: 2.2, iou_loss: 1.0, l1_loss: 0.4, conf_loss: 0.5, cls_loss: 0.4, lr: 1.250e-04, size: 1312, ETA: 0:05:50
+2026-12-20 08:16:09 | INFO     | yolox.core.trainer:270 - epoch: 58/60, iter: 200/431, gpu mem: 19865Mb, mem: 30.3Gb, iter_time: 0.310s, data_time: 0.001s, total_loss: 2.6, iou_loss: 1.2, l1_loss: 0.4, conf_loss: 0.6, cls_loss: 0.4, lr: 1.250e-04, size: 1376, ETA: 0:05:21
+2026-12-20 08:16:38 | INFO     | yolox.core.trainer:270 - epoch: 58/60, iter: 300/431, gpu mem: 19865Mb, mem: 30.0Gb, iter_time: 0.294s, data_time: 0.001s, total_loss: 2.6, iou_loss: 1.3, l1_loss: 0.4, conf_loss: 0.5, cls_loss: 0.4, lr: 1.250e-04, size: 1280, ETA: 0:04:51
+2026-12-20 08:17:06 | INFO     | yolox.core.trainer:270 - epoch: 58/60, iter: 400/431, gpu mem: 19865Mb, mem: 30.6Gb, iter_time: 0.266s, data_time: 0.002s, total_loss: 2.6, iou_loss: 1.2, l1_loss: 0.4, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 1216, ETA: 0:04:22
+2026-12-20 08:17:16 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/rov_yolox_s_1280
+  0%|          | 0/54 [00:00<?, ?it/s]  2%|1         | 1/54 [00:02<02:03,  2.33s/it]  4%|3         | 2/54 [00:02<00:54,  1.05s/it]  6%|5         | 3/54 [00:02<00:32,  1.57it/s]  7%|7         | 4/54 [00:02<00:22,  2.26it/s]  9%|9         | 5/54 [00:02<00:16,  2.99it/s] 11%|#1        | 6/54 [00:03<00:12,  3.74it/s] 13%|#2        | 7/54 [00:03<00:10,  4.42it/s] 15%|#4        | 8/54 [00:03<00:09,  4.98it/s] 17%|#6        | 9/54 [00:03<00:08,  5.44it/s] 19%|#8        | 10/54 [00:03<00:07,  5.72it/s] 20%|##        | 11/54 [00:03<00:07,  6.02it/s] 22%|##2       | 12/54 [00:03<00:06,  6.20it/s] 24%|##4       | 13/54 [00:04<00:06,  6.32it/s] 26%|##5       | 14/54 [00:04<00:06,  6.49it/s] 28%|##7       | 15/54 [00:04<00:05,  6.62it/s] 30%|##9       | 16/54 [00:04<00:05,  6.64it/s] 31%|###1      | 17/54 [00:04<00:05,  6.68it/s] 33%|###3      | 18/54 [00:04<00:05,  6.61it/s] 35%|###5      | 19/54 [00:04<00:05,  6.49it/s] 37%|###7      | 20/54 [00:05<00:05,  6.56it/s] 39%|###8      | 21/54 [00:05<00:05,  6.59it/s] 41%|####      | 22/54 [00:05<00:04,  6.67it/s] 43%|####2     | 23/54 [00:05<00:04,  6.52it/s] 44%|####4     | 24/54 [00:05<00:04,  6.73it/s] 46%|####6     | 25/54 [00:05<00:04,  6.76it/s] 48%|####8     | 26/54 [00:06<00:04,  6.81it/s] 50%|#####     | 27/54 [00:06<00:03,  6.89it/s] 52%|#####1    | 28/54 [00:06<00:03,  6.90it/s] 54%|#####3    | 29/54 [00:06<00:03,  6.97it/s] 56%|#####5    | 30/54 [00:06<00:03,  7.05it/s] 57%|#####7    | 31/54 [00:06<00:03,  7.08it/s] 59%|#####9    | 32/54 [00:06<00:03,  7.20it/s] 61%|######1   | 33/54 [00:06<00:02,  7.26it/s] 63%|######2   | 34/54 [00:07<00:02,  7.32it/s] 65%|######4   | 35/54 [00:07<00:02,  7.38it/s] 67%|######6   | 36/54 [00:07<00:02,  7.41it/s] 69%|######8   | 37/54 [00:07<00:02,  7.48it/s] 70%|#######   | 38/54 [00:07<00:02,  7.51it/s] 72%|#######2  | 39/54 [00:07<00:01,  7.53it/s] 74%|#######4  | 40/54 [00:07<00:01,  7.55it/s] 76%|#######5  | 41/54 [00:08<00:01,  7.58it/s] 78%|#######7  | 42/54 [00:08<00:01,  7.71it/s] 80%|#######9  | 43/54 [00:08<00:01,  7.73it/s] 81%|########1 | 44/54 [00:08<00:01,  7.75it/s] 83%|########3 | 45/54 [00:08<00:01,  7.77it/s] 85%|########5 | 46/54 [00:08<00:01,  7.79it/s] 87%|########7 | 47/54 [00:08<00:00,  7.80it/s] 89%|########8 | 48/54 [00:08<00:00,  7.79it/s] 91%|######### | 49/54 [00:09<00:00,  7.83it/s] 93%|#########2| 50/54 [00:09<00:00,  7.92it/s] 94%|#########4| 51/54 [00:09<00:00,  8.00it/s] 96%|#########6| 52/54 [00:09<00:00,  7.95it/s] 98%|#########8| 53/54 [00:09<00:00,  7.74it/s]100%|##########| 54/54 [00:09<00:00,  7.91it/s]100%|##########| 54/54 [00:09<00:00,  5.48it/s]
+2026-12-20 08:17:26 | INFO     | yolox.evaluators.coco_evaluator:259 - Evaluate in main process...
+2026-12-20 08:17:26 | INFO     | yolox.evaluators.coco_evaluator:292 - Loading and preparing results...
+2026-12-20 08:17:26 | INFO     | yolox.evaluators.coco_evaluator:292 - DONE (t=0.19s)
+2026-12-20 08:17:26 | INFO     | pycocotools.coco:366 - creating index...
+2026-12-20 08:17:26 | INFO     | pycocotools.coco:366 - index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+COCOeval_opt.evaluate() finished in 0.43 seconds.
+Accumulating evaluation results...
+COCOeval_opt.accumulate() finished in 0.10 seconds.
+2026-12-20 08:17:27 | INFO     | yolox.core.trainer:381 - 
+Average forward time: 6.03 ms, Average NMS time: 0.72 ms, Average inference time: 6.75 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.326
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.489
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.365
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.352
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.306
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.322
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.349
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.404
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.406
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.405
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.375
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.412
+per class AP:
+| class                       | AP     | class           | AP     | class              | AP     |
+|:----------------------------|:-------|:----------------|:-------|:-------------------|:-------|
+| can_metal                   | 51.593 | tarp_plastic    | 0.000  | container_plastic  | 0.000  |
+| bottle_plastic              | 39.056 | tube_cement     | 53.582 | plant              | 25.350 |
+| container_middle_size_metal | 0.000  | animal_etc      | 54.317 | animal_sponge      | 47.483 |
+| bottle_glass                | 43.934 | wreckage_metal  | 0.000  | unknown_instance   | 11.759 |
+| pipe_plastic                | 0.000  | net_plastic     | 2.735  | animal_shells      | 0.000  |
+| rope_fiber                  | 24.649 | animal_urchin   | 44.957 | cup_plastic        | 53.266 |
+| brick_clay                  | 0.277  | bag_plastic     | 10.969 | sanitaries_plastic | nan    |
+| clothing_fiber              | 43.230 | cup_ceramic     | 56.686 | boot_rubber        | 33.564 |
+| tire_rubber                 | 0.000  | jar_glass       | 42.114 | rov_cable          | 53.146 |
+| rov_tortuga                 | 55.814 | branch_wood     | 8.848  | furniture_wood     | nan    |
+| snack_wrapper_plastic       | 73.003 | lid_plastic     | nan    | cardboard_paper    | nan    |
+| rope_plastic                | nan    | cable_metal     | nan    | animal_fish        | nan    |
+| snack_wrapper_paper         | nan    | rov_vehicle_leg | 96.007 | rov_bluerov        | 40.320 |
+| animal_starfish             | 75.545 |                 |        |                    |        |
+per class AR:
+| class                       | AR     | class           | AR     | class              | AR     |
+|:----------------------------|:-------|:----------------|:-------|:-------------------|:-------|
+| can_metal                   | 62.010 | tarp_plastic    | 0.000  | container_plastic  | 0.000  |
+| bottle_plastic              | 53.711 | tube_cement     | 61.639 | plant              | 35.000 |
+| container_middle_size_metal | 0.000  | animal_etc      | 66.806 | animal_sponge      | 67.617 |
+| bottle_glass                | 52.469 | wreckage_metal  | 0.000  | unknown_instance   | 31.020 |
+| pipe_plastic                | 0.000  | net_plastic     | 22.667 | animal_shells      | 0.000  |
+| rope_fiber                  | 41.225 | animal_urchin   | 53.565 | cup_plastic        | 64.928 |
+| brick_clay                  | 9.091  | bag_plastic     | 11.415 | sanitari
