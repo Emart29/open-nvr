@@ -1,0 +1,2 @@
+60076992b32da82951c90cfa7bd6ab70eba9eda243e08b940a396f60ac2d19b6  /home/ubuntu/opennvr-work/yolox-weights/yolox_m.pth
+f55ded7181e1b0c13285c56e7790b8f0e8f8db590fe4edb37f0b7f345c913a30  /home/ubuntu/opennvr-work/yolox-weights/yolox_s.pth

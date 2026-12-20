@@ -1,0 +1,12 @@
+{
+ "job": "082-rov-yolox-m.sh",
+ "started": "2026-12-20T08:28:02+00:00",
+ "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
+ "state": "done",
+ "exit_code": 0,
+ "finished": "2026-12-20T12:15:24+00:00",
+ "seconds": 13641.9,
+ "not_pushed": [
+  "rov-yolox-m-1280.onnx (96 MB) kept on the box in /home/ubuntu/opennvr-work/big-results/082-rov-yolox-m"
+ ]
+}
