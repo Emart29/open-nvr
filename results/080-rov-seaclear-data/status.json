@@ -2,5 +2,9 @@
  "job": "080-rov-seaclear-data.sh",
  "started": "2026-12-20T06:04:20+00:00",
  "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
- "state": "running"
+ "state": "done",
+ "exit_code": 0,
+ "finished": "2026-12-20T06:07:04+00:00",
+ "seconds": 164.4,
+ "not_pushed": []
 }

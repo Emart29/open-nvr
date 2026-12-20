@@ -1,3 +1,131 @@
 /dev/sda1        19G   18G  957M  95% /
 /dev/sda1        19G   14G  5.0G  73% /
 06:04 download try 1, have 0 bytes
+-rw------- 1 ubuntu ubuntu 1711829309 Dec 20 06:06 /home/ubuntu/opennvr-work/data/seaclear/seaclear.rar
+MD5 OK
+
+7-Zip (z) 24.09 (x64) : Copyright (c) 1999-2024 Igor Pavlov : 2024-11-28
+ 64-bit locale=C.UTF-8 Threads:16 OPEN_MAX:1024, ASM
+
+Scanning the drive for archives:
+1 file, 1711829309 bytes (1633 MiB)
+
+Extracting archive: /home/ubuntu/opennvr-work/data/seaclear/seaclear.rar
+--
+Path = /home/ubuntu/opennvr-work/data/seaclear/seaclear.rar
+Type = Rar5
+Physical Size = 1711829309
+Characteristics = Locator QuickOpen:1711024587
+Encrypted = -
+Solid = -
+Blocks = 8628
+Method = v6:32M:m0:m3
+Multivolume = -
+Volumes = 1
+
+Everything is Ok
+
+Folders: 16
+Files: 8612
+Size:       1918121018
+Compressed: 1711829309
+/dev/sda1        19G   16G  3.2G  83% /
+annotations from dataset.json
+8610 COCO image entries -> 8610 image files; {'entries placed': 8610, 'boxes too small after clipping': 164}
+{
+ "entries": 8610,
+ "files": 8610,
+ "stats": {
+  "entries placed": 8610,
+  "boxes too small after clipping": 164
+ },
+ "split": {
+  "train": 6892,
+  "val": 862,
+  "test": 856
+ },
+ "train_boxes": {
+  "animal_urchin": 4737,
+  "animal_etc": 3178,
+  "tire_rubber": 2144,
+  "bottle_glass": 2083,
+  "rope_fiber": 1565,
+  "tube_cement": 1127,
+  "unknown_instance": 1101,
+  "bottle_plastic": 1027,
+  "animal_shells": 935,
+  "animal_fish": 900,
+  "can_metal": 865,
+  "net_plastic": 850,
+  "animal_sponge": 798,
+  "brick_clay": 516,
+  "bag_plastic": 487,
+  "plant": 452,
+  "branch_wood": 399,
+  "rov_vehicle_leg": 384,
+  "wreckage_metal": 259,
+  "rov_cable": 230,
+  "cup_plastic": 222,
+  "clothing_fiber": 218,
+  "cable_metal": 149,
+  "snack_wrapper_plastic": 131,
+  "pipe_plastic": 103,
+  "boot_rubber": 98,
+  "cup_ceramic": 86,
+  "container_plastic": 70,
+  "jar_glass": 55,
+  "container_middle_size_metal": 53,
+  "sanitaries_plastic": 51,
+  "rov_tortuga": 41,
+  "rov_bluerov": 34,
+  "tarp_plastic": 25,
+  "furniture_wood": 15,
+  "animal_starfish": 14,
+  "cardboard_paper": 13,
+  "rope_plastic": 8,
+  "lid_plastic": 4,
+  "snack_wrapper_paper": 4
+ },
+ "names": [
+  "can_metal",
+  "tarp_plastic",
+  "container_plastic",
+  "bottle_plastic",
+  "tube_cement",
+  "plant",
+  "container_middle_size_metal",
+  "animal_etc",
+  "animal_sponge",
+  "bottle_glass",
+  "wreckage_metal",
+  "unknown_instance",
+  "pipe_plastic",
+  "net_plastic",
+  "animal_shells",
+  "rope_fiber",
+  "animal_urchin",
+  "cup_plastic",
+  "brick_clay",
+  "bag_plastic",
+  "sanitaries_plastic",
+  "clothing_fiber",
+  "cup_ceramic",
+  "boot_rubber",
+  "tire_rubber",
+  "jar_glass",
+  "rov_cable",
+  "rov_tortuga",
+  "branch_wood",
+  "furniture_wood",
+  "snack_wrapper_plastic",
+  "lid_plastic",
+  "cardboard_paper",
+  "rope_plastic",
+  "cable_metal",
+  "animal_fish",
+  "snack_wrapper_paper",
+  "rov_vehicle_leg",
+  "rov_bluerov",
+  "animal_starfish"
+ ]
+}
