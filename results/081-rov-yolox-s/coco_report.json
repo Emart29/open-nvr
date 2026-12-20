@@ -1,0 +1,62 @@
+{
+ "names": [
+  "can_metal",
+  "tarp_plastic",
+  "container_plastic",
+  "bottle_plastic",
+  "tube_cement",
+  "plant",
+  "container_middle_size_metal",
+  "animal_etc",
+  "animal_sponge",
+  "bottle_glass",
+  "wreckage_metal",
+  "unknown_instance",
+  "pipe_plastic",
+  "net_plastic",
+  "animal_shells",
+  "rope_fiber",
+  "animal_urchin",
+  "cup_plastic",
+  "brick_clay",
+  "bag_plastic",
+  "sanitaries_plastic",
+  "clothing_fiber",
+  "cup_ceramic",
+  "boot_rubber",
+  "tire_rubber",
+  "jar_glass",
+  "rov_cable",
+  "rov_tortuga",
+  "branch_wood",
+  "furniture_wood",
+  "snack_wrapper_plastic",
+  "lid_plastic",
+  "cardboard_paper",
+  "rope_plastic",
+  "cable_metal",
+  "animal_fish",
+  "snack_wrapper_paper",
+  "rov_vehicle_leg",
+  "rov_bluerov",
+  "animal_starfish"
+ ],
+ "train": {
+  "images": 6892,
+  "boxes": 25431,
+  "most_boxes_on_one_image": 74
+ },
+ "val": {
+  "images": 862,
+  "boxes": 2980,
+  "most_boxes_on_one_image": 14
+ },
+ "test": {
+  "images": 856,
+  "boxes": 2974,
+  "most_boxes_on_one_image": 49
+ },
+ "calibration": {
+  "images": 200
+ }
+}
