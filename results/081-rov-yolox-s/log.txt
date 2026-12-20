@@ -2087,4 +2087,63 @@ per class AR:
 | bottle_glass                | 52.469 | wreckage_metal  | 0.000  | unknown_instance   | 31.020 |
 | pipe_plastic                | 0.000  | net_plastic     | 22.667 | animal_shells      | 0.000  |
 | rope_fiber                  | 41.225 | animal_urchin   | 53.565 | cup_plastic        | 64.928 |
-| brick_clay                  | 9.091  | bag_plastic     | 11.415 | sanitari
+| brick_clay                  | 9.091  | bag_plastic     | 11.415 | sanitaries_plastic | nan    |
+| clothing_fiber              | 50.702 | cup_ceramic     | 63.333 | boot_rubber        | 39.310 |
+| tire_rubber                 | 0.000  | jar_glass       | 68.000 | rov_cable          | 63.158 |
+| rov_tortuga                 | 62.000 | branch_wood     | 26.471 | furniture_wood     | nan    |
+| snack_wrapper_plastic       | 73.846 | lid_plastic     | nan    | cardboard_paper    | nan    |
+| rope_plastic                | nan    | cable_metal     | nan    | animal_fish        | nan    |
+| snack_wrapper_paper         | nan    | rov_vehicle_leg | 97.778 | rov_bluerov        | 43.333 |
+| animal_starfish             | 76.667 |                 |        |                    |        |
+
+2026-12-20 08:17:27 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/rov_yolox_s_1280
+2026-12-20 08:17:28 | INFO     | yolox.core.trainer:218 - ---> start train epoch59
+2026-12-20 08:17:56 | INFO     | yolox.core.trainer:270 - epoch: 59/60, iter: 100/431, gpu mem: 19865Mb, mem: 30.4Gb, iter_time: 0.295s, data_time: 0.001s, total_loss: 2.4, iou_loss: 1.1, l1_loss: 0.4, conf_loss: 0.5, cls_loss: 0.4, lr: 1.250e-04, size: 1344, ETA: 0:03:43
+2026-12-20 08:18:24 | INFO     | yolox.core.trainer:270 - epoch: 59/60, iter: 200/431, gpu mem: 19865Mb, mem: 30.3Gb, iter_time: 0.292s, data_time: 0.001s, total_loss: 2.7, iou_loss: 1.3, l1_loss: 0.4, conf_loss: 0.6, cls_loss: 0.4, lr: 1.250e-04, size: 1312, ETA: 0:03:14
+2026-12-20 08:18:52 | INFO     | yolox.core.trainer:270 - epoch: 59/60, iter: 300/431, gpu mem: 19865Mb, mem: 30.5Gb, iter_time: 0.299s, data_time: 0.001s, total_loss: 2.9, iou_loss: 1.1, l1_loss: 0.5, conf_loss: 0.9, cls_loss: 0.4, lr: 1.250e-04, size: 1344, ETA: 0:02:44
+2026-12-20 08:19:21 | INFO     | yolox.core.trainer:270 - epoch: 59/60, iter: 400/431, gpu mem: 19865Mb, mem: 30.7Gb, iter_time: 0.308s, data_time: 0.002s, total_loss: 3.1, iou_loss: 1.3, l1_loss: 0.5, conf_loss: 0.9, cls_loss: 0.4, lr: 1.250e-04, size: 1376, ETA: 0:02:15
+2026-12-20 08:19:30 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/rov_yolox_s_1280
+  0%|          | 0/54 [00:00<?, ?it/s]  2%|1         | 1/54 [00:02<02:16,  2.58s/it]  4%|3         | 2/54 [00:02<00:59,  1.15s/it]  6%|5         | 3/54 [00:02<00:35,  1.45it/s]  7%|7         | 4/54 [00:03<00:23,  2.11it/s]  9%|9         | 5/54 [00:03<00:17,  2.82it/s] 11%|#1        | 6/54 [00:03<00:13,  3.57it/s] 13%|#2        | 7/54 [00:03<00:10,  4.28it/s] 15%|#4        | 8/54 [00:03<00:09,  4.87it/s] 17%|#6        | 9/54 [00:03<00:08,  5.35it/s] 19%|#8        | 10/54 [00:04<00:10,  4.31it/s] 20%|##        | 11/54 [00:04<00:08,  4.89it/s] 22%|##2       | 12/54 [00:04<00:07,  5.31it/s] 24%|##4       | 13/54 [00:04<00:07,  5.67it/s] 26%|##5       | 14/54 [00:04<00:06,  5.99it/s] 28%|##7       | 15/54 [00:04<00:06,  6.26it/s] 30%|##9       | 16/54 [00:04<00:05,  6.34it/s] 31%|###1      | 17/54 [00:05<00:05,  6.50it/s] 33%|###3      | 18/54 [00:05<00:05,  6.43it/s] 35%|###5      | 19/54 [00:05<00:05,  6.35it/s] 37%|###7      | 20/54 [00:05<00:05,  6.54it/s] 39%|###8      | 21/54 [00:05<00:04,  6.60it/s] 41%|####      | 22/54 [00:05<00:04,  6.69it/s] 43%|####2     | 23/54 [00:05<00:04,  6.65it/s] 44%|####4     | 24/54 [00:06<00:04,  6.81it/s] 46%|####6     | 25/54 [00:06<00:04,  6.88it/s] 48%|####8     | 26/54 [00:06<00:04,  6.92it/s] 50%|#####     | 27/54 [00:06<00:03,  7.02it/s] 52%|#####1    | 28/54 [00:06<00:03,  7.06it/s] 54%|#####3    | 29/54 [00:06<00:03,  7.13it/s] 56%|#####5    | 30/54 [00:06<00:03,  7.19it/s] 57%|#####7    | 31/54 [00:07<00:03,  7.22it/s] 59%|#####9    | 32/54 [00:07<00:03,  7.30it/s] 61%|######1   | 33/54 [00:07<00:02,  7.34it/s] 63%|######2   | 34/54 [00:07<00:02,  7.39it/s] 65%|######4   | 35/54 [00:07<00:02,  7.43it/s] 67%|######6   | 36/54 [00:07<00:02,  7.49it/s] 69%|######8   | 37/54 [00:07<00:02,  7.53it/s] 70%|#######   | 38/54 [00:08<00:02,  7.55it/s] 72%|#######2  | 39/54 [00:08<00:01,  7.55it/s] 74%|#######4  | 40/54 [00:08<00:01,  7.56it/s] 76%|#######5  | 41/54 [00:08<00:01,  7.58it/s] 78%|#######7  | 42/54 [00:08<00:01,  7.70it/s] 80%|#######9  | 43/54 [00:08<00:01,  7.72it/s] 81%|########1 | 44/54 [00:08<00:01,  7.75it/s] 83%|########3 | 45/54 [00:08<00:01,  7.77it/s] 85%|########5 | 46/54 [00:09<00:01,  7.79it/s] 87%|########7 | 47/54 [00:09<00:00,  7.81it/s] 89%|########8 | 48/54 [00:09<00:00,  7.79it/s] 91%|######### | 49/54 [00:09<00:00,  7.85it/s] 93%|#########2| 50/54 [00:09<00:00,  7.93it/s] 94%|#########4| 51/54 [00:09<00:00,  8.00it/s] 96%|#########6| 52/54 [00:09<00:00,  7.97it/s] 98%|#########8| 53/54 [00:09<00:00,  7.75it/s]100%|##########| 54/54 [00:10<00:00,  7.92it/s]100%|##########| 54/54 [00:10<00:00,  5.29it/s]
+2026-12-20 08:19:40 | INFO     | yolox.evaluators.coco_evaluator:259 - Evaluate in main process...
+2026-12-20 08:19:41 | INFO     | yolox.evaluators.coco_evaluator:292 - Loading and preparing results...
+2026-12-20 08:19:41 | INFO     | yolox.evaluators.coco_evaluator:292 - DONE (t=0.04s)
+2026-12-20 08:19:41 | INFO     | pycocotools.coco:366 - creating index...
+2026-12-20 08:19:41 | INFO     | pycocotools.coco:366 - index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+COCOeval_opt.evaluate() finished in 0.45 seconds.
+Accumulating evaluation results...
+COCOeval_opt.accumulate() finished in 0.10 seconds.
+2026-12-20 08:19:41 | INFO     | yolox.core.trainer:381 - 
+Average forward time: 6.01 ms, Average NMS time: 0.70 ms, Average inference time: 6.71 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.327
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.491
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.370
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.355
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.303
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.325
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.350
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.402
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.404
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.406
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.366
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.413
+per class AP:
+| class                       | AP     | class           | AP     | class              | AP     |
+|:----------------------------|:-------|:----------------|:-------|:-------------------|:-------|
+| can_metal                   | 52.524 | tarp_plastic    | 0.000  | container_plastic  | 0.000  |
+| bottle_plastic              | 39.466 | tube_cement     | 53.893 | plant              | 25.127 |
+| container_middle_size_metal | 0.000  | animal_etc      | 54.218 | animal_sponge      | 47.866 |
+| bottle_glass                | 44.136 | wreckage_metal  | 0.000  | unknown_instance   | 11.960 |
+| pipe_plastic                | 0.000  | net_plastic     | 2.715  | animal_shells      | 0.000  |
+| rope_fiber                  | 24.915 | animal_urchin   | 45.008 | cup_plastic        | 53.215 |
+| brick_clay                  | 0.252  | bag_plastic     | 10.954 | sanitaries_plastic | nan    |
+| clothing_fiber              | 44.865 | cup_ceramic     | 56.875 | boot_rubber        | 32.818 |
+| tire_rubber                 | 0.000  | jar_glass       | 45.429 | rov_cable          | 53.569 |
+| rov_tortuga                 | 56.689 | branch_wood     | 8.041  | furniture_wood     | nan    |
+| snack_wrapper_plastic       | 73.003 | lid_plastic     | nan    | cardboard_paper    | nan    |
+| rope_plastic                | nan    | cable_metal     | nan    | animal_fish        | nan    |
+| snack_wrapper_paper         | nan    | rov_vehicle_leg | 96.007 | rov_bluerov        | 40.320 |
+| animal_starfish             | 71.089 |                 |        |                    |        |
+per class AR:
+| class                       | AR     | 
