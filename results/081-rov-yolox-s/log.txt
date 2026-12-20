@@ -575,4 +575,79 @@ YOLOX(
           )
           (conv2): BaseConv(
             (conv): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-            (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, t
+            (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+      )
+    )
+  )
+  (head): YOLOXHead(
+    (cls_convs): ModuleList(
+      (0-2): 3 x Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): BaseConv(
+          (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+      )
+    )
+    (reg_convs): ModuleList(
+      (0-2): 3 x Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): BaseConv(
+          (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+      )
+    )
+    (cls_preds): ModuleList(
+      (0-2): 3 x Conv2d(128, 40, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (reg_preds): ModuleList(
+      (0-2): 3 x Conv2d(128, 4, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (obj_preds): ModuleList(
+      (0-2): 3 x Conv2d(128, 1, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (stems): ModuleList(
+      (0): BaseConv(
+        (conv): Conv2d(128, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (1): BaseConv(
+        (conv): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (2): BaseConv(
+        (conv): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+    )
+    (l1_loss): L1Loss()
+    (bcewithlog_loss): BCEWithLogitsLoss()
+    (iou_loss): IOUloss()
+  )
+)
+2026-12-20 06:10:40 | INFO     | yolox.core.trainer:218 - ---> start train epoch1
+/home/ubuntu/opennvr-work/YOLOX/yolox/core/trainer.py:106: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=self.amp_training):
+/home/ubuntu/opennvr-work/YOLOX/yolox/models/yolo_head.py:474: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+2026-12-20 06:11:33 | INFO     | yolox.core.trainer:270 - epoch: 1/60, iter: 100/431, gpu mem: 14843Mb, mem: 19.8Gb, iter_time: 0.296s, data_time: 0.001s, total_loss: 10.2, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 4.8, cls_loss: 3.1, lr: 3.365e-05, size: 1280, ETA: 3:46:40
+2026-12-20 06:12:03 | INFO     | yolox.core.trainer:270 - epoch: 1/60, iter: 200/431, gpu mem: 14843Mb, mem: 19.1Gb, iter_time: 0.334s, data_time: 0.001s, total_loss: 8.2, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 3.7, cls_loss: 2.2, lr: 1.346e-04, size: 1376, ETA: 2:57:58
+2026-12-20 06:12:34 | INFO     | yolox.core.trainer:270 - epoch: 1/60, iter: 300/431, gpu mem: 14843Mb, mem: 19.2Gb, iter_time: 0.327s, data_time: 0.001s, total_loss: 7.7, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 3.6, cls_loss: 1.9, lr: 3.028e-04, size: 1376, ETA: 2:41:49
+2026-12-20 06:13:03 | INFO     | yolox.core.trainer:270 - epoch: 1/60, iter: 400/431, gpu mem: 14843Mb, mem: 20.1Gb, iter_time: 0.295s, data_time: 0.001s, total_loss: 5.8, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 2.7, cls_loss: 1.2, lr: 5.383
