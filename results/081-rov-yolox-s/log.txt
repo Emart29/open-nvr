@@ -1301,4 +1301,52 @@ per class AR:
 2026-12-20 07:31:52 | INFO     | yolox.core.trainer:270 - epoch: 38/60, iter: 100/431, gpu mem: 19865Mb, mem: 31.1Gb, iter_time: 0.318s, data_time: 0.001s, total_loss: 3.1, iou_loss: 1.5, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 5.161e-04, size: 1344, ETA: 0:48:23
 2026-12-20 07:32:21 | INFO     | yolox.core.trainer:270 - epoch: 38/60, iter: 200/431, gpu mem: 19865Mb, mem: 31.2Gb, iter_time: 0.282s, data_time: 0.001s, total_loss: 3.4, iou_loss: 1.7, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.5, lr: 5.028e-04, size: 1216, ETA: 0:47:53
 2026-12-20 07:32:50 | INFO     | yolox.core.trainer:270 - epoch: 38/60, iter: 300/431, gpu mem: 19865Mb, mem: 31.3Gb, iter_time: 0.288s, data_time: 0.001s, total_loss: 3.4, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 4.897e-04, size: 1280, ETA: 0:47:23
-2026-12-20 07:33:20 | INFO     | yolox.core.trainer:270 - epoch: 38/60, iter: 400/431, gpu mem: 19865Mb, mem: 30.8Gb, i
+2026-12-20 07:33:20 | INFO     | yolox.core.trainer:270 - epoch: 38/60, iter: 400/431, gpu mem: 19865Mb, mem: 30.8Gb, iter_time: 0.275s, data_time: 0.003s, total_loss: 3.4, iou_loss: 1.7, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 4.768e-04, size: 1248, ETA: 0:46:54
+2026-12-20 07:33:30 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/rov_yolox_s_1280
+2026-12-20 07:33:30 | INFO     | yolox.core.trainer:218 - ---> start train epoch39
+2026-12-20 07:34:00 | INFO     | yolox.core.trainer:270 - epoch: 39/60, iter: 100/431, gpu mem: 19865Mb, mem: 31.8Gb, iter_time: 0.282s, data_time: 0.001s, total_loss: 2.9, iou_loss: 1.6, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 4.602e-04, size: 1216, ETA: 0:46:16
+2026-12-20 07:34:29 | INFO     | yolox.core.trainer:270 - epoch: 39/60, iter: 200/431, gpu mem: 19865Mb, mem: 30.7Gb, iter_time: 0.314s, data_time: 0.001s, total_loss: 3.1, iou_loss: 1.6, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 4.477e-04, size: 1376, ETA: 0:45:46
+2026-12-20 07:34:58 | INFO     | yolox.core.trainer:270 - epoch: 39/60, iter: 300/431, gpu mem: 19865Mb, mem: 30.8Gb, iter_time: 0.308s, data_time: 0.001s, total_loss: 3.1, iou_loss: 1.6, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.4, lr: 4.354e-04, size: 1312, ETA: 0:45:16
+2026-12-20 07:35:28 | INFO     | yolox.core.trainer:270 - epoch: 39/60, iter: 400/431, gpu mem: 19865Mb, mem: 30.6Gb, iter_time: 0.338s, data_time: 0.013s, total_loss: 3.7, iou_loss: 1.7, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.6, lr: 4.234e-04, size: 1376, ETA: 0:44:46
+2026-12-20 07:35:37 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/rov_yolox_s_1280
+2026-12-20 07:35:38 | INFO     | yolox.core.trainer:218 - ---> start train epoch40
+2026-12-20 07:36:08 | INFO     | yolox.core.trainer:270 - epoch: 40/60, iter: 100/431, gpu mem: 19865Mb, mem: 31.6Gb, iter_time: 0.268s, data_time: 0.001s, total_loss: 2.9, iou_loss: 1.6, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 4.079e-04, size: 1216, ETA: 0:44:08
+2026-12-20 07:36:37 | INFO     | yolox.core.trainer:270 - epoch: 40/60, iter: 200/431, gpu mem: 19865Mb, mem: 31.5Gb, iter_time: 0.295s, data_time: 0.001s, total_loss: 3.5, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 3.963e-04, size: 1280, ETA: 0:43:38
+2026-12-20 07:37:06 | INFO     | yolox.core.trainer:270 - epoch: 40/60, iter: 300/431, gpu mem: 19865Mb, mem: 30.9Gb, iter_time: 0.325s, data_time: 0.001s, total_loss: 3.7, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.5, lr: 3.850e-04, size: 1376, ETA: 0:43:08
+2026-12-20 07:37:34 | INFO     | yolox.core.trainer:270 - epoch: 40/60, iter: 400/431, gpu mem: 19865Mb, mem: 30.3Gb, iter_time: 0.281s, data_time: 0.002s, total_loss: 3.2, iou_loss: 1.7, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 3.738e-04, size: 1248, ETA: 0:42:38
+2026-12-20 07:37:43 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/rov_yolox_s_1280
+  0%|          | 0/54 [00:00<?, ?it/s]  2%|1         | 1/54 [00:02<02:24,  2.73s/it]  4%|3         | 2/54 [00:02<01:03,  1.21s/it]  6%|5         | 3/54 [00:03<00:37,  1.37it/s]  7%|7         | 4/54 [00:03<00:25,  2.00it/s]  9%|9         | 5/54 [00:03<00:18,  2.69it/s] 11%|#1        | 6/54 [00:03<00:14,  3.40it/s] 13%|#2        | 7/54 [00:03<00:11,  4.05it/s] 15%|#4        | 8/54 [00:03<00:09,  4.62it/s] 17%|#6        | 9/54 [00:03<00:08,  5.04it/s] 19%|#8        | 10/54 [00:04<00:08,  5.31it/s] 20%|##        | 11/54 [00:04<00:07,  5.68it/s] 22%|##2       | 12/54 [00:04<00:07,  5.73it/s] 24%|##4       | 13/54 [00:04<00:07,  5.75it/s] 26%|##5       | 14/54 [00:04<00:06,  5.92it/s] 28%|##7       | 15/54 [00:04<00:06,  5.93it/s] 30%|##9       | 16/54 [00:05<00:06,  6.01it/s] 31%|###1      | 17/54 [00:05<00:06,  6.02it/s] 33%|###3      | 18/54 [00:05<00:06,  5.94it/s] 35%|###5      | 19/54 [00:05<00:05,  5.86it/s] 37%|###7      | 20/54 [00:05<00:07,  4.86it/s] 39%|###8      | 21/54 [00:06<00:06,  5.15it/s] 41%|####      | 22/54 [00:06<00:05,  5.44it/s] 43%|####2     | 23/54 [00:06<00:05,  5.58it/s] 44%|####4     | 24/54 [00:06<00:05,  5.96it/s] 46%|####6     | 25/54 [00:06<00:04,  6.19it/s] 48%|####8     | 26/54 [00:06<00:04,  6.38it/s] 50%|#####     | 27/54 [00:06<00:04,  6.62it/s] 52%|#####1    | 28/54 [00:07<00:03,  6.65it/s] 54%|#####3    | 29/54 [00:07<00:03,  6.73it/s] 56%|#####5    | 30/54 [00:07<00:03,  6.68it/s] 57%|#####7    | 31/54 [00:07<00:03,  6.70it/s] 59%|#####9    | 32/54 [00:07<00:03,  6.91it/s] 61%|######1   | 33/54 [00:07<00:02,  7.07it/s] 63%|######2   | 34/54 [00:07<00:02,  7.17it/s] 65%|######4   | 35/54 [00:08<00:02,  7.32it/s] 67%|######6   | 36/54 [00:08<00:02,  7.41it/s] 69%|######8   | 37/54 [00:08<00:02,  7.44it/s] 70%|#######   | 38/54 [00:08<00:02,  7.42it/s] 72%|#######2  | 39/54 [00:08<00:02,  7.41it/s] 74%|#######4  | 40/54 [00:08<00:01,  7.44it/s] 76%|#######5  | 41/54 [00:08<00:01,  7.46it/s] 78%|#######7  | 42/54 [00:09<00:01,  7.53it/s] 80%|#######9  | 43/54 [00:09<00:01,  7.54it/s] 81%|########1 | 44/54 [00:09<00:01,  7.56it/s] 83%|########3 | 45/54 [00:09<00:01,  7.59it/s] 85%|########5 | 46/54 [00:09<00:01,  7.60it/s] 87%|########7 | 47/54 [00:09<00:00,  7.63it/s] 89%|########8 | 48/54 [00:09<00:00,  7.64it/s] 91%|######### | 49/54 [00:09<00:00,  7.65it/s] 93%|#########2| 50/54 [00:10<00:00,  7.65it/s] 94%|#########4| 51/54 [00:10<00:00,  7.66it/s] 96%|#########6| 52/54 [00:10<00:00,  7.67it/s] 98%|#########8| 53/54 [00:10<00:00,  7.44it/s]100%|##########| 54/54 [00:10<00:00,  7.56it/s]100%|##########| 54/54 [00:10<00:00,  5.03it/s]
+2026-12-20 07:37:54 | INFO     | yolox.evaluators.coco_evaluator:259 - Evaluate in main process...
+2026-12-20 07:37:55 | INFO     | yolox.evaluators.coco_evaluator:292 - Loading and preparing results...
+2026-12-20 07:37:55 | INFO     | yolox.evaluators.coco_evaluator:292 - DONE (t=0.25s)
+2026-12-20 07:37:55 | INFO     | pycocotools.coco:366 - creating index...
+2026-12-20 07:37:55 | INFO     | pycocotools.coco:366 - index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+COCOeval_opt.evaluate() finished in 0.55 seconds.
+Accumulating evaluation results...
+COCOeval_opt.accumulate() finished in 0.13 seconds.
+2026-12-20 07:37:56 | INFO     | yolox.core.trainer:381 - 
+Average forward time: 6.02 ms, Average NMS time: 0.74 ms, Average inference time: 6.76 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.283
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.476
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.279
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.320
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.280
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.276
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.312
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.374
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.378
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.378
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.351
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.385
+per class AP:
+| class                       | AP     | class           | AP     | class              | AP     |
+|:----------------------------|:-------|:----------------|:-------|:-------------------|:-------|
+| can_metal                   | 41.903 | tarp_plastic    | 0.000  | container_plastic  | 0.000  |
+| bottle_plastic              | 34.429 | tube_cement     | 47.099 | plant              | 22.561 |
+| container_middle_size_metal | 0.000  | animal_etc      | 47.882 | animal_sponge      | 43.110 |
+| bottle_glass                | 36.772 | wreckage_metal  | 0.000  | unknown_instance   | 10.886 |
+| pipe_plastic                | 0.000  | net_plastic     | 1.761  | animal_shells      | 0.000  |
+| rope_fiber                  | 18.141 | animal_urchin   | 43.192 | cup_plastic        | 46.999 |
+| brick_clay                  | 0.182  | bag_plastic     | 10.936 | sanitaries_plastic | na
