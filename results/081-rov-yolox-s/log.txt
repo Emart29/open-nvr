@@ -2235,3 +2235,48 @@ per class AR:
 /dev/sda1        19G   16G  2.7G  86% /
 /home/ubuntu/opennvr-gpu/results/081-rov-yolox-s/rov-yolox-s-1280.onnx: input [1, 3, 1280, 1280], output [1, 33600, 45], opset 11
 172f1dd3690b352037eec13b39f029580f673bdfbffd001b2f1f2c5243cc58ae  /home/ubuntu/opennvr-gpu/results/081-rov-yolox-s/rov-yolox-s-1280.onnx
+[1;31m2026-12-20 08:22:13.028287537 [E:onnxruntime:Default, provider_bridge_ort.cc:1862 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1539 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[m
+[0;93m2026-12-20 08:22:13.028316917 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:993 CreateExecutionProviderInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+rov-yolox-s-1280.onnx on val (862 images): AP50 0.490 AP50-95 0.328, 170.1 ms/image, best F1 at 0.4
+  class           boxes   AP50  AP50-95  R/P at 0.4
+  can_metal         209  0.863    0.528  0.789/0.782
+  tarp_plastic        6  0.000    0.000  0.0/0.0
+  container_plastic     10  0.000    0.000  0.0/None
+  bottle_plastic     97  0.533    0.401  0.557/0.529
+  tube_cement       122  0.832    0.546  0.664/0.88
+  plant              14  0.411    0.252  0.429/0.6
+  container_middle_size_metal      1  0.000    0.000  0.0/None
+  animal_etc        263  0.763    0.541  0.669/0.8
+  animal_sponge     235  0.709    0.481  0.706/0.641
+  bottle_glass       81  0.758    0.446  0.753/0.847
+  wreckage_metal      2  0.000    0.000  0.0/0.0
+  unknown_instance     49  0.335    0.114  0.49/0.276
+  pipe_plastic        4  0.000    0.000  0.0/None
+  net_plastic        60  0.094    0.027  0.083/0.208
+  animal_shells       2  0.000    0.000  0.0/0.0
+  rope_fiber        302  0.465    0.254  0.308/0.809
+  animal_urchin     864  0.845    0.449  0.744/0.913
+  cup_plastic        69  0.858    0.539  0.696/0.857
+  brick_clay         33  0.006    0.002  0.0/0.0
+  bag_plastic       212  0.143    0.109  0.127/1.0
+  sanitaries_plastic      0 -1.000   -1.000  None/None
+  clothing_fiber     57  0.559    0.458  0.386/1.0
+  cup_ceramic        33  0.888    0.560  0.818/0.964
+  boot_rubber        29  0.428    0.331  0.414/0.632
+  tire_rubber         1  0.000    0.000  0.0/0.0
+  jar_glass           5  0.658    0.444  0.8/0.571
+  rov_cable         114  0.951    0.551  0.93/0.946
+  rov_tortuga        10  1.000    0.583  1.0/0.909
+  branch_wood        17  0.188    0.081  0.176/0.6
+  furniture_wood      0 -1.000   -1.000  None/None
+  snack_wrapper_plastic     13  0.835    0.731  0.846/0.917
+  lid_plastic         0 -1.000   -1.000  None/None
+  cardboard_paper      0 -1.000   -1.000  None/None
+  rope_plastic        0 -1.000   -1.000  None/None
+  cable_metal         0 -1.000   -1.000  None/None
+  animal_fish         0 -1.000   -1.000  None/0.0
+  snack_wrapper_paper      0 -1.000   -1.000  None/None
+  rov_vehicle_leg     45  1.000    0.964  1.0/1.0
+  rov_bluerov        18  0.550    0.399  0.444/1.0
+  animal_starfish      3  1.000    0.711  1.0/1.0
