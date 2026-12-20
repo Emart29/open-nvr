@@ -797,4 +797,41 @@ Average forward time: 5.99 ms, Average NMS time: 0.76 ms, Average inference time
 per class AP:
 | class                       | AP     | class           | AP     | class              | AP     |
 |:----------------------------|:-------|:----------------|:-------|:-------------------|:-------|
-|
+| can_metal                   | 12.401 | tarp_plastic    | 0.000  | container_plastic  | 0.000  |
+| bottle_plastic              | 21.083 | tube_cement     | 41.852 | plant              | 1.953  |
+| container_middle_size_metal | 0.000  | animal_etc      | 36.810 | animal_sponge      | 40.145 |
+| bottle_glass                | 25.974 | wreckage_metal  | 0.000  | unknown_instance   | 0.612  |
+| pipe_plastic                | 0.000  | net_plastic     | 0.654  | animal_shells      | 0.043  |
+| rope_fiber                  | 4.226  | animal_urchin   | 39.517 | cup_plastic        | 39.367 |
+| brick_clay                  | 0.447  | bag_plastic     | 9.564  | sanitaries_plastic | nan    |
+| clothing_fiber              | 19.614 | cup_ceramic     | 52.402 | boot_rubber        | 12.078 |
+| tire_rubber                 | 0.000  | jar_glass       | 2.391  | rov_cable          | 9.105  |
+| rov_tortuga                 | 40.430 | branch_wood     | 8.922  | furniture_wood     | nan    |
+| snack_wrapper_plastic       | 39.033 | lid_plastic     | nan    | cardboard_paper    | nan    |
+| rope_plastic                | nan    | cable_metal     | nan    | animal_fish        | nan    |
+| snack_wrapper_paper         | nan    | rov_vehicle_leg | 83.318 | rov_bluerov        | 20.922 |
+| animal_starfish             | 0.000  |                 |        |                    |        |
+per class AR:
+| class                       | AR     | class           | AR     | class              | AR     |
+|:----------------------------|:-------|:----------------|:-------|:-------------------|:-------|
+| can_metal                   | 37.656 | tarp_plastic    | 0.000  | container_plastic  | 0.000  |
+| bottle_plastic              | 43.402 | tube_cement     | 52.787 | plant              | 29.286 |
+| container_middle_size_metal | 0.000  | animal_etc      | 57.300 | animal_sponge      | 63.106 |
+| bottle_glass                | 45.556 | wreckage_metal  | 0.000  | unknown_instance   | 24.898 |
+| pipe_plastic                | 0.000  | net_plastic     | 14.000 | animal_shells      | 75.000 |
+| rope_fiber                  | 31.225 | animal_urchin   | 51.505 | cup_plastic        | 56.812 |
+| brick_clay                  | 8.182  | bag_plastic     | 9.858  | sanitaries_plastic | nan    |
+| clothing_fiber              | 25.789 | cup_ceramic     | 58.485 | boot_rubber        | 23.103 |
+| tire_rubber                 | 0.000  | jar_glass       | 46.000 | rov_cable          | 41.140 |
+| rov_tortuga                 | 49.000 | branch_wood     | 11.765 | furniture_wood     | nan    |
+| snack_wrapper_plastic       | 47.692 | lid_plastic     | nan    | cardboard_paper    | nan    |
+| rope_plastic                | nan    | cable_metal     | nan    | animal_fish        | nan    |
+| snack_wrapper_paper         | nan    | rov_vehicle_leg | 85.778 | rov_bluerov        | 42.222 |
+| animal_starfish             | 0.000  |                 |        |                    |        |
+
+2026-12-20 06:32:55 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/rov_yolox_s_1280
+2026-12-20 06:32:55 | INFO     | yolox.core.trainer:218 - ---> start train epoch11
+2026-12-20 06:33:25 | INFO     | yolox.core.trainer:270 - epoch: 11/60, iter: 100/431, gpu mem: 19865Mb, mem: 30.8Gb, iter_time: 0.268s, data_time: 0.001s, total_loss: 4.7, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 2.0, cls_loss: 0.8, lr: 2.332e-03, size: 1216, ETA: 1:47:05
+2026-12-20 06:33:53 | INFO     | yolox.core.trainer:270 - epoch: 11/60, iter: 200/431, gpu mem: 19865Mb, mem: 31.1Gb, iter_time: 0.261s, data_time: 0.001s, total_loss: 4.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 1.7, cls_loss: 0.7, lr: 2.322e-03, size: 1216, ETA: 1:46:26
+2026-12-20 06:34:23 | INFO     | yolox.core.trainer:270 - epoch: 11/60, iter: 300/431, gpu mem: 19865Mb, mem: 31.0Gb, iter_time: 0.290s, data_time: 0.001s, total_loss: 5.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 2.6, cls_loss: 0.8, lr: 2.313e-03, size: 1280, ETA: 1:45:57
+2026-12-20 06:34:51 | INFO     | yolox.core.trainer:270 - epoch: 11/60, iter: 400/431, gpu mem: 19865Mb, mem: 31
