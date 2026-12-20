@@ -1,0 +1,12 @@
+{
+ "job": "083-rov-simplify.sh",
+ "started": "2026-12-20T12:16:04+00:00",
+ "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
+ "state": "done",
+ "exit_code": 0,
+ "finished": "2026-12-20T12:16:16+00:00",
+ "seconds": 12.2,
+ "not_pushed": [
+  "rov-yolox-m-1280-sim.onnx (96 MB) kept on the box in /home/ubuntu/opennvr-work/big-results/083-rov-simplify"
+ ]
+}

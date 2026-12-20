@@ -1,0 +1,4 @@
+{"in": "/home/ubuntu/opennvr-gpu/results/081-rov-yolox-s/rov-yolox-s-1280.onnx", "out": "/home/ubuntu/opennvr-gpu/results/083-rov-simplify/rov-yolox-s-1280-sim.onnx", "nodes_before": 326, "nodes_after": 275, "shape_nodes_left": 0, "output": [1, 33600, 45], "max_abs_diff": 0.0}
+{"in": "/home/ubuntu/opennvr-work/big-results/082-rov-yolox-m/rov-yolox-m-1280.onnx", "out": "/home/ubuntu/opennvr-gpu/results/083-rov-simplify/rov-yolox-m-1280-sim.onnx", "nodes_before": 405, "nodes_after": 354, "shape_nodes_left": 0, "output": [1, 33600, 45], "max_abs_diff": 0.0}
+cef5c83879284b59a9a6ab8929be6ce10ab1bb2353d6d4bb4931dcd94f964c7c  ./rov-yolox-m-1280-sim.onnx
+fd6a1da8fc342bb3844c47f71ccd73d3f2dc4348384044e5496e0e1577dd7ba8  ./rov-yolox-s-1280-sim.onnx
