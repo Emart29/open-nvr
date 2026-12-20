@@ -1,0 +1,6 @@
+{
+ "job": "081-rov-yolox-s.sh",
+ "started": "2026-12-20T06:07:06+00:00",
+ "gpu": "NVIDIA L40S, 46068 MiB, 580.196.07",
+ "state": "running"
+}
