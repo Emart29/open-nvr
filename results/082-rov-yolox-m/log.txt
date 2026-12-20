@@ -650,4 +650,57 @@ YOLOX(
       (0-2): 3 x Sequential(
         (0): BaseConv(
           (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-         
+          (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): BaseConv(
+          (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+      )
+    )
+    (cls_preds): ModuleList(
+      (0-2): 3 x Conv2d(192, 40, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (reg_preds): ModuleList(
+      (0-2): 3 x Conv2d(192, 4, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (obj_preds): ModuleList(
+      (0-2): 3 x Conv2d(192, 1, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (stems): ModuleList(
+      (0): BaseConv(
+        (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (1): BaseConv(
+        (conv): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (2): BaseConv(
+        (conv): Conv2d(768, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+    )
+    (l1_loss): L1Loss()
+    (bcewithlog_loss): BCEWithLogitsLoss()
+    (iou_loss): IOUloss()
+  )
+)
+2026-12-20 08:28:15 | INFO     | yolox.core.trainer:218 - ---> start train epoch1
+/home/ubuntu/opennvr-work/YOLOX/yolox/core/trainer.py:106: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=self.amp_training):
+/home/ubuntu/opennvr-work/YOLOX/yolox/models/yolo_head.py:474: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+2026-12-20 08:28:52 | INFO     | yolox.core.trainer:270 - epoch: 1/60, iter: 100/862, gpu mem: 14380Mb, mem: 11.8Gb, iter_time: 0.276s, data_time: 0.001s, total_loss: 12.6, iou_loss: 3.4, l1_loss: 0.0, conf_loss: 6.3, cls_loss: 3.0, lr: 4.206e-06, size: 1376, ETA: 5:16:45
+2026-12-20 08:29:20 | INFO     | yolox.core.trainer:270 - epoch: 1/60, iter: 200/862, gpu mem: 14380Mb, mem: 11.9Gb, iter_time: 0.279s, data_time: 0.001s, total_loss: 9.5, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 4.4, cls_loss: 2.8, lr: 1.682e-05, size: 1376, ETA: 4:39:21
+2026-12-20 08:29:45 | INFO     | yolox.core.trainer:270 - epoch: 1/60, iter: 300/862, gpu mem: 14380Mb, mem: 11.9Gb, iter_time: 0.244s, data_time: 0.001s, total_loss: 8.3, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 3.8, cls_loss: 2.3, lr: 3.785e-05, size: 1280, ETA: 4:16:16
+2026-12-20 08:30:09 | INFO     | yolox.core.trainer:270 - epoch: 1/60, iter: 400/862, gpu mem: 14380Mb, mem: 12.3Gb, iter_time: 0.240s, data_time: 0.001s, total_loss: 7.0, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 3.3, cls_loss: 1.6, lr: 6.729e-05, size: 1280, ETA: 4:03:45
+2026-12-20 08:30:35 | INFO     | yolox.core.trainer:270 - epoch: 1/60, iter: 500/862, gpu mem: 14380Mb, mem: 12.1Gb, iter_time: 0.282s, data_time: 0.001s, total_loss: 7.4, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 3.4, cls_loss: 1.7, lr: 1.051e-04, size: 1376, ETA: 3:58:37
+2026-12-20 08:30:59 | INFO     | yolox.core.trainer:270 - epoch: 1/60, iter: 600/862, gpu mem: 14380Mb, mem: 11.8Gb, iter_time: 0.207s, data_time: 0.001s, total_loss: 6.2, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 2.9, cls_loss: 1.3, lr: 1.514e-04, size: 1184, ETA: 3:53:20
+2026-12-20 08:31:23 | INFO     | yolox.core.trainer:270 - epoch: 1/60, iter: 700/862, gpu mem: 14380Mb, mem: 11.8Gb, iter_time: 0.202s, data_time: 0.001s, total_loss: 7.2, iou_loss: 2.7, l1_loss: 0.0, conf_loss: 3.3, cls_loss: 1.1, lr: 2.061e-04, size: 1184, ETA: 3:47:45
+2026-12-20 08:31:47 | INFO     | yolox.core.trainer:270 - epoch: 1/
