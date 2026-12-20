@@ -986,4 +986,49 @@ Average forward time: 11.48 ms, Average NMS time: 0.74 ms, Average inference tim
  Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.469
  Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.262
  Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.305
- Average Precision  (A
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.265
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.280
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.352
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.416
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.423
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.363
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.401
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.440
+per class AP:
+| class                       | AP     | class           | AP     | class              | AP     |
+|:----------------------------|:-------|:----------------|:-------|:-------------------|:-------|
+| can_metal                   | 41.540 | tarp_plastic    | 0.000  | container_plastic  | 4.255  |
+| bottle_plastic              | 26.600 | tube_cement     | 50.229 | plant              | 25.286 |
+| container_middle_size_metal | 0.000  | animal_etc      | 49.162 | animal_sponge      | 44.590 |
+| bottle_glass                | 32.087 | wreckage_metal  | 0.000  | unknown_instance   | 11.089 |
+| pipe_plastic                | 0.000  | net_plastic     | 2.628  | animal_shells      | 0.345  |
+| rope_fiber                  | 21.261 | animal_urchin   | 44.473 | cup_plastic        | 46.801 |
+| brick_clay                  | 1.880  | bag_plastic     | 10.923 | sanitaries_plastic | nan    |
+| clothing_fiber              | 41.637 | cup_ceramic     | 55.278 | boot_rubber        | 29.899 |
+| tire_rubber                 | 1.951  | jar_glass       | 51.845 | rov_cable          | 46.989 |
+| rov_tortuga                 | 20.742 | branch_wood     | 5.907  | furniture_wood     | nan    |
+| snack_wrapper_plastic       | 58.140 | lid_plastic     | nan    | cardboard_paper    | nan    |
+| rope_plastic                | nan    | cable_metal     | nan    | animal_fish        | nan    |
+| snack_wrapper_paper         | nan    | rov_vehicle_leg | 89.007 | rov_bluerov        | 28.552 |
+| animal_starfish             | 6.667  |                 |        |                    |        |
+per class AR:
+| class                       | AR     | class           | AR     | class              | AR     |
+|:----------------------------|:-------|:----------------|:-------|:-------------------|:-------|
+| can_metal                   | 55.742 | tarp_plastic    | 0.000  | container_plastic  | 25.000 |
+| bottle_plastic              | 42.990 | tube_cement     | 61.311 | plant              | 31.429 |
+| container_middle_size_metal | 0.000  | animal_etc      | 64.981 | animal_sponge      | 64.936 |
+| bottle_glass                | 45.062 | wreckage_metal  | 0.000  | unknown_instance   | 39.184 |
+| pipe_plastic                | 0.000  | net_plastic     | 33.167 | animal_shells      | 65.000 |
+| rope_fiber                  | 45.695 | animal_urchin   | 55.220 | cup_plastic        | 58.696 |
+| brick_clay                  | 22.424 | bag_plastic     | 10.896 | sanitaries_plastic | nan    |
+| clothing_fiber              | 55.088 | cup_ceramic     | 65.152 | boot_rubber        | 54.138 |
+| tire_rubber                 | 80.000 | jar_glass       | 64.000 | rov_cable          | 58.947 |
+| rov_tortuga                 | 36.000 | branch_wood     | 13.529 | furniture_wood     | nan    |
+| snack_wrapper_plastic       | 63.077 | lid_plastic     | nan    | cardboard_paper    | nan    |
+| rope_plastic                | nan    | cable_metal     | nan    | animal_fish        | nan    |
+| snack_wrapper_paper         | nan    | rov_vehicle_leg | 89.333 | rov_bluerov        | 42.778 |
+| animal_starfish             | 10.000 |                 |        |                    |        |
+
+2026-12-20 09:22:23 | INFO     | yolox.core.trainer:402 - Save weights to /home/ubuntu/opennvr-work/yolox-runs/rov_yolox_m_1280
+2026-12-20 09:22:25 | INFO     | yolox.core.trainer:218 - ---> start train epoch16
+2026-12-20 09:22:48 | INFO     | yolox.core.trainer:270 - epoch: 16/60, iter: 100/862, gpu mem: 40388M
